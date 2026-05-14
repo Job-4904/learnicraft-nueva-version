@@ -1,0 +1,109 @@
+[gd_scene load_steps=8 format=3 uid="uid://bbki6y6sfexs1"]
+
+[ext_resource type="Script" uid="uid://bykctmfv5beft" path="res://scripts/globals/scene_manager.gd" id="1_ok1n6"]
+[ext_resource type="Shader" uid="uid://dnpdrgi2hth0w" path="res://scenes/transition_shader/horizontal_sweep.gdshader" id="2_doxhn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b81s6"]
+shader = ExtResource("2_doxhn")
+shader_parameter/progress = 0.0
+shader_parameter/reverse = false
+shader_parameter/numberOfTiles = Vector2(15, 8.4375)
+shader_parameter/pixelsPrTile = Vector2(16, 16)
+
+[sub_resource type="Animation" id="Animation_65mdo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TransitionColor:material:shader_parameter/reverse")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_b81s6"]
+resource_name = "transition_in"
+length = 0.75
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TransitionColor:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TransitionColor:material:shader_parameter/reverse")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_we8k5"]
+resource_name = "transition_out"
+length = 0.75
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/TransitionColor:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/TransitionColor:material:shader_parameter/reverse")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_65mdo"]
+_data = {
+&"RESET": SubResource("Animation_65mdo"),
+&"transition_in": SubResource("Animation_b81s6"),
+&"transition_out": SubResource("Animation_we8k5")
+}
+
+[node name="SceneManager" type="CanvasLayer"]
+script = ExtResource("1_ok1n6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 100
+
+[node name="TransitionColor" type="ColorRect" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_b81s6")
+offset_right = 271.0
+offset_bottom = 142.0
+mouse_filter = 2
+
+[node name="TransitionAnimation" type="AnimationPlayer" parent="CanvasLayer"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_65mdo")
+}

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://djcolg4y0s5ja"]
+
+[ext_resource type="Script" uid="uid://dqnvbjknnnryf" path="res://scripts/00_Globals/PersistentDataHelper/persintent_data_handler.gd" id="1_b5ac5"]
+
+[node name="PersintentDataHandler" type="Node"]
+script = ExtResource("1_b5ac5")

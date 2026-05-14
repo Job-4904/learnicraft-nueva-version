@@ -1,0 +1,236 @@
+[gd_scene load_steps=17 format=3 uid="uid://cb0qmliqcfo5w"]
+
+[ext_resource type="Script" uid="uid://xkq5cs240oxp" path="res://GUI/dialog_system/scripts/dialog_system.gd" id="1_w5ko0"]
+[ext_resource type="Texture2D" uid="uid://cp0gbv484nkds" path="res://GUI/dialog_system/sprites/UI_TravelBook_Spritesheet01a.png" id="2_vyuf5"]
+[ext_resource type="FontFile" uid="uid://dt6l560w4u7l2" path="res://GUI/dialog_system/fonts/Abaddon Light.ttf" id="3_qocm2"]
+[ext_resource type="FontFile" uid="uid://csceotqbq4jaf" path="res://GUI/dialog_system/fonts/Abaddon Bold.ttf" id="4_qocm2"]
+[ext_resource type="Texture2D" uid="uid://588fabscm555" path="res://npc/sprites/portraits/npc_portrait_01.png" id="5_dwuo2"]
+[ext_resource type="Script" uid="uid://boqjfwytrggs4" path="res://npc/scripts/dialog_portrait.gd" id="6_8tyrm"]
+[ext_resource type="AudioStream" uid="uid://bhi5mcnn7ovlo" path="res://GUI/dialog_system/audio/voice_blip.wav" id="6_umqd7"]
+[ext_resource type="Theme" uid="uid://c06dao8mn5v54" path="res://GUI/dialog_system/dialog_choice_theme.tres" id="8_vyuf5"]
+
+[sub_resource type="Gradient" id="Gradient_5yhxf"]
+colors = PackedColorArray(1, 1, 1, 0.49300003, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mhrrj"]
+gradient = SubResource("Gradient_5yhxf")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onhof"]
+atlas = ExtResource("2_vyuf5")
+region = Rect2(64, 32, 224, 160)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5yhxf"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+texture = SubResource("AtlasTexture_onhof")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_umqd7"]
+bg_color = Color(2.5268644e-06, 0.57732046, 0.25686595, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+
+[sub_resource type="Animation" id="Animation_dwuo2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8tyrm"]
+resource_name = "default"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1.8247963, 1.8247963, 1.8247963, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vyuf5"]
+_data = {
+&"RESET": SubResource("Animation_dwuo2"),
+&"default": SubResource("Animation_8tyrm")
+}
+
+[node name="DialogSystem" type="CanvasLayer"]
+process_mode = 3
+layer = 0
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
+script = ExtResource("1_w5ko0")
+
+[node name="DialogUI" type="Control" parent="."]
+layout_mode = 3
+anchor_right = 2.0
+anchor_bottom = 2.0140846
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="DialogUI"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_mhrrj")
+
+[node name="PanelContainer" type="PanelContainer" parent="DialogUI"]
+modulate = Color(0.9907722, 2.5577617, 2.5525002, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -375.0
+offset_top = -93.0
+offset_right = -22.0
+offset_bottom = -19.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5yhxf")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogUI/PanelContainer"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.20511743, 0.20511743, 0.20511743, 1)
+theme_override_fonts/normal_font = ExtResource("4_qocm2")
+bbcode_enabled = true
+text = "Example Text"
+scroll_active = false
+
+[node name="NameLabel" type="Label" parent="DialogUI"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 168.0
+offset_right = 207.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0.89411765, 0.8627451, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_fonts/font = ExtResource("4_qocm2")
+text = "NAME"
+
+[node name="PortraitSprite" type="Sprite2D" parent="DialogUI"]
+position = Vector2(88, 202)
+scale = Vector2(1, 0.99999994)
+texture = ExtResource("5_dwuo2")
+hframes = 4
+script = ExtResource("6_8tyrm")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogUI"]
+stream = ExtResource("6_umqd7")
+
+[node name="Timer" type="Timer" parent="DialogUI"]
+one_shot = true
+
+[node name="DialogProgressIndicator" type="PanelContainer" parent="DialogUI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -62.0
+offset_top = -32.0
+offset_right = -17.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_umqd7")
+
+[node name="Label" type="Label" parent="DialogUI/DialogProgressIndicator"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_qocm2")
+text = "next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DialogUI/DialogProgressIndicator"]
+process_mode = 3
+libraries = {
+&"": SubResource("AnimationLibrary_vyuf5")
+}
+autoplay = "default"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogUI"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -294.0
+offset_top = -121.0
+offset_right = -98.0
+offset_bottom = 29.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("8_vyuf5")
+
+[node name="Button" type="Button" parent="DialogUI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Choice 1..."
+alignment = 0
+icon_alignment = 1
+
+[node name="Button2" type="Button" parent="DialogUI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Choice 1..."
+alignment = 0
+icon_alignment = 1
+
+[node name="Button3" type="Button" parent="DialogUI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Choice 1..."
+alignment = 0
+icon_alignment = 1
+
+[node name="Button4" type="Button" parent="DialogUI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Choice 1..."
+alignment = 0
+icon_alignment = 1
+
+[node name="Button5" type="Button" parent="DialogUI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Choice 1..."
+alignment = 0
+icon_alignment = 1

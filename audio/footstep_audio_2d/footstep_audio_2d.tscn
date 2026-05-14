@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnwxb3n7ntcnb"]
+
+[ext_resource type="Script" uid="uid://bws864w6ujlmg" path="res://audio/footstep_audio_2d/footstep_audio_2d.gd" id="1_ph887"]
+[ext_resource type="AudioStream" uid="uid://dy48mc5o4vtoh" path="res://audio/footstep_audio_2d/footstep_02.wav" id="1_x8s6c"]
+
+[node name="FootstepAudio2d" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_x8s6c")
+volume_db = -5.0
+script = ExtResource("1_ph887")

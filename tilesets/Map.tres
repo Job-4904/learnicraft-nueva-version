@@ -1,0 +1,46 @@
+[gd_resource type="TileSet" load_steps=13 format=3 uid="uid://dy3j21gcdnchr"]
+
+[ext_resource type="Texture2D" uid="uid://c5uyry7cgg4l4" path="res://assets/game/(Full Map) part 1.png" id="1_buewe"]
+[ext_resource type="Texture2D" uid="uid://c8wxtd758c30k" path="res://assets/game/(Full Map) part 6.png" id="2_nltmc"]
+[ext_resource type="Texture2D" uid="uid://frt3kjcgul6r" path="res://assets/game/(Full Map) part 5.png" id="3_nnxbo"]
+[ext_resource type="Texture2D" uid="uid://bo1gvythqrnt" path="res://assets/game/(Full Map) part 4.png" id="4_1ti4m"]
+[ext_resource type="Texture2D" uid="uid://bhbqe6d3pap1m" path="res://assets/game/(Full Map) part 3.png" id="5_ccla0"]
+[ext_resource type="Texture2D" uid="uid://ht0l7upe0er" path="res://assets/game/(Full Map) part 2.png" id="6_tnp4w"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_buewe"]
+texture = ExtResource("2_nltmc")
+texture_region_size = Vector2i(2048, 1536)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nltmc"]
+texture = ExtResource("3_nnxbo")
+texture_region_size = Vector2i(2048, 1536)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nnxbo"]
+texture = ExtResource("4_1ti4m")
+texture_region_size = Vector2i(2048, 1536)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1ti4m"]
+texture = ExtResource("5_ccla0")
+texture_region_size = Vector2i(2048, 1536)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ccla0"]
+texture = ExtResource("6_tnp4w")
+texture_region_size = Vector2i(2048, 1536)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tnp4w"]
+texture = ExtResource("1_buewe")
+texture_region_size = Vector2i(2048, 1536)
+0:0/0 = 0
+
+[resource]
+sources/11 = SubResource("TileSetAtlasSource_buewe")
+sources/12 = SubResource("TileSetAtlasSource_nltmc")
+sources/13 = SubResource("TileSetAtlasSource_nnxbo")
+sources/14 = SubResource("TileSetAtlasSource_1ti4m")
+sources/15 = SubResource("TileSetAtlasSource_ccla0")
+sources/16 = SubResource("TileSetAtlasSource_tnp4w")

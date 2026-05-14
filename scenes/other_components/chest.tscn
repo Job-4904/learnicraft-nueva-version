@@ -1,0 +1,129 @@
+[gd_scene load_steps=10 format=3 uid="uid://c78jl1jdbflry"]
+
+[ext_resource type="Script" uid="uid://f41hk324adf6" path="res://scenes/other_components/chest.gd" id="1_sy5e1"]
+[ext_resource type="Script" uid="uid://m5e6scbba30b" path="res://resources/inventory/inventory_item.gd" id="2_yhylo"]
+[ext_resource type="Resource" uid="uid://cwwqi7v22h7ks" path="res://resources/inventory/items/item.tres" id="3_w02o5"]
+[ext_resource type="Resource" uid="uid://bgivebltckr3k" path="res://resources/inventory/items/sword.tres" id="4_ilhio"]
+[ext_resource type="Texture2D" uid="uid://8uwcitm0tvbe" path="res://assets/game/other_tiles/tiles.png" id="5_t74h2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oii8l"]
+size = Vector2(12, 8)
+
+[sub_resource type="Animation" id="Animation_sy5e1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_oii8l"]
+resource_name = "open"
+length = 0.30001
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -7.2), Vector2(0, -14), Vector2(0, -8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.9, 0.9), Vector2(1.5, 1.5), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sy5e1"]
+_data = {
+&"RESET": SubResource("Animation_sy5e1"),
+&"open": SubResource("Animation_oii8l")
+}
+
+[node name="Chest" type="StaticBody2D"]
+z_index = 1
+y_sort_enabled = true
+collision_layer = 3
+collision_mask = 0
+script = ExtResource("1_sy5e1")
+items = Dictionary[ExtResource("2_yhylo"), int]({
+ExtResource("4_ilhio"): 5,
+ExtResource("3_w02o5"): 1
+})
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_oii8l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("5_t74h2")
+hframes = 2
+region_enabled = true
+region_rect = Rect2(0, 32, 32, 16)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_sy5e1")
+}
+
+[node name="ItemStartPos" type="Marker2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="ItemEndPos" type="Marker2D" parent="."]
+position = Vector2(0, -20)

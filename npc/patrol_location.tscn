@@ -1,0 +1,77 @@
+[gd_scene load_steps=6 format=3 uid="uid://d31ayrd2auxyg"]
+
+[ext_resource type="Script" uid="uid://5ub5bk10bxr5" path="res://npc/scripts/patrol_location.gd" id="1_xdeq0"]
+
+[sub_resource type="Gradient" id="Gradient_xdeq0"]
+offsets = PackedFloat32Array(0.22222222, 0.6388889, 0.7962963, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.3907236, 0.3907236, 0.3907236, 0.52631587, 0.7423747, 0.7423747, 0.7423747, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rlkg0"]
+gradient = SubResource("Gradient_xdeq0")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="FontFile" id="FontFile_xdeq0"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/14/0/ascent = 0.0
+cache/0/14/0/descent = 0.0
+cache/0/14/0/underline_position = 0.0
+cache/0/14/0/underline_thickness = 0.0
+cache/0/14/0/scale = 1.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="FontFile" id="FontFile_rlkg0"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/8/0/ascent = 0.0
+cache/0/8/0/descent = 0.0
+cache/0/8/0/underline_position = 0.0
+cache/0/8/0/underline_thickness = 0.0
+cache/0/8/0/scale = 1.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[node name="PatrolLocation" type="Node2D"]
+show_behind_parent = true
+script = ExtResource("1_xdeq0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("GradientTexture2D_rlkg0")
+
+[node name="Line2D" type="Line2D" parent="Sprite2D"]
+points = PackedVector2Array(0, 0, 10, 0)
+width = 1.0
+default_color = Color(1, 1, 1, 0.808)
+
+[node name="Label" type="Label" parent="Sprite2D"]
+offset_left = -4.0
+offset_top = -10.0
+offset_right = 6.0
+offset_bottom = 13.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("FontFile_xdeq0")
+theme_override_font_sizes/font_size = 14
+text = "0"
+
+[node name="Label2" type="Label" parent="Sprite2D"]
+offset_left = -12.0
+offset_top = 7.0
+offset_right = 13.0
+offset_bottom = 19.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("FontFile_rlkg0")
+theme_override_font_sizes/font_size = 8
+text = "wait: 0.0s"

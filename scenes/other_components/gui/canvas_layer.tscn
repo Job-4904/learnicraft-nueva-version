@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpcj6llfjmi4r"]
+
+[ext_resource type="Script" uid="uid://dn4n5e4ixvy8y" path="res://scenes/ui_definitive/canvas_layer.gd" id="1_c8uv1"]
+[ext_resource type="PackedScene" uid="uid://cygxq15be4kww" path="res://scenes/ui_definitive/inventory_gui.tscn" id="2_vdt6k"]
+[ext_resource type="PackedScene" uid="uid://bitjtufclyduf" path="res://scenes/ui_definitive/hot_bar.tscn" id="3_1mf7h"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_c8uv1")
+
+[node name="InventoryGui" parent="." instance=ExtResource("2_vdt6k")]
+
+[node name="HotBar" parent="." instance=ExtResource("3_1mf7h")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -54.0
+offset_top = -20.0
+offset_right = 54.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8

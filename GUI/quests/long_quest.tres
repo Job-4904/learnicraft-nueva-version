@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=3 format=3 uid="uid://dg7tr3p56wm2j"]
+
+[ext_resource type="Script" uid="uid://bfnffrnfq5iuv" path="res://GUI/quests/scripts/quest_reward_item.gd" id="1_j4u3i"]
+[ext_resource type="Script" uid="uid://dxhkittb2nixn" path="res://GUI/quests/scripts/quest_resource.gd" id="2_t6ku0"]
+
+[resource]
+script = ExtResource("2_t6ku0")
+title = "A Long Quest"
+description = "¡Una misión larga con múltiples pasos!"
+steps = Array[String](["Paso 1", "Paso", "", "", ""])
+metadata/_custom_type_script = "uid://dxhkittb2nixn"

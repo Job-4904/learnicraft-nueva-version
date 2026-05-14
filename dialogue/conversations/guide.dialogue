@@ -1,0 +1,15 @@
+~ start
+
+Marlow: [[Hola|Buenas|Qué tal]], un placer conocerte.
+Marlow: Bienvenido a tu nueva granja.
+Marlow: Como puedes ver, las vacas y las gallinas tienen hambre.
+Marlow: Necesitas cultivar algo para alimentarlas.
+Marlow: Aquí tienes algunas semillas para empezar a sembrar.
+
+- Tomar semillas de cultivos.
+	Teemo: ¡Muchas Gracias!, con este voy a cultivar suficientes.
+	do GameDialogueManager.action_give_crop_seeds()
+- No, no las quiero.
+	Teemo: ¡Gracias!, pero aún no estoy listo para ampliar mi granja, puede ser en otra ocasión.
+
+=> END

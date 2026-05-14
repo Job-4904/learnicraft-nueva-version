@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="InventoryData" load_steps=3 format=3 uid="uid://c1ebef2ak577f"]
+
+[ext_resource type="Script" uid="uid://cmpl4k24e576w" path="res://GUI/inventory/scripts/inventory_data.gd" id="1_opfcd"]
+[ext_resource type="Script" uid="uid://bbeyjcjajfb04" path="res://GUI/inventory/scripts/slot_data.gd" id="2_2hsbe"]
+
+[resource]
+script = ExtResource("1_opfcd")
+slots = Array[ExtResource("2_2hsbe")]([null, null, null, null, null, null, null, null, null, null])
+metadata/_custom_type_script = "uid://cmpl4k24e576w"

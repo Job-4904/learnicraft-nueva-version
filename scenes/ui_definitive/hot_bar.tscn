@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://bitjtufclyduf"]
+
+[ext_resource type="Script" uid="uid://72ky3vu3syww" path="res://scenes/ui_definitive/hot_bar.gd" id="1_bt5f1"]
+[ext_resource type="PackedScene" uid="uid://brnnct5lpwrfq" path="res://scenes/other_components/gui/hotbar_slot.tscn" id="1_iokgk"]
+[ext_resource type="Texture2D" uid="uid://b2nrrmtp483it" path="res://assets/other_ui/hotbar_selector.png" id="3_0bp8s"]
+
+[node name="HotBar" type="Panel"]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 108.0
+offset_bottom = 20.0
+script = ExtResource("1_bt5f1")
+
+[node name="Container" type="HBoxContainer" parent="."]
+layout_mode = 1
+offset_right = 109.0
+offset_bottom = 20.0
+theme_override_constants/separation = 14
+
+[node name="HotbarSlot" parent="Container" instance=ExtResource("1_iokgk")]
+layout_mode = 2
+
+[node name="HotbarSlot2" parent="Container" instance=ExtResource("1_iokgk")]
+layout_mode = 2
+
+[node name="HotbarSlot3" parent="Container" instance=ExtResource("1_iokgk")]
+layout_mode = 2
+
+[node name="HotbarSlot4" parent="Container" instance=ExtResource("1_iokgk")]
+layout_mode = 2
+
+[node name="HotbarSlot5" parent="Container" instance=ExtResource("1_iokgk")]
+layout_mode = 2
+
+[node name="Selector" type="Sprite2D" parent="."]
+texture = ExtResource("3_0bp8s")
+centered = false

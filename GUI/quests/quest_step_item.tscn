@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://bwcfxnn6jvnb6"]
+
+[ext_resource type="Script" uid="uid://dvvcfgo4k1w3a" path="res://GUI/quests/scripts/quest_step_item.gd" id="1_uj2nh"]
+[ext_resource type="Texture2D" uid="uid://d0sybviq7skvq" path="res://GUI/quests/checkbox.png" id="2_lf54t"]
+
+[node name="QuestStepItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_uj2nh")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 23.0
+offset_top = -5.0
+offset_right = 63.0
+offset_bottom = 18.0
+text = "step"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(10, 9)
+texture = ExtResource("2_lf54t")
+hframes = 2

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://1etebt1hj5b6"]
+
+[ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scenes/scene_trigger.gd" id="1_al1jy"]
+
+[node name="SceneTrigger" type="Area2D"]
+collision_mask = 9
+script = ExtResource("1_al1jy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

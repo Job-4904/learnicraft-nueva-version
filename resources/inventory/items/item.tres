@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://cwwqi7v22h7ks"]
+
+[ext_resource type="Script" uid="uid://m5e6scbba30b" path="res://resources/inventory/inventory_item.gd" id="1_6c0ac"]
+[ext_resource type="Texture2D" uid="uid://dhwn3v46a42pq" path="res://assets/other_ui/LifePot.png" id="2_tj3m0"]
+
+[resource]
+script = ExtResource("1_6c0ac")
+name = "Poción"
+texture = ExtResource("2_tj3m0")
+metadata/_custom_type_script = "uid://m5e6scbba30b"

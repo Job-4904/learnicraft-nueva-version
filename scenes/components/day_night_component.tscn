@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://upqbkjwgj2id"]
+
+[ext_resource type="Script" uid="uid://c3k5raxb0ogsd" path="res://scenes/components/day_night_component.gd" id="1_q8wse"]
+
+[sub_resource type="Gradient" id="Gradient_q8wse"]
+offsets = PackedFloat32Array(0, 0.11347517, 0.22340426, 0.35815603, 0.4929078, 1)
+colors = PackedColorArray(0.13725491, 0.15686275, 0.25490198, 1, 0.23529412, 0.27450982, 0.43137255, 1, 0.9019608, 0.49019608, 0.33333334, 1, 1, 0.92156863, 0.8235294, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fikq5"]
+gradient = SubResource("Gradient_q8wse")
+
+[node name="DayNightComponent" type="CanvasModulate"]
+script = ExtResource("1_q8wse")
+initial_day = 6
+initial_hour = 14
+initial_minute = 18
+day_night_gradient_texture = SubResource("GradientTexture1D_fikq5")

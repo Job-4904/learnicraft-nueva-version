@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InventoryItem" load_steps=3 format=3 uid="uid://bgivebltckr3k"]
+
+[ext_resource type="Script" uid="uid://m5e6scbba30b" path="res://resources/inventory/inventory_item.gd" id="1_ly8s8"]
+[ext_resource type="Texture2D" uid="uid://cwuvdrxdvb3iq" path="res://assets/other_ui/Sprite.png" id="2_hqd0n"]
+
+[resource]
+script = ExtResource("1_ly8s8")
+name = "Espada"
+texture = ExtResource("2_hqd0n")
+metadata/_custom_type_script = "uid://m5e6scbba30b"

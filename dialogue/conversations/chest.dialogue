@@ -1,0 +1,23 @@
+~ start_cow_pasture_box
+
+Pasture Box: [[Hola|Buenas|Qué tal]], tus animales tienen hambre.
+Pasture Box: ¿Te gustaría alimentar a tus vacas?
+- Sí
+	Marlow: ¡Sí! Vamos a alimentar a mis vacas.
+	do GameDialogueManager.action_feed_animals()
+- No
+	Marlow: No, no necesito alimentarlas. Tengo suficiente leche.
+
+=> END
+
+~ start_chicken_pasture_box
+
+Pasture Box: [[Hola|Buenas|Qué tal]], tus animales tienen hambre.
+Pasture Box: ¿Te gustaría alimentar a tus gallinas?
+- Sí
+	Marlow: ¡Sí! Vamos a alimentar a mis gallinas.
+	do GameDialogueManager.action_feed_animals()
+- No
+	Marlow: No, no necesito alimentarlas. Tengo suficientes huevos.
+
+=> END

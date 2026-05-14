@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=3 format=3 uid="uid://kr38ji7wfhsy"]
+
+[ext_resource type="Script" uid="uid://bfnffrnfq5iuv" path="res://GUI/quests/scripts/quest_reward_item.gd" id="1_7pwet"]
+[ext_resource type="Script" uid="uid://dxhkittb2nixn" path="res://GUI/quests/scripts/quest_resource.gd" id="2_yytuv"]
+
+[resource]
+script = ExtResource("2_yytuv")
+title = "Short Quest"
+description = "Una misión corta de ejemplo, con solo un paso requerido para completarla."
+steps = Array[String](["Completed Quest"])
+reward_xp = 10
+metadata/_custom_type_script = "uid://dxhkittb2nixn"

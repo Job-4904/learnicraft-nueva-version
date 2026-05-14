@@ -1,0 +1,210 @@
+[gd_scene load_steps=11 format=3 uid="uid://dnmjtjo2xh2lk"]
+
+[ext_resource type="Script" uid="uid://bldbvja7b2xdd" path="res://GUI/save_menu.gd" id="1_rnyxm"]
+[ext_resource type="Texture2D" uid="uid://bhhvw3t8lnl6y" path="res://scenes/Items/sprites/items.png" id="2_hd4ei"]
+[ext_resource type="Script" uid="uid://q7bmifmyxihf" path="res://GUI/inventory/scripts/inventory_ui.gd" id="3_idgac"]
+[ext_resource type="PackedScene" uid="uid://c8fblfknfpqjm" path="res://GUI/inventory/inventory_slot.tscn" id="3_o82wa"]
+[ext_resource type="PackedScene" uid="uid://bsnn7xlip223p" path="res://GUI/quests/quest_item.tscn" id="5_q8ux2"]
+[ext_resource type="FontFile" uid="uid://cbcuwujnle45l" path="res://GUI/dialog_system/fonts/m5x7.ttf" id="6_copjm"]
+[ext_resource type="FontFile" uid="uid://csceotqbq4jaf" path="res://GUI/dialog_system/fonts/Abaddon Bold.ttf" id="7_lkcgh"]
+[ext_resource type="PackedScene" uid="uid://bwcfxnn6jvnb6" path="res://GUI/quests/quest_step_item.tscn" id="9_ylt5x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o82wa"]
+atlas = ExtResource("2_hd4ei")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_idgac"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = SubResource("AtlasTexture_o82wa")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[node name="SaveMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
+script = ExtResource("1_rnyxm")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 498.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.28235295)
+
+[node name="TabContainer" type="TabContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_right = 498.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+tab_alignment = 1
+current_tab = 1
+
+[node name="Inventory" type="Control" parent="Control/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/TabContainer/Inventory"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 44.0
+offset_right = 244.0
+offset_bottom = 132.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_idgac")
+
+[node name="GridContainer" type="GridContainer" parent="Control/TabContainer/Inventory/PanelContainer"]
+layout_mode = 2
+columns = 5
+script = ExtResource("3_idgac")
+
+[node name="InventorySlot" parent="Control/TabContainer/Inventory/PanelContainer/GridContainer" instance=ExtResource("3_o82wa")]
+layout_mode = 2
+
+[node name="InventorySlot3" parent="Control/TabContainer/Inventory/PanelContainer/GridContainer" instance=ExtResource("3_o82wa")]
+layout_mode = 2
+
+[node name="InventorySlot4" parent="Control/TabContainer/Inventory/PanelContainer/GridContainer" instance=ExtResource("3_o82wa")]
+layout_mode = 2
+
+[node name="InventorySlot5" parent="Control/TabContainer/Inventory/PanelContainer/GridContainer" instance=ExtResource("3_o82wa")]
+layout_mode = 2
+
+[node name="InventorySlot6" parent="Control/TabContainer/Inventory/PanelContainer/GridContainer" instance=ExtResource("3_o82wa")]
+layout_mode = 2
+
+[node name="InventorySlot2" parent="Control/TabContainer/Inventory/PanelContainer/GridContainer" instance=ExtResource("3_o82wa")]
+layout_mode = 2
+
+[node name="ItemDescription" type="Label" parent="Control/TabContainer/Inventory"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 162.0
+offset_right = 221.0
+offset_bottom = 185.0
+text = "Objetos de Inventario."
+
+[node name="Quests" type="Control" parent="Control/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/TabContainer/Quests"]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 234.0
+offset_bottom = 214.0
+follow_focus = true
+scroll_vertical_custom_step = 100.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/TabContainer/Quests/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TabContainer/Quests/ScrollContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="QuestItem" parent="Control/TabContainer/Quests/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("5_q8ux2")]
+layout_mode = 2
+
+[node name="QuestItem2" parent="Control/TabContainer/Quests/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("5_q8ux2")]
+layout_mode = 2
+
+[node name="QuestItem3" parent="Control/TabContainer/Quests/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("5_q8ux2")]
+layout_mode = 2
+
+[node name="QuestItem4" parent="Control/TabContainer/Quests/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("5_q8ux2")]
+layout_mode = 2
+
+[node name="QuestItem5" parent="Control/TabContainer/Quests/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("5_q8ux2")]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TabContainer/Quests"]
+custom_minimum_size = Vector2(215, 44)
+layout_mode = 0
+offset_left = 250.0
+offset_top = 17.0
+offset_right = 465.0
+offset_bottom = 136.0
+theme_override_constants/separation = 5
+
+[node name="TitleLabel" type="Label" parent="Control/TabContainer/Quests/VBoxContainer"]
+custom_minimum_size = Vector2(215, 10)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_lkcgh")
+text = "Quest Title"
+
+[node name="DescriptionLabel" type="Label" parent="Control/TabContainer/Quests/VBoxContainer"]
+custom_minimum_size = Vector2(215, 10)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5689727, 0.56897277, 0.5689727, 1)
+theme_override_fonts/font = ExtResource("6_copjm")
+text = "..."
+
+[node name="Control" type="Control" parent="Control/TabContainer/Quests/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="QuestStepItem" parent="Control/TabContainer/Quests/VBoxContainer" instance=ExtResource("9_ylt5x")]
+layout_mode = 2
+
+[node name="QuestStepItem2" parent="Control/TabContainer/Quests/VBoxContainer" instance=ExtResource("9_ylt5x")]
+layout_mode = 2
+
+[node name="QuestStepItem3" parent="Control/TabContainer/Quests/VBoxContainer" instance=ExtResource("9_ylt5x")]
+layout_mode = 2
+
+[node name="System" type="Control" parent="Control/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TabContainer/System"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 154.0
+offset_top = -178.0
+offset_right = 342.0
+offset_bottom = -60.0
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ButtonSave" type="Button" parent="Control/TabContainer/System/VBoxContainer"]
+layout_mode = 2
+text = "GUARDAR"
+
+[node name="ButtonLoad" type="Button" parent="Control/TabContainer/System/VBoxContainer"]
+layout_mode = 2
+text = "CARGAR"
+
+[node name="ButtonQuit" type="Button" parent="Control/TabContainer/System/VBoxContainer"]
+layout_mode = 2
+text = "SALIR"
