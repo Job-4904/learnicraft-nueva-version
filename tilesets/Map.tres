@@ -1,11 +1,11 @@
-[gd_resource type="TileSet" load_steps=13 format=3 uid="uid://dy3j21gcdnchr"]
+[gd_resource type="TileSet" format=3 uid="uid://dy3j21gcdnchr"]
 
-[ext_resource type="Texture2D" uid="uid://c5uyry7cgg4l4" path="res://assets/game/(Full Map) part 1.png" id="1_buewe"]
-[ext_resource type="Texture2D" uid="uid://c8wxtd758c30k" path="res://assets/game/(Full Map) part 6.png" id="2_nltmc"]
-[ext_resource type="Texture2D" uid="uid://frt3kjcgul6r" path="res://assets/game/(Full Map) part 5.png" id="3_nnxbo"]
-[ext_resource type="Texture2D" uid="uid://bo1gvythqrnt" path="res://assets/game/(Full Map) part 4.png" id="4_1ti4m"]
-[ext_resource type="Texture2D" uid="uid://bhbqe6d3pap1m" path="res://assets/game/(Full Map) part 3.png" id="5_ccla0"]
-[ext_resource type="Texture2D" uid="uid://ht0l7upe0er" path="res://assets/game/(Full Map) part 2.png" id="6_tnp4w"]
+[ext_resource type="Texture2D" uid="uid://y6ku8cin3kwi" path="res://assets/game/(Full Map) part 1.png" id="1_buewe"]
+[ext_resource type="Texture2D" uid="uid://b7k0l8ui36518" path="res://assets/game/(Full Map) part 6.png" id="2_nltmc"]
+[ext_resource type="Texture2D" uid="uid://djb3roguc23rf" path="res://assets/game/(Full Map) part 5.png" id="3_nnxbo"]
+[ext_resource type="Texture2D" uid="uid://b4qaxb08xxpfh" path="res://assets/game/(Full Map) part 4.png" id="4_1ti4m"]
+[ext_resource type="Texture2D" uid="uid://dudia54amt0ed" path="res://assets/game/(Full Map) part 3.png" id="5_ccla0"]
+[ext_resource type="Texture2D" uid="uid://cmn8rc7icypl" path="res://assets/game/(Full Map) part 2.png" id="6_tnp4w"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_buewe"]
 texture = ExtResource("2_nltmc")

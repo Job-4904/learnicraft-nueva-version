@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=4 uid="uid://bk16y3dnc1vtj"]
+[gd_scene format=4 uid="uid://bk16y3dnc1vtj"]
 
 [ext_resource type="TileSet" uid="uid://dy3j21gcdnchr" path="res://tilesets/Map.tres" id="1_phybv"]
 
-[node name="Referencia" type="TileMapLayer"]
+[node name="Referencia" type="TileMapLayer" unique_id=224724641]
 visible = false
 tile_map_data = PackedByteArray("AAC//8//CwAAAAAAAAC//y8ADAAAAAAAAAA/AM//DQAAAAAAAAA/AC8ADgAAAAAAAAC/AM//DwAAAAAAAAC/AC8AEAAAAAAAAAA=")
 tile_set = ExtResource("1_phybv")

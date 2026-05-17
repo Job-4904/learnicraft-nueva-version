@@ -1,4 +1,4 @@
-[gd_scene load_steps=398 format=3 uid="uid://cby8nbg4ji0cu"]
+[gd_scene format=3 uid="uid://cby8nbg4ji0cu"]
 
 [ext_resource type="Script" uid="uid://cs1ra42bj101b" path="res://scenes/characters/player/player.gd" id="1_13qne"]
 [ext_resource type="Texture2D" uid="uid://cm6emc245elih" path="res://scenes/characters/lpc/01/standard/climb.png" id="2_13qne"]
@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://cwunnxws7tqr1" path="res://scenes/characters/lpc/01/standard/thrust.png" id="12_e3qrh"]
 [ext_resource type="Script" uid="uid://c2sn3n3k8yi81" path="res://scenes/other_components/interaction_component.gd" id="12_h7wbh"]
 [ext_resource type="Texture2D" uid="uid://ke5eekfq2xff" path="res://scenes/characters/lpc/01/standard/walk.png" id="13_5n7vk"]
-[ext_resource type="Texture2D" uid="uid://wqrm6ubdtd5c" path="res://scenes/characters/player/Shadow.png" id="16_6nfx3"]
+[ext_resource type="Texture2D" uid="uid://csfqxijv3ap8o" path="res://scenes/characters/player/Shadow.png" id="16_6nfx3"]
 [ext_resource type="Script" uid="uid://mtno4bfv2233" path="res://scenes/characters/player/idle_state.gd" id="17_13qne"]
 [ext_resource type="Script" uid="uid://dyct0evh3ikae" path="res://scenes/characters/player/walk_state.gd" id="18_gvn7f"]
 [ext_resource type="PackedScene" uid="uid://b4p8yxxnqnkls" path="res://scenes/Interactables/interactions.tscn" id="23_3hnlq"]
@@ -3209,77 +3209,77 @@ radius = 11.0
 radius = 3.999986
 height = 9.999966
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=669553357 groups=["player"]]
 z_index = 1
 y_sort_enabled = true
 collision_layer = 3
 collision_mask = 19
 script = ExtResource("1_13qne")
 
-[node name="LPCAnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="LPCAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=671225293]
 position = Vector2(0, -12.000001)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_oouo0")
 animation = &"spellcast_south"
 autoplay = "idle_south"
-frame_progress = 0.7897739
+frame_progress = 0.5729514
 script = ExtResource("2_nrrs3")
 spritesheets_path = "res://scenes/characters/lpc/01"
 animation_data = SubResource("Resource_8catd")
 metadata/_custom_type_script = "uid://dn724gbsh1jky"
 
-[node name="ShadowSprite" type="Sprite2D" parent="LPCAnimatedSprite2D"]
+[node name="ShadowSprite" type="Sprite2D" parent="LPCAnimatedSprite2D" unique_id=1717700900]
 modulate = Color(0, 0, 0, 0.49803922)
 light_mask = 0
 z_index = -1
 position = Vector2(0, 28.483597)
 texture = ExtResource("16_6nfx3")
 
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_node_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1283036381 node_paths=PackedStringArray("initial_node_state")]
 script = ExtResource("4_83dag")
 initial_node_state = NodePath("idle")
 
-[node name="idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite")]
+[node name="idle" type="Node" parent="StateMachine" unique_id=812356661 node_paths=PackedStringArray("player", "animated_sprite")]
 script = ExtResource("17_13qne")
 player = NodePath("../..")
 animated_sprite = NodePath("../../LPCAnimatedSprite2D")
 
-[node name="walk" type="Node" parent="StateMachine" node_paths=PackedStringArray("player", "animated_sprite")]
+[node name="walk" type="Node" parent="StateMachine" unique_id=2002083429 node_paths=PackedStringArray("player", "animated_sprite")]
 script = ExtResource("18_gvn7f")
 player = NodePath("../..")
 animated_sprite = NodePath("../../LPCAnimatedSprite2D")
 
-[node name="HitComponent" parent="." instance=ExtResource("10_13qne")]
+[node name="HitComponent" parent="." unique_id=470679124 instance=ExtResource("10_13qne")]
 visible = false
 
-[node name="HitComponentCollisionShape2D" type="CollisionShape2D" parent="HitComponent"]
+[node name="HitComponentCollisionShape2D" type="CollisionShape2D" parent="HitComponent" unique_id=1225217419]
 shape = SubResource("CircleShape2D_djydg")
 debug_color = Color(0.9867851, 0, 0.31167185, 0.41960785)
 
-[node name="HurtBox" type="Area2D" parent="."]
+[node name="HurtBox" type="Area2D" parent="." unique_id=194574701]
 visible = false
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1624783956]
 position = Vector2(0, -9)
 shape = SubResource("CircleShape2D_blysn")
 debug_color = Color(0.76105607, 0.45177954, 0, 0.41960785)
 
-[node name="InteractionComponent" parent="." instance=ExtResource("11_gvn7f")]
+[node name="InteractionComponent" parent="." unique_id=159550543 instance=ExtResource("11_gvn7f")]
 visible = false
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("12_h7wbh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionComponent" unique_id=1256901281]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_bsn6e")
 
-[node name="Interactions" parent="." instance=ExtResource("23_3hnlq")]
+[node name="Interactions" parent="." unique_id=1055067267 instance=ExtResource("23_3hnlq")]
 visible = false
 position = Vector2(0, -2)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=317098295]
 position = Vector2(0, -1)
 rotation = -1.5734239
 shape = SubResource("CapsuleShape2D_fphnt")

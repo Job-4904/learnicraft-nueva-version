@@ -1,8 +1,8 @@
-[gd_scene load_steps=13 format=3 uid="uid://dvhdmorcq4463"]
+[gd_scene format=3 uid="uid://dvhdmorcq4463"]
 
 [ext_resource type="Script" uid="uid://txbxyt1176f4" path="res://npc/scripts/npc.gd" id="1_nhy3c"]
 [ext_resource type="Texture2D" uid="uid://cb6seihh7tb3g" path="res://npc/sprites/npc_sprite_02.png" id="2_3i1kj"]
-[ext_resource type="Texture2D" uid="uid://wqrm6ubdtd5c" path="res://scenes/characters/player/Shadow.png" id="3_3i1kj"]
+[ext_resource type="Texture2D" uid="uid://csfqxijv3ap8o" path="res://scenes/characters/player/Shadow.png" id="3_3i1kj"]
 
 [sub_resource type="Animation" id="Animation_o6cys"]
 length = 0.001
@@ -130,7 +130,7 @@ _data = {
 radius = 5.999979
 height = 22.005178
 
-[node name="Npc" type="CharacterBody2D"]
+[node name="Npc" type="CharacterBody2D" unique_id=1405984442]
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(0.47, 0.47)
@@ -138,24 +138,22 @@ collision_layer = 0
 collision_mask = 16
 script = ExtResource("1_nhy3c")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=966619394]
 position = Vector2(1.1920929e-07, -20.5)
 scale = Vector2(0.95, 0.953125)
 texture = ExtResource("2_3i1kj")
 hframes = 15
 
-[node name="ShadowSprite" type="Sprite2D" parent="Sprite2D"]
+[node name="ShadowSprite" type="Sprite2D" parent="Sprite2D" unique_id=1115094708]
 modulate = Color(0, 0, 0, 0.49803922)
 light_mask = 0
 z_index = -1
 position = Vector2(0, 20.983599)
 texture = ExtResource("3_3i1kj")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_fnhme")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2089784332]
+libraries/ = SubResource("AnimationLibrary_fnhme")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=956544685]
 rotation = -1.5734239
 shape = SubResource("CapsuleShape2D_o6cys")

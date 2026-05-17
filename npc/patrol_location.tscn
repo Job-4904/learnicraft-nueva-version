@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://d31ayrd2auxyg"]
+[gd_scene format=3 uid="uid://d31ayrd2auxyg"]
 
 [ext_resource type="Script" uid="uid://5ub5bk10bxr5" path="res://npc/scripts/patrol_location.gd" id="1_xdeq0"]
 
@@ -18,45 +18,63 @@ fill_to = Vector2(0.5, 0)
 subpixel_positioning = 0
 msdf_pixel_range = 14
 msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
 cache/0/14/0/ascent = 0.0
 cache/0/14/0/descent = 0.0
 cache/0/14/0/underline_position = 0.0
 cache/0/14/0/underline_thickness = 0.0
 cache/0/14/0/scale = 1.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
 
 [sub_resource type="FontFile" id="FontFile_rlkg0"]
 subpixel_positioning = 0
 msdf_pixel_range = 14
 msdf_size = 128
-cache/0/8/0/ascent = 0.0
-cache/0/8/0/descent = 0.0
-cache/0/8/0/underline_position = 0.0
-cache/0/8/0/underline_thickness = 0.0
-cache/0/8/0/scale = 1.0
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
 cache/0/16/0/ascent = 0.0
 cache/0/16/0/descent = 0.0
 cache/0/16/0/underline_position = 0.0
 cache/0/16/0/underline_thickness = 0.0
 cache/0/16/0/scale = 1.0
+cache/0/8/0/ascent = 0.0
+cache/0/8/0/descent = 0.0
+cache/0/8/0/underline_position = 0.0
+cache/0/8/0/underline_thickness = 0.0
+cache/0/8/0/scale = 1.0
 
-[node name="PatrolLocation" type="Node2D"]
+[node name="PatrolLocation" type="Node2D" unique_id=504732057]
 show_behind_parent = true
 script = ExtResource("1_xdeq0")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=826198948]
 texture = SubResource("GradientTexture2D_rlkg0")
 
-[node name="Line2D" type="Line2D" parent="Sprite2D"]
+[node name="Line2D" type="Line2D" parent="Sprite2D" unique_id=581262953]
 points = PackedVector2Array(0, 0, 10, 0)
 width = 1.0
 default_color = Color(1, 1, 1, 0.808)
 
-[node name="Label" type="Label" parent="Sprite2D"]
+[node name="Label" type="Label" parent="Sprite2D" unique_id=546187980]
 offset_left = -4.0
 offset_top = -10.0
 offset_right = 6.0
@@ -66,7 +84,7 @@ theme_override_fonts/font = SubResource("FontFile_xdeq0")
 theme_override_font_sizes/font_size = 14
 text = "0"
 
-[node name="Label2" type="Label" parent="Sprite2D"]
+[node name="Label2" type="Label" parent="Sprite2D" unique_id=1101985246]
 offset_left = -12.0
 offset_top = 7.0
 offset_right = 13.0
