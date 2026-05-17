@@ -1,9 +1,9 @@
-[gd_scene format=3 uid="uid://c0ekd8j8r0doh"]
+[gd_scene load_steps=15 format=3 uid="uid://c0ekd8j8r0doh"]
 
 [ext_resource type="Script" uid="uid://cuho1dq7ro2vi" path="res://scenes/Interactables/TreasureChest/treasure_chest.gd" id="1_tln0u"]
-[ext_resource type="Texture2D" uid="uid://1qwonbmj15b2" path="res://scenes/Interactables/TreasureChest/treasure-chest.png" id="2_e0gtp"]
-[ext_resource type="Texture2D" uid="uid://vodo6ykmwlon" path="res://scenes/Items/sprites/items.png" id="3_e0gtp"]
-[ext_resource type="AudioStream" uid="uid://ba47yc4dow6e0" path="res://scenes/Interactables/TreasureChest/treasure-open.wav" id="4_km1n8"]
+[ext_resource type="Texture2D" uid="uid://wcse5cis543l" path="res://scenes/Interactables/TreasureChest/treasure-chest.png" id="2_e0gtp"]
+[ext_resource type="Texture2D" uid="uid://bhhvw3t8lnl6y" path="res://scenes/Items/sprites/items.png" id="3_e0gtp"]
+[ext_resource type="AudioStream" uid="uid://4xeeibrtmq3p" path="res://scenes/Interactables/TreasureChest/treasure-open.wav" id="4_km1n8"]
 [ext_resource type="PackedScene" uid="uid://djcolg4y0s5ja" path="res://scripts/00_Globals/PersistentDataHelper/persintent_data_handler.tscn" id="5_dhxp7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_km1n8"]
@@ -14,25 +14,16 @@ region = Rect2(0, 0, 32, 32)
 subpixel_positioning = 0
 msdf_pixel_range = 14
 msdf_size = 128
-cache/0/variation_coordinates = {}
-cache/0/face_index = 0
-cache/0/embolden = 0.0
-cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
-cache/0/spacing_top = 0
-cache/0/spacing_bottom = 0
-cache/0/spacing_space = 0
-cache/0/spacing_glyph = 0
-cache/0/baseline_offset = 0.0
-cache/0/16/0/ascent = 0.0
-cache/0/16/0/descent = 0.0
-cache/0/16/0/underline_position = 0.0
-cache/0/16/0/underline_thickness = 0.0
-cache/0/16/0/scale = 1.0
 cache/0/10/0/ascent = 0.0
 cache/0/10/0/descent = 0.0
 cache/0/10/0/underline_position = 0.0
 cache/0/10/0/underline_thickness = 0.0
 cache/0/10/0/scale = 1.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
 
 [sub_resource type="Animation" id="Animation_km1n8"]
 length = 0.001
@@ -220,24 +211,24 @@ size = Vector2(30, 9)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_km1n8"]
 size = Vector2(39, 20)
 
-[node name="TreasureChest" type="Node2D" unique_id=1248725281]
+[node name="TreasureChest" type="Node2D"]
 process_mode = 3
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(0.35, 0.35)
 script = ExtResource("1_tln0u")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=604260951]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -10)
 texture = ExtResource("2_e0gtp")
 hframes = 2
 
-[node name="ItemSprite" type="Sprite2D" parent="." unique_id=81650124]
+[node name="ItemSprite" type="Sprite2D" parent="."]
 visible = false
 z_index = 1
 texture = SubResource("AtlasTexture_km1n8")
 
-[node name="Label" type="Label" parent="ItemSprite" unique_id=500869102]
+[node name="Label" type="Label" parent="ItemSprite"]
 offset_left = 7.0
 offset_top = -7.0
 offset_right = 47.0
@@ -247,28 +238,30 @@ theme_override_constants/outline_size = 6
 theme_override_fonts/font = SubResource("FontFile_km1n8")
 theme_override_font_sizes/font_size = 10
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1044568801]
-libraries/ = SubResource("AnimationLibrary_dhxp7")
-autoplay = &"closed"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_dhxp7")
+}
+autoplay = "closed"
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=181804936]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1328130588]
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
 collision_layer = 16
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=935968298]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(0, 5.5)
 shape = SubResource("RectangleShape2D_e0gtp")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1401541845]
+[node name="Area2D" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1780052304]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(0.5, 5)
 shape = SubResource("RectangleShape2D_km1n8")
 debug_color = Color(0.9924192, 0, 0.25865582, 0.41960785)
 
-[node name="IsOpen" parent="." unique_id=643258428 instance=ExtResource("5_dhxp7")]
+[node name="IsOpen" parent="." instance=ExtResource("5_dhxp7")]

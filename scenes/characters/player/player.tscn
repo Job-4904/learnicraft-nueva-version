@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://cwunnxws7tqr1" path="res://scenes/characters/lpc/01/standard/thrust.png" id="12_e3qrh"]
 [ext_resource type="Script" uid="uid://c2sn3n3k8yi81" path="res://scenes/other_components/interaction_component.gd" id="12_h7wbh"]
 [ext_resource type="Texture2D" uid="uid://ke5eekfq2xff" path="res://scenes/characters/lpc/01/standard/walk.png" id="13_5n7vk"]
-[ext_resource type="Texture2D" uid="uid://csfqxijv3ap8o" path="res://scenes/characters/player/Shadow.png" id="16_6nfx3"]
+[ext_resource type="Texture2D" path="res://scenes/characters/player/Shadow.png" id="16_6nfx3"]
 [ext_resource type="Script" uid="uid://mtno4bfv2233" path="res://scenes/characters/player/idle_state.gd" id="17_13qne"]
 [ext_resource type="Script" uid="uid://dyct0evh3ikae" path="res://scenes/characters/player/walk_state.gd" id="18_gvn7f"]
 [ext_resource type="PackedScene" uid="uid://b4p8yxxnqnkls" path="res://scenes/Interactables/interactions.tscn" id="23_3hnlq"]

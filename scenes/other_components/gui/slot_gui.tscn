@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4au1vkp5m8jj"]
 
 [ext_resource type="Script" uid="uid://cx2dvbyw4oq5s" path="res://scenes/other_components/gui/slot_gui.gd" id="1_tobkg"]
-[ext_resource type="Texture2D" uid="uid://b3q2hwudf1jbi" path="res://assets/other_ui/inventorySlot.png" id="2_buyvv"]
+[ext_resource type="Texture2D" path="res://assets/other_ui/inventorySlot.png" id="2_buyvv"]
 
 [node name="Slot" type="Button" unique_id=1054310101]
 self_modulate = Color(1, 1, 1, 0)

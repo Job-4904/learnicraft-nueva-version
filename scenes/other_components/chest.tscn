@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://c78jl1jdbflry"]
+[gd_scene load_steps=10 format=3 uid="uid://b5n5yq6g8hacr"]
 
 [ext_resource type="Script" uid="uid://f41hk324adf6" path="res://scenes/other_components/chest.gd" id="1_sy5e1"]
 [ext_resource type="Script" uid="uid://m5e6scbba30b" path="res://resources/inventory/inventory_item.gd" id="2_yhylo"]
@@ -95,7 +95,7 @@ _data = {
 &"open": SubResource("Animation_oii8l")
 }
 
-[node name="Chest" type="StaticBody2D" unique_id=1484078149]
+[node name="Chest" type="StaticBody2D"]
 z_index = 1
 y_sort_enabled = true
 collision_layer = 3
@@ -106,22 +106,24 @@ ExtResource("4_ilhio"): 5,
 ExtResource("3_w02o5"): 1
 })
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=138022999]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_oii8l")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1329979600]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -8)
 texture = ExtResource("5_t74h2")
 hframes = 2
 region_enabled = true
 region_rect = Rect2(0, 32, 32, 16)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1995579022]
-libraries/ = SubResource("AnimationLibrary_sy5e1")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_sy5e1")
+}
 
-[node name="ItemStartPos" type="Marker2D" parent="." unique_id=1866684367]
+[node name="ItemStartPos" type="Marker2D" parent="."]
 position = Vector2(0, -8)
 
-[node name="ItemEndPos" type="Marker2D" parent="." unique_id=1561887700]
+[node name="ItemEndPos" type="Marker2D" parent="."]
 position = Vector2(0, -20)

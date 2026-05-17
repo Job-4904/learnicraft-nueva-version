@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cygxq15be4kww"]
 
 [ext_resource type="Script" uid="uid://2366kbdo61tm" path="res://scenes/ui_definitive/inventory_gui.gd" id="1_xbyvm"]
-[ext_resource type="Texture2D" uid="uid://dbo3voopm48ag" path="res://assets/other_ui/InventoryRect.png" id="1_yr3bd"]
+[ext_resource type="Texture2D" path="res://assets/other_ui/InventoryRect.png" id="1_yr3bd"]
 [ext_resource type="PackedScene" uid="uid://4au1vkp5m8jj" path="res://scenes/other_components/gui/slot_gui.tscn" id="2_432mi"]
 [ext_resource type="PackedScene" uid="uid://dtdnxhrjcemp7" path="res://scenes/other_components/gui/info_panel.tscn" id="4_xereh"]
 

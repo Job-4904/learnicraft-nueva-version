@@ -1,7 +1,7 @@
-[gd_resource type="TileSet" format=3 uid="uid://eactw83o1ksh"]
+[gd_resource type="TileSet" load_steps=7 format=3 uid="uid://eactw83o1ksh"]
 
 [ext_resource type="Texture2D" uid="uid://dpkf82ywu8536" path="res://assets/game/tilesets/city/tilemap_packed.png" id="1_3d26k"]
-[ext_resource type="Texture2D" uid="uid://dtpysj7jug7om" path="res://assets/game/tilesets/city/CP_V1.0.4.png" id="2_hcynv"]
+[ext_resource type="Texture2D" uid="uid://dqkuupp7sdo2f" path="res://assets/game/tilesets/city/CP_V1.0.4.png" id="2_hcynv"]
 [ext_resource type="Texture2D" uid="uid://bwl3sop7847md" path="res://assets/game/tilesets/city/tilemap_packed_2.png" id="4_nkdee"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0hjx7"]
