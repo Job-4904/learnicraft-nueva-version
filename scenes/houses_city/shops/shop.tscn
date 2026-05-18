@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=4 uid="uid://brnarkxk1m1k1"]
 
-[ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house.gd" id="1_kd4q6"]
-[ext_resource type="TileSet" uid="uid://cmq63jr24y27i" path="res://scenes/houses_city/buildings.tres" id="2_kd4q6"]
+[ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_kd4q6"]
+[ext_resource type="TileSet" uid="uid://cmq63jr24y27i" path="res://scenes/houses_city/shops/buildings.tres" id="2_kd4q6"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_v8ktx"]
 [ext_resource type="Script" uid="uid://e4147fp5miog" path="res://scenes/houses_city/anchor_area.gd" id="4_i311p"]
 

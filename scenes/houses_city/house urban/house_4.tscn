@@ -1,16 +1,16 @@
-[gd_scene load_steps=8 format=3 uid="uid://grsca7viuuup"]
+[gd_scene load_steps=8 format=3 uid="uid://bgunyx42225fw"]
 
-[ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house.gd" id="1_d0d3u"]
-[ext_resource type="Texture2D" uid="uid://by5jmdsre2vm2" path="res://assets/game/tilesets/city/Buildings/Building7-frame0.png" id="2_d0d3u"]
-[ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_he03w"]
-[ext_resource type="Script" uid="uid://e4147fp5miog" path="res://scenes/houses_city/anchor_area.gd" id="4_lbq30"]
+[ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_sx4pg"]
+[ext_resource type="Texture2D" uid="uid://buqxmh5k4u4f8" path="res://assets/game/tilesets/city/Buildings/Building5-frame0.png" id="2_sx4pg"]
+[ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_ntvlr"]
+[ext_resource type="Script" uid="uid://e4147fp5miog" path="res://scenes/houses_city/anchor_area.gd" id="4_sght3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qtlar"]
-atlas = ExtResource("2_d0d3u")
-region = Rect2(0, 0, 100, 192)
+atlas = ExtResource("2_sx4pg")
+region = Rect2(0, 0, 239.57916, 144.49615)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ayhnw"]
-size = Vector2(14, 21)
+size = Vector2(22, 22)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_he03w"]
 size = Vector2(23, 15)
@@ -18,7 +18,7 @@ size = Vector2(23, 15)
 [node name="House" type="StaticBody2D"]
 z_index = 1
 y_sort_enabled = true
-script = ExtResource("1_d0d3u")
+script = ExtResource("1_sx4pg")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(6, -40)
@@ -29,24 +29,24 @@ texture = SubResource("AtlasTexture_qtlar")
 z_index = 1
 y_sort_enabled = true
 position = Vector2(0, -10)
-polygon = PackedVector2Array(-18, -28, 30, -28, 30, 8, -1, 8, -1, -19, -15, -19, -14, 8, -18, 8)
+polygon = PackedVector2Array(-53, -35, 65, -35, 65, 6, 0, 6, 1, -16, -22, -16, -22, 6, -53, 6)
 
 [node name="SceneTrigger" type="Area2D" parent="." groups=["triggers_escena"]]
-script = ExtResource("3_he03w")
+script = ExtResource("3_ntvlr")
 connected_scene = "uid://d01u12jpjlbnn"
 entrance_name = "World"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger"]
-position = Vector2(-8, -18.5)
+position = Vector2(-11, -15)
 shape = SubResource("RectangleShape2D_ayhnw")
 
 [node name="AnchorArea" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 3
-script = ExtResource("4_lbq30")
+script = ExtResource("4_sght3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnchorArea"]
-position = Vector2(-7.5, 5.5)
+position = Vector2(-11, 4)
 shape = SubResource("RectangleShape2D_he03w")
 
 [connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

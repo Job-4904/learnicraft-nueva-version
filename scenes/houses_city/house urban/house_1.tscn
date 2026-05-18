@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://grsca7viuuup"]
+
+[ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_d0d3u"]
+[ext_resource type="Texture2D" uid="uid://by5jmdsre2vm2" path="res://assets/game/tilesets/city/Buildings/Building7-frame0.png" id="2_d0d3u"]
+[ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_he03w"]
+[ext_resource type="Script" uid="uid://e4147fp5miog" path="res://scenes/houses_city/anchor_area.gd" id="4_lbq30"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtlar"]
+atlas = ExtResource("2_d0d3u")
+region = Rect2(0, 0, 100, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ayhnw"]
+size = Vector2(14, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_he03w"]
+size = Vector2(23, 15)
+
+[node name="House" type="StaticBody2D"]
+z_index = 1
+y_sort_enabled = true
+script = ExtResource("1_d0d3u")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(6, -40)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_qtlar")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(0, -10)
+polygon = PackedVector2Array(-18, -28, 30, -28, 30, 8, -1, 8, -1, -19, -15, -19, -14, 8, -18, 8)
+
+[node name="SceneTrigger" type="Area2D" parent="." groups=["triggers_escena"]]
+script = ExtResource("3_he03w")
+connected_scene = "uid://d01u12jpjlbnn"
+entrance_name = "World"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger"]
+position = Vector2(-8, -18.5)
+shape = SubResource("RectangleShape2D_ayhnw")
+
+[node name="AnchorArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("4_lbq30")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnchorArea"]
+position = Vector2(-7.5, 5.5)
+shape = SubResource("RectangleShape2D_he03w")
+
+[connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

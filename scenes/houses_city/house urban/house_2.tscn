@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://crsp1pvl4j1q1"]
 
-[ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house.gd" id="1_vljxf"]
+[ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_vljxf"]
 [ext_resource type="Texture2D" uid="uid://bc736fm5cm25c" path="res://assets/game/tilesets/city/Buildings/Building2-frame0.png" id="2_vljxf"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_hvf0h"]
 [ext_resource type="Script" uid="uid://e4147fp5miog" path="res://scenes/houses_city/anchor_area.gd" id="4_8vd3o"]
