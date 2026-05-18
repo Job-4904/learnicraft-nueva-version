@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://crsp1pvl4j1q1"]
+[gd_scene format=3 uid="uid://crsp1pvl4j1q1"]
 
 [ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_vljxf"]
 [ext_resource type="Texture2D" uid="uid://bc736fm5cm25c" path="res://assets/game/tilesets/city/Buildings/Building2-frame0.png" id="2_vljxf"]
@@ -14,35 +14,35 @@ size = Vector2(14, 23)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hvf0h"]
 
-[node name="House" type="StaticBody2D"]
+[node name="House" type="StaticBody2D" unique_id=855055305]
 z_index = 1
 y_sort_enabled = true
 script = ExtResource("1_vljxf")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2101976081]
 position = Vector2(0, -44)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_qtlar")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1198196285]
 position = Vector2(0, -10)
 polygon = PackedVector2Array(-39, -25, 39, -24, 39, 9, 32, 9, 32, -13, 18, -13, 18, 10, -40, 10)
 
-[node name="SceneTrigger" type="Area2D" parent="."]
+[node name="SceneTrigger" type="Area2D" parent="." unique_id=389450040]
 script = ExtResource("3_hvf0h")
 connected_scene = "uid://cpv7yl8i28ahn"
 entrance_name = "World"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger" unique_id=1337499831]
 position = Vector2(25, -11.5)
 shape = SubResource("RectangleShape2D_ayhnw")
 
-[node name="AnchorArea" type="Area2D" parent="."]
+[node name="AnchorArea" type="Area2D" parent="." unique_id=2071700922]
 collision_layer = 0
 collision_mask = 3
 script = ExtResource("4_8vd3o")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnchorArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnchorArea" unique_id=22541897]
 position = Vector2(25, 10)
 shape = SubResource("RectangleShape2D_hvf0h")
 

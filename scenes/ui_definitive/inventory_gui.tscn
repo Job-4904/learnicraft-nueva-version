@@ -1,11 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://cygxq15be4kww"]
+[gd_scene format=3 uid="uid://cygxq15be4kww"]
 
 [ext_resource type="Script" uid="uid://2366kbdo61tm" path="res://scenes/ui_definitive/inventory_gui.gd" id="1_xbyvm"]
-[ext_resource type="Texture2D" uid="uid://ckwlo1egwfsqv" path="res://assets/other_ui/InventoryRect.png" id="1_yr3bd"]
+[ext_resource type="Texture2D" path="res://assets/other_ui/InventoryRect.png" id="1_yr3bd"]
 [ext_resource type="PackedScene" uid="uid://4au1vkp5m8jj" path="res://scenes/other_components/gui/slot_gui.tscn" id="2_432mi"]
 [ext_resource type="PackedScene" uid="uid://dtdnxhrjcemp7" path="res://scenes/other_components/gui/info_panel.tscn" id="4_xereh"]
 
-[node name="InventoryGui" type="Control"]
+[node name="InventoryGui" type="Control" unique_id=2097590390]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +16,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 script = ExtResource("1_xbyvm")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1180959570]
 custom_minimum_size = Vector2(138, 90)
 layout_mode = 1
 anchors_preset = 8
@@ -36,7 +36,7 @@ patch_margin_top = 6
 patch_margin_right = 6
 patch_margin_bottom = 6
 
-[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect"]
+[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect" unique_id=1149599994]
 layout_mode = 0
 offset_left = 11.0
 offset_top = 9.5
@@ -44,22 +44,22 @@ offset_right = 127.0
 offset_bottom = 30.0
 mouse_filter = 2
 
-[node name="Slot" parent="NinePatchRect/HBoxContainer" instance=ExtResource("2_432mi")]
+[node name="Slot" parent="NinePatchRect/HBoxContainer" unique_id=1029294978 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot2" parent="NinePatchRect/HBoxContainer" instance=ExtResource("2_432mi")]
+[node name="Slot2" parent="NinePatchRect/HBoxContainer" unique_id=921874858 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot3" parent="NinePatchRect/HBoxContainer" instance=ExtResource("2_432mi")]
+[node name="Slot3" parent="NinePatchRect/HBoxContainer" unique_id=206548228 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot4" parent="NinePatchRect/HBoxContainer" instance=ExtResource("2_432mi")]
+[node name="Slot4" parent="NinePatchRect/HBoxContainer" unique_id=317520777 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot5" parent="NinePatchRect/HBoxContainer" instance=ExtResource("2_432mi")]
+[node name="Slot5" parent="NinePatchRect/HBoxContainer" unique_id=997949258 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="GridContainer" type="GridContainer" parent="NinePatchRect"]
+[node name="GridContainer" type="GridContainer" parent="NinePatchRect" unique_id=504107413]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -76,37 +76,37 @@ mouse_filter = 2
 theme_override_constants/v_separation = 6
 columns = 5
 
-[node name="Slot" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot" parent="NinePatchRect/GridContainer" unique_id=1113308971 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot2" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot2" parent="NinePatchRect/GridContainer" unique_id=154118104 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot3" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot3" parent="NinePatchRect/GridContainer" unique_id=433652558 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot4" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot4" parent="NinePatchRect/GridContainer" unique_id=1273242244 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot5" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot5" parent="NinePatchRect/GridContainer" unique_id=306164616 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot6" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot6" parent="NinePatchRect/GridContainer" unique_id=2099222305 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot7" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot7" parent="NinePatchRect/GridContainer" unique_id=760907774 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot8" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot8" parent="NinePatchRect/GridContainer" unique_id=946014549 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot9" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot9" parent="NinePatchRect/GridContainer" unique_id=1822275559 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="Slot10" parent="NinePatchRect/GridContainer" instance=ExtResource("2_432mi")]
+[node name="Slot10" parent="NinePatchRect/GridContainer" unique_id=187813158 instance=ExtResource("2_432mi")]
 layout_mode = 2
 
-[node name="InfoPanel" parent="." instance=ExtResource("4_xereh")]
+[node name="InfoPanel" parent="." unique_id=145945703 instance=ExtResource("4_xereh")]
 visible = false
 layout_mode = 1
 offset_right = 84.0

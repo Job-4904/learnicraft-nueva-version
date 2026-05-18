@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://dnmjtjo2xh2lk"]
 
 [ext_resource type="Script" uid="uid://bldbvja7b2xdd" path="res://GUI/save_menu.gd" id="1_rnyxm"]
-[ext_resource type="Texture2D" uid="uid://bhhvw3t8lnl6y" path="res://scenes/Items/sprites/items.png" id="2_hd4ei"]
+[ext_resource type="Texture2D"  path="res://scenes/Items/sprites/items.png" id="2_hd4ei"]
 [ext_resource type="Script" uid="uid://q7bmifmyxihf" path="res://GUI/inventory/scripts/inventory_ui.gd" id="3_idgac"]
 [ext_resource type="PackedScene" uid="uid://c8fblfknfpqjm" path="res://GUI/inventory/inventory_slot.tscn" id="3_o82wa"]
 [ext_resource type="PackedScene" uid="uid://bsnn7xlip223p" path="res://GUI/quests/quest_item.tscn" id="5_q8ux2"]

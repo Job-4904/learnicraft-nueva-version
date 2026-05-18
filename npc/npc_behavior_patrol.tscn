@@ -1,9 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://dnu2e7srrpr5n"]
+[gd_scene format=3 uid="uid://dnu2e7srrpr5n"]
 
 [ext_resource type="Script" uid="uid://crd0mxdgko4nm" path="res://npc/scripts/npc_behavior_patrol.gd" id="1_pbuvt"]
 
-[node name="NpcBehaviorPatrol" type="Node2D"]
+[node name="NpcBehaviorPatrol" type="Node2D" unique_id=2131377773]
 script = ExtResource("1_pbuvt")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1677829293]
 one_shot = true

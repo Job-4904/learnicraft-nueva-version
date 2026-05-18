@@ -1,21 +1,21 @@
-[gd_scene load_steps=3 format=3 uid="uid://4au1vkp5m8jj"]
+[gd_scene format=3 uid="uid://4au1vkp5m8jj"]
 
 [ext_resource type="Script" uid="uid://cx2dvbyw4oq5s" path="res://scenes/other_components/gui/slot_gui.gd" id="1_tobkg"]
-[ext_resource type="Texture2D" uid="uid://cgxl82vy5b3vj" path="res://assets/other_ui/inventorySlot.png" id="2_buyvv"]
+[ext_resource type="Texture2D" path="res://assets/other_ui/inventorySlot.png" id="2_buyvv"]
 
-[node name="Slot" type="Button"]
+[node name="Slot" type="Button" unique_id=1054310101]
 self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(20, 20)
 offset_right = 20.0
 offset_bottom = 20.0
 script = ExtResource("1_tobkg")
 
-[node name="background" type="Sprite2D" parent="."]
+[node name="background" type="Sprite2D" parent="." unique_id=1072609494]
 texture = ExtResource("2_buyvv")
 centered = false
 vframes = 2
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1476779800]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 0
 offset_right = 20.0

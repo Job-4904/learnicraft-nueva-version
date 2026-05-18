@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://c78jl1jdbflry"]
+[gd_scene load_steps=10 format=3 uid="uid://b5n5yq6g8hacr"]
 
 [ext_resource type="Script" uid="uid://f41hk324adf6" path="res://scenes/other_components/chest.gd" id="1_sy5e1"]
 [ext_resource type="Script" uid="uid://m5e6scbba30b" path="res://resources/inventory/inventory_item.gd" id="2_yhylo"]

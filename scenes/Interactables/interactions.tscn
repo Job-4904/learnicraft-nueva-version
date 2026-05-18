@@ -1,19 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://b4p8yxxnqnkls"]
+[gd_scene format=3 uid="uid://b4p8yxxnqnkls"]
 
 [ext_resource type="Script" uid="uid://duigttot8nsut" path="res://scenes/Interactables/interactions.gd" id="1_ep7b4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fhl08"]
 
-[node name="Interactions" type="Node2D"]
+[node name="Interactions" type="Node2D" unique_id=1620563829]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("1_ep7b4")
 
-[node name="InteractionArea" type="Area2D" parent="."]
+[node name="InteractionArea" type="Area2D" parent="." unique_id=106624469]
 position = Vector2(0, 6)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1416799728]
 shape = SubResource("RectangleShape2D_fhl08")
 debug_color = Color(0.9880815, 0, 0.31109416, 0.41960785)

@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://8y0xdjcgbmew" path="res://scenes/houses_city/buildings/building1.tscn" id="8_8c33x"]
 [ext_resource type="PackedScene" uid="uid://brnarkxk1m1k1" path="res://scenes/houses_city/shops/shop.tscn" id="9_q418o"]
 [ext_resource type="PackedScene" uid="uid://c0ekd8j8r0doh" path="res://scenes/Interactables/TreasureChest/treasure_chest.tscn" id="9_xidr1"]
-[ext_resource type="PackedScene" uid="uid://c78jl1jdbflry" path="res://scenes/other_components/chest.tscn" id="10_csbb7"]
+[ext_resource type="PackedScene" uid="uid://b5n5yq6g8hacr" path="res://scenes/other_components/chest.tscn" id="10_csbb7"]
 [ext_resource type="Resource" uid="uid://bpfit3tnwae6r" path="res://scenes/Items/potion.tres" id="10_pj0xw"]
 [ext_resource type="PackedScene" uid="uid://dvhdmorcq4463" path="res://npc/npc.tscn" id="10_q418o"]
 [ext_resource type="PackedScene" uid="uid://dnu2e7srrpr5n" path="res://npc/npc_behavior_patrol.tscn" id="11_pj0xw"]
