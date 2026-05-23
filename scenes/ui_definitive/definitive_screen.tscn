@@ -50,19 +50,20 @@ animations = [{
 }]
 
 [node name="GameScreen" type="CanvasLayer"]
-scale = Vector2(0.4, 0.4)
-transform = Transform2D(0.4, 0, 0, 0.4, 0, 0)
+scale = Vector2(0.36, 0.36)
+transform = Transform2D(0.36, 0, 0, 0.36, 0, 0)
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 180.0
-offset_bottom = 94.66666
+offset_right = 208.14813
+offset_bottom = 116.85185
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)
 theme = ExtResource("1_xuyuf")
+theme_override_constants/margin_right = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2

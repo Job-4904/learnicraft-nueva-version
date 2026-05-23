@@ -1,62 +1,48 @@
-[gd_scene format=4 uid="uid://brnarkxk1m1k1"]
+[gd_scene load_steps=4 format=4 uid="uid://brnarkxk1m1k1"]
 
 [ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_kd4q6"]
 [ext_resource type="TileSet" uid="uid://cmq63jr24y27i" path="res://scenes/houses_city/shops/buildings.tres" id="2_kd4q6"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_v8ktx"]
-[ext_resource type="Script" uid="uid://e4147fp5miog" path="res://scenes/houses_city/anchor_area.gd" id="4_i311p"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8ktx"]
-size = Vector2(24, 25.75)
-
-[node name="Shop" type="StaticBody2D" unique_id=2010538772]
+[node name="Shop" type="StaticBody2D"]
 z_index = 1
 y_sort_enabled = true
 script = ExtResource("1_kd4q6")
 
-[node name="Walls" type="TileMapLayer" parent="." unique_id=643254836]
+[node name="Walls" type="TileMapLayer" parent="."]
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(1.5, 1.5)
-tile_map_data = PackedByteArray("AAD+////BAARAAMAAAD/////BAASAAMAAAACAP//BAASAAMAAAD+//7/BAARAAIAAAD///7/BAASAAIAAAACAP7/BAASAAIAAAADAP7/BAATAAIAAAADAP//BAATAAMAAAAAAP7/BAASAAIAAAAAAP//BAASAAMAAAABAP//BAAOAAoAAAABAP7/BAASAAIAAAADAP3/BAATAAEAAAAAAPz/BAASAAAAAAAAAP3/BAASAAEAAAABAPz/BAASAAAAAAABAP3/BAASAAEAAAACAPz/BAASAAAAAAACAP3/BAASAAEAAAD+//z/BAARAAAAAAD+//3/BAARAAEAAAD///z/BAASAAAAAAD///3/BAASAAEAAAADAPz/BAATAAAAAAA=")
+tile_map_data = PackedByteArray("AAD+////BAARAAMAAAD/////BAASAAMAAAACAP//BAAQAAMAAAD+//7/BAARAAIAAAD///7/BAASAAIAAAACAP7/BAAQAAAAAAADAP7/BAATAAIAAAADAP//BAATAAMAAAAAAP//BAAQAAMAAAABAP//BAAOAAoAAAABAP7/BAASAAIAAAADAP3/BAACAAUAAAAAAPz/BAABAAMAAAABAPz/BAABAAMAAAACAPz/BAABAAMAAAACAP3/BAABAAUAAAD+//z/BAAAAAMAAAD+//3/BAAAAAUAAAD///z/BAABAAMAAAADAPz/BAACAAMAAAD///3/BAABAAUAAAAAAP3/BAABAAUAAAABAP3/BAABAAUAAAAAAP7/BAAQAAAAAAA=")
 tile_set = ExtResource("2_kd4q6")
 
-[node name="Other" type="TileMapLayer" parent="." unique_id=1394807281]
+[node name="Other" type="TileMapLayer" parent="."]
 scale = Vector2(1.5, 1.5)
 tile_map_data = PackedByteArray("AAD+/wAABAABAAsAAAD//wAABAABAAsAAAAAAAAABAABAAsAAAACAAAABAABAAsAAAADAAAABAABAAsAAAA=")
 tile_set = ExtResource("2_kd4q6")
 
-[node name="Window" type="TileMapLayer" parent="." unique_id=1957475665]
+[node name="Window" type="TileMapLayer" parent="."]
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(1.5, 1.5)
-tile_map_data = PackedByteArray("AAAAAP//BAALAA8AAAACAP//BAALAA8AAAD/////BAAMABEAAAA=")
+tile_map_data = PackedByteArray("AAD/////BAAMABEAAAD///7/BAAMABAAAAACAP7/BAAMABAAAAAAAP//BAALAA8AAAADAPz/BAAKAAwAAAAAAPz/BAAKAAwAAAACAP//BAALAA8AAAAAAP7/BAAMABAAAAA=")
 tile_set = ExtResource("2_kd4q6")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1688947821]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 z_index = 1
 position = Vector2(0, -10)
 rotation = 0.001636135
 polygon = PackedVector2Array(-48, -57, 95, -57, 95.04079, 24.844534, 48.040844, 24.921432, 48, -14, 24, -14, 24, 25, -48, 25)
 
-[node name="SceneTrigger" type="Area2D" parent="." unique_id=490671238]
+[node name="SceneTrigger" type="Area2D" parent="."]
 z_index = 1
 script = ExtResource("3_v8ktx")
-connected_scene = "uid://cpv7yl8i28ahn"
 entrance_name = "World"
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SceneTrigger" unique_id=474156395]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SceneTrigger"]
 z_index = 1
 position = Vector2(47.000004, 2.000002)
 rotation = 0.001636135
 polygon = PackedVector2Array(0.9574547, -26.001606, 0.9967232, -2.0016353, -6.9787254, 13.011435, -14.978714, 13.024523, -23.003246, -1.9623681, -23.042513, -25.962337)
-
-[node name="AnchorArea" type="Area2D" parent="." unique_id=2046672043]
-collision_layer = 0
-collision_mask = 3
-script = ExtResource("4_i311p")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnchorArea" unique_id=671113597]
-position = Vector2(36, 28)
-shape = SubResource("RectangleShape2D_v8ktx")
 
 [connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

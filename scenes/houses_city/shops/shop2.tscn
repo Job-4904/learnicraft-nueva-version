@@ -1,12 +1,8 @@
-[gd_scene load_steps=6 format=4 uid="uid://cvafwwk62a018"]
+[gd_scene load_steps=4 format=4 uid="uid://cvafwwk62a018"]
 
 [ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_0spb6"]
 [ext_resource type="TileSet" uid="uid://cmq63jr24y27i" path="res://scenes/houses_city/shops/buildings.tres" id="2_3mmlk"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_ye47a"]
-[ext_resource type="Script" uid="uid://e4147fp5miog" path="res://scenes/houses_city/anchor_area.gd" id="4_l38r3"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8ktx"]
-size = Vector2(24, 25.75)
 
 [node name="Shop" type="StaticBody2D"]
 z_index = 1
@@ -29,7 +25,7 @@ tile_set = ExtResource("2_3mmlk")
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(1.5, 1.5)
-tile_map_data = PackedByteArray("AAAAAP//BAALAA8AAAACAP//BAALAA8AAAD/////BAAMABEAAAA=")
+tile_map_data = PackedByteArray("AAADAAAABAALAAwAAAAAAP//BAAMAA4AAAACAP//BAAMAA4AAAADAP3/BAAJAAwAAAD+//3/BAAKAAwAAAAAAAAABAALAAwAAAD+/wAABAALAAwAAAD+////BAALAAwAAAACAAAABAALAAwAAAADAP//BAALAAwAAAA=")
 tile_set = ExtResource("2_3mmlk")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
@@ -41,7 +37,6 @@ polygon = PackedVector2Array(-70.047356, -28.885435, 117.9524, -29.19303, 120.09
 [node name="SceneTrigger" type="Area2D" parent="."]
 z_index = 1
 script = ExtResource("3_ye47a")
-connected_scene = "uid://cpv7yl8i28ahn"
 entrance_name = "World"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SceneTrigger"]
@@ -50,14 +45,11 @@ position = Vector2(47, 26)
 rotation = 0.001636135
 polygon = PackedVector2Array(0.9574547, -26.001606, 0.9967232, -2.0016353, -5.967266, 20.00979, -14.967255, 20.024515, -23.003246, -1.9623681, -23.042513, -25.962337)
 
-[node name="AnchorArea" type="Area2D" parent="."]
-position = Vector2(0, 7)
-collision_layer = 0
-collision_mask = 3
-script = ExtResource("4_l38r3")
+[node name="EntranceMarkers" type="Node2D" parent="."]
+position = Vector2(45, 50)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnchorArea"]
-position = Vector2(36, 52)
-shape = SubResource("RectangleShape2D_v8ktx")
+[node name="World" type="Marker2D" parent="EntranceMarkers"]
+z_index = 1
+position = Vector2(-8, 12)
 
 [connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

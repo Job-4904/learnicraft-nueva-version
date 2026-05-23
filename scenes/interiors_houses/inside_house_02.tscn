@@ -1,23 +1,14 @@
-[gd_scene load_steps=7 format=4 uid="uid://cpv7yl8i28ahn"]
+[gd_scene load_steps=5 format=4 uid="uid://cpv7yl8i28ahn"]
 
 [ext_resource type="TileSet" uid="uid://ctc612yolyyd0" path="res://tilesets/walls.tres" id="1_sdk0c"]
 [ext_resource type="TileSet" uid="uid://cp7njpyxdj4w0" path="res://scenes/interiors_houses/objects.tres" id="2_p42mp"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_v4ll4"]
-[ext_resource type="Script" uid="uid://cv1edjjdmolok" path="res://scripts/camera/follow_cam.gd" id="4_8srrh"]
-
-[sub_resource type="GDScript" id="GDScript_8e8ew"]
-script/source = "extends BaseScene
-
-func _ready():
-	super() # Esto llama al código de BaseScene
-"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8e8ew"]
 size = Vector2(18.875, 8.25)
 
 [node name="InsideHouse" type="Node2D"]
 y_sort_enabled = true
-script = SubResource("GDScript_8e8ew")
 
 [node name="Background" type="TileMapLayer" parent="."]
 y_sort_enabled = true
@@ -48,23 +39,15 @@ tile_set = ExtResource("2_p42mp")
 
 [node name="World" type="Marker2D" parent="EntranceMarkers"]
 z_index = 1
-position = Vector2(120, 138)
+position = Vector2(120, 132)
 
-[node name="SceneTrigger" type="Area2D" parent="."]
+[node name="SceneTrigger" type="Area2D" parent="." node_paths=PackedStringArray("camera_limit_zone")]
 script = ExtResource("3_v4ll4")
-connected_scene = "uid://cv6ul5wil4h1g"
 entrance_name = "InsideHouse"
+camera_limit_zone = NodePath("")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger"]
 position = Vector2(120, 155)
 shape = SubResource("RectangleShape2D_8e8ew")
-
-[node name="FollowCam" type="Camera2D" parent="." node_paths=PackedStringArray("tilemap_layer")]
-position = Vector2(95, 95)
-zoom = Vector2(1.5, 1.5)
-position_smoothing_speed = 2.0
-rotation_smoothing_speed = 2.0
-script = ExtResource("4_8srrh")
-tilemap_layer = NodePath("../Background")
 
 [connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

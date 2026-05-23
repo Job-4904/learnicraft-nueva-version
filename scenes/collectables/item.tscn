@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cy2rx4mv5pskb" path="res://scenes/collectables/collectable.gd" id="1_ti13o"]
 [ext_resource type="Resource" uid="uid://cwwqi7v22h7ks" path="res://resources/inventory/items/item.tres" id="2_27mgs"]
-[ext_resource type="Texture2D" uid="uid://du7r7suu6er87" path="res://assets/other_ui/LifePot.png" id="3_upq6y"]
+[ext_resource type="Texture2D" uid="uid://dhwn3v46a42pq" path="res://assets/other_ui/LifePot.png" id="3_upq6y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ckvre"]
 resource_local_to_scene = true

@@ -1,15 +1,15 @@
-[gd_scene format=3 uid="uid://6o18i2gtv5mk"]
+[gd_scene load_steps=4 format=3 uid="uid://6o18i2gtv5mk"]
 
 [ext_resource type="Script" uid="uid://dn4n5e4ixvy8y" path="res://scenes/ui_definitive/canvas_layer.gd" id="1_wghuw"]
 [ext_resource type="PackedScene" uid="uid://cygxq15be4kww" path="res://scenes/ui_definitive/inventory_gui.tscn" id="2_fo1yb"]
 [ext_resource type="PackedScene" uid="uid://bitjtufclyduf" path="res://scenes/ui_definitive/hot_bar.tscn" id="3_o3u30"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=791594920]
+[node name="CanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_wghuw")
 
-[node name="InventoryGui" parent="." unique_id=1459826888 instance=ExtResource("2_fo1yb")]
+[node name="InventoryGui" parent="." instance=ExtResource("2_fo1yb")]
 
-[node name="HotBar" parent="." unique_id=1084127014 instance=ExtResource("3_o3u30")]
+[node name="HotBar" parent="." instance=ExtResource("3_o3u30")]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0

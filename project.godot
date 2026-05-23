@@ -17,6 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Learnicraft"
 run/main_scene="uid://cv6ul5wil4h1g"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+config/icon="uid://cuf6r56ne7mm0"
 
 [audio]
 
@@ -24,6 +25,7 @@ buses/default_bus_layout=""
 
 [autoload]
 
+NetworkManager="*res://scripts/NetworkManager.gd"
 SceneManager="*res://scripts/globals/scene_manager.tscn"
 SaveManager="*res://scripts/00_Globals/global_save_manager.gd"
 ToolManager="*res://scripts/globals/tool_manager.gd"
@@ -31,6 +33,7 @@ InventoryManager="*res://scripts/globals/inventory_manager.gd"
 DayAndNight="*res://scripts/globals/day_and_night.gd"
 GameDialogueManager="*res://scripts/globals/game_dialogue_manager.gd"
 PlayerManager="*res://scripts/00_Globals/global_player_manager.gd"
+GameManager="*res://scripts/00_Globals/game_manager.gd"
 SaveMenu="*res://GUI/save_menu.tscn"
 DialogSystem="*res://GUI/dialog_system/dialog_system.tscn"
 AutosaveService="*res://scripts/00_Globals/autosave_service.gd"
@@ -38,12 +41,13 @@ DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 
 [display]
 
-window/size/viewport_width=270
-window/size/viewport_height=142
+window/size/viewport_width=240
+window/size/viewport_height=135
 window/size/mode=2
 window/size/window_width_override=960
 window/size/window_height_override=540
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
 window/main_scene="uid://dgjo3mfqcvgbd"
 

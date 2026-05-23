@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=4 uid="uid://dtrmebskyydpv"]
+
+[ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_v3wbr"]
+[ext_resource type="TileSet" uid="uid://cmq63jr24y27i" path="res://scenes/houses_city/shops/buildings.tres" id="2_bw624"]
+[ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_wgag7"]
+
+[node name="Shop" type="StaticBody2D"]
+z_index = 1
+y_sort_enabled = true
+script = ExtResource("1_v3wbr")
+
+[node name="Walls" type="TileMapLayer" parent="."]
+z_index = 1
+y_sort_enabled = true
+scale = Vector2(1.5, 1.5)
+tile_map_data = PackedByteArray("AAD+////BAARAAcAAAD/////BAASAAcAAAACAP//BAAVAAMAAAD+//7/BAARAAUAAAD///7/BAASAAUAAAACAP7/BAASAAUAAAADAP7/BAASAAUAAAADAP//BAASAAcAAAAAAP//BAAQAAcAAAABAP7/BAASAAUAAAADAP3/BAASAAQAAAAAAPz/BAABAAUAAAABAPz/BAABAAUAAAACAPz/BAABAAUAAAD+//z/BAAAAAUAAAD+//3/BAARAAQAAAD///z/BAABAAUAAAADAPz/BAABAAUAAAD///3/BAASAAQAAAAAAP3/BAAQAAQAAAABAP3/BAASAAQAAAAAAP7/BAAQAAYAAAAEAP//BAATAAcAAAAEAP3/BAATAAQAAAAEAP7/BAATAAUAAAACAP3/BAASAAQAAAAEAPz/BAACAAUAAAAEAPv/BAACAAMAAAD+//v/BAAAAAMAAAD///v/BAABAAMAAAAAAPv/BAABAAMAAAABAPv/BAABAAMAAAABAP//BAASAAcAAAACAPv/BAABAAMAAAADAPv/BAABAAMAAAA=")
+tile_set = ExtResource("2_bw624")
+
+[node name="Other" type="TileMapLayer" parent="."]
+scale = Vector2(1.5, 1.5)
+tile_map_data = PackedByteArray("AAD+/wAABAABAAsAAAD//wAABAABAAsAAAAAAAAABAABAAsAAAACAAAABAABAAsAAAADAAAABAABAAsAAAAEAAAABAABAAsAAAA=")
+tile_set = ExtResource("2_bw624")
+
+[node name="Window" type="TileMapLayer" parent="."]
+z_index = 1
+y_sort_enabled = true
+scale = Vector2(1.5, 1.5)
+tile_map_data = PackedByteArray("AAAAAP3/BAAOAA8AAAAAAP7/BAAOABAAAAAAAP//BAAOABEAAAADAP//BAAMABEAAAACAP//BAAMABEAAAAEAP//BAALAA8AAAD/////BAALAA8AAAD+////BAALAA8AAAABAP//BAALAAoAAAACAPv/BAAJAAwAAAAAAPv/BAAJAAwAAAA=")
+tile_set = ExtResource("2_bw624")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+z_index = 1
+position = Vector2(0, -10)
+rotation = 0.001636135
+polygon = PackedVector2Array(-48, -57, 118.90659, -57.194626, 117.04076, 24.808538, 48.040844, 24.921432, 48, -14, 24, -14, 24, 25, -48, 25)
+
+[node name="SceneTrigger" type="Area2D" parent="."]
+z_index = 1
+script = ExtResource("3_wgag7")
+entrance_name = "World"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SceneTrigger"]
+z_index = 1
+position = Vector2(47.000004, 2.000002)
+rotation = 0.001636135
+polygon = PackedVector2Array(0.9574547, -26.001606, 0.9967232, -2.0016353, -6.9787254, 13.011435, -14.978714, 13.024523, -23.003246, -1.9623681, -23.042513, -25.962337)
+
+[node name="EntranceMarkers" type="Node2D" parent="."]
+position = Vector2(45, 50)
+
+[node name="World" type="Marker2D" parent="EntranceMarkers"]
+z_index = 1
+position = Vector2(-9, -18)
+
+[connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

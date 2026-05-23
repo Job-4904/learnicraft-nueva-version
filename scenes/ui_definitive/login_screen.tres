@@ -1,0 +1,45 @@
+[gd_resource type="Theme" load_steps=9 format=3 uid="uid://0cvm54pni1el"]
+
+[ext_resource type="FontFile" uid="uid://bf5sod46q4fkn" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="1_1knrx"]
+[ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_7i1tm"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_iuhxq"]
+[ext_resource type="FontFile" uid="uid://oo1xtoe01h2h" path="res://assets/ui/fonts/Saira/static/Saira_Expanded-Light.ttf" id="1_nutvu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1knrx"]
+atlas = ExtResource("1_iuhxq")
+region = Rect2(384, 64, 32, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_twjxk"]
+texture = SubResource("AtlasTexture_1knrx")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nutvu"]
+atlas = ExtResource("1_7i1tm")
+region = Rect2(65, 417, 62, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iuhxq"]
+texture = SubResource("AtlasTexture_nutvu")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(0, 0, 62, 14)
+modulate_color = Color(0.98830026, 0.999999, 0.69295245, 1)
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(0, 0, 0, 1)
+Button/font_sizes/font_size = 12
+Button/fonts/font = ExtResource("1_1knrx")
+Button/styles/normal = SubResource("StyleBoxTexture_twjxk")
+Label/colors/font_color = Color(1, 0.9882353, 0.7647059, 1)
+Label/constants/line_spacing = 0
+Label/fonts/font = ExtResource("1_nutvu")
+LineEdit/constants/minimum_character_width = 4
+LineEdit/styles/normal = SubResource("StyleBoxTexture_iuhxq")

@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://brnnct5lpwrfq"]
 
 [ext_resource type="Script" uid="uid://d35bp380rg1b" path="res://scenes/other_components/gui/hotbar_slot.gd" id="1_ppo7m"]
-[ext_resource type="Texture2D" uid="uid://cgxl82vy5b3vj" path="res://assets/other_ui/inventorySlot.png" id="2_ppo7m"]
+[ext_resource type="Texture2D" uid="uid://d24tx0bue5i75" path="res://assets/other_ui/New Piskel.png" id="2_caf5c"]
 [ext_resource type="PackedScene" uid="uid://nlahc2147n0x" path="res://scenes/other_components/gui/item_stack_gui.tscn" id="3_0utjn"]
 
 [node name="HotbarSlot" type="Button"]
@@ -11,7 +11,8 @@ offset_bottom = 20.0
 script = ExtResource("1_ppo7m")
 
 [node name="background" type="Sprite2D" parent="."]
-texture = ExtResource("2_ppo7m")
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("2_caf5c")
 centered = false
 vframes = 2
 

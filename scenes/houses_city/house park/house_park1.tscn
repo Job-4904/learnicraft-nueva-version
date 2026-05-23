@@ -1,9 +1,8 @@
-[gd_scene format=3 uid="uid://cqjh3g0ishca3"]
+[gd_scene load_steps=7 format=3 uid="uid://cqjh3g0ishca3"]
 
 [ext_resource type="Texture2D" uid="uid://b7ie4oa3iq10u" path="res://assets/game/other_tiles/TilesetHouse.png" id="1_d7po0"]
 [ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_kxmif"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_kxmif"]
-[ext_resource type="Script" uid="uid://e4147fp5miog" path="res://scenes/houses_city/anchor_area.gd" id="4_dbnep"]
 [ext_resource type="PackedScene" uid="uid://b8vnl2l6r0g3f" path="res://scenes/doors/door_house.tscn" id="5_mehnj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qtlar"]
@@ -11,45 +10,39 @@ atlas = ExtResource("1_d7po0")
 region = Rect2(0, 0, 64, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ayhnw"]
-size = Vector2(14, 15)
+size = Vector2(14, 12)
 
-[node name="House" type="StaticBody2D" unique_id=910564534]
+[node name="House" type="StaticBody2D"]
 z_index = 1
 y_sort_enabled = true
 script = ExtResource("1_kxmif")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=755907718]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -24)
 texture = SubResource("AtlasTexture_qtlar")
 
-[node name="Door" parent="." unique_id=1844808368 instance=ExtResource("5_mehnj")]
+[node name="Door" parent="." instance=ExtResource("5_mehnj")]
 z_index = 0
 position = Vector2(-11, -8)
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1712201523]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(0, -10)
 polygon = PackedVector2Array(-31, -21, 31, -21, 31, 4, 26, 10, -1, 10, -1, -2, -3, -4, -13, -4, -15, -2, -15, 10, -27, 10, -31, 4)
 
-[node name="SceneTrigger" type="Area2D" parent="." unique_id=2019999928 groups=["triggers_escena"]]
+[node name="SceneTrigger" type="Area2D" parent="." groups=["triggers_escena"]]
 script = ExtResource("3_kxmif")
-connected_scene = "uid://bggrwcygfdh78"
 entrance_name = "World"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger" unique_id=2011025387]
-position = Vector2(-8, -4.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger"]
+position = Vector2(-8, -6)
 shape = SubResource("RectangleShape2D_ayhnw")
 
-[node name="AnchorArea" type="Area2D" parent="." unique_id=941015785]
-collision_layer = 0
-collision_mask = 3
-script = ExtResource("4_dbnep")
+[node name="EntranceMarkers" type="Node2D" parent="."]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AnchorArea" unique_id=1849035563]
+[node name="World" type="Marker2D" parent="EntranceMarkers"]
 z_index = 1
-y_sort_enabled = true
-position = Vector2(1, 2)
-polygon = PackedVector2Array(-2, -2, 2, -2, 2, 16, -19, 16, -19, -2, -16, -2, -16, 13, -2, 13)
+position = Vector2(-8, 12)
 
 [connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

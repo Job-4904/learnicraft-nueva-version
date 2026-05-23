@@ -1,89 +1,91 @@
 class_name Player
 extends CharacterBody2D
 
-# --- SEÑALES ---
+@warning_ignore("unused_signal")
 signal direction_changed(new_direction: Vector2)
 
-# --- REFERENCIAS DE NODOS (LPC Plugin & Core) ---
-@onready var animated_sprite: LPCAnimatedSprite2D = $LPCAnimatedSprite2D
-@onready var hit_component: HitComponent = $HitComponent
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var hit_component: HitComponent = get_node_or_null("HitComponent") 
 
-# --- REFERENCIAS DE RECURSOS & INVENTARIO ---
 @export var inventory: Inventory 
 @export var current_tool: DataTypes.Tools = DataTypes.Tools.None
 
-# --- VARIABLES DE MOVIMIENTO ---
-@export var speed: int = 60 
-var player_direction: Vector2 = Vector2.ZERO # Vector de entrada bruto
-var cardinal_direction: Vector2 = Vector2.DOWN # Dirección fija para interacciones
+@export var speed: int = 40
+var cardinal_direction: Vector2 = Vector2.DOWN 
+var current_facing: String = "south" 
+var is_moving: bool = false
+
+func _enter_tree() -> void:
+	var peer_id = str(name).to_int()
+	if peer_id == 0: peer_id = 1
+	set_multiplayer_authority(peer_id)
+	if has_node("MultiplayerSynchronizer"):
+		$MultiplayerSynchronizer.set_multiplayer_authority(peer_id)
 
 func _ready() -> void:
-	# Registro en Singletons para persistencia y gestión de escena
-	PlayerManager.player = self
-	SceneManager.player = self 
-	
-	# Carga de posición desde el sistema de guardado (PostgreSQL persistencia)
-	if SaveManager.current_save.player.pos_x != 0:
-		global_position = Vector2(
-			SaveManager.current_save.player.pos_x,
-			SaveManager.current_save.player.pos_y
-		)
-	
-	# Conexión opcional con el ToolManager
-	# if ToolManager:
-	# 	ToolManager.tool_selected.connect(on_tool_selected)
+	if is_multiplayer_authority():
+		PlayerManager.player = self
+		if "player" in SceneManager: SceneManager.player = self
+		if SaveManager.current_save and SaveManager.current_save.get("player") and SaveManager.current_save.player.get("pos_x", 0) != 0:
+			global_position = Vector2(SaveManager.current_save.player.pos_x, SaveManager.current_save.player.pos_y)
+	else:
+		set_physics_process(false)
+		set_process(false)
+		if has_node("StateMachine"):
+			$StateMachine.set_physics_process(false)
+			$StateMachine.set_process(false)
+
+func _process(_delta: float) -> void:
+	if is_multiplayer_authority() and animation_player:
+		_sync_visuals.rpc(animation_player.current_animation)
+
+@rpc("call_remote", "unreliable")
+func _sync_visuals(anim_name: String) -> void:
+	if animation_player and animation_player.current_animation != anim_name:
+		animation_player.play(anim_name)
 
 func _physics_process(_delta: float) -> void:
-	# Procesamos la dirección cardinal para el sistema de interacciones
-	# Independientemente de si el movimiento lo hace la StateMachine o handle_input
+	if not is_multiplayer_authority(): return
 	if SceneManager.is_transitioning:
-		velocity = Vector2.ZERO # Detenemos el movimiento actual
+		velocity = Vector2.ZERO 
 		move_and_slide()
-		return # Salimos de la función para ignorar los inputs de WASD
+		return 
 	
-	_update_cardinal_direction()
-
-func _update_cardinal_direction() -> void:
-	# Obtenemos la intención de movimiento del usuario
-	var move_input = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	
-	if move_input == Vector2.ZERO:
-		return
-
-	var new_dir: Vector2 = cardinal_direction
-	
-	# Lógica de priorización de ejes (Evita diagonales en la lógica de interacción)
-	if abs(move_input.x) > abs(move_input.y):
-		new_dir = Vector2.LEFT if move_input.x < 0 else Vector2.RIGHT
-	else:
-		new_dir = Vector2.UP if move_input.y < 0 else Vector2.DOWN
-	
-	# Si la dirección cardinal cambió, notificamos al InteractionsHost
-	if new_dir != cardinal_direction:
-		cardinal_direction = new_dir
-		direction_changed.emit(cardinal_direction)
-		# Debug para verificar en consola durante el desarrollo
-		# print("Player: Nueva dirección cardinal establecida: ", cardinal_direction)
+	handle_input()
+	move_and_slide()
+	update_state_visuals()
 
 func handle_input() -> void:
-	# Función para movimiento simple (si no se usa StateMachine en algún estado)
+	# Volvemos a tu Input directo para que no se bloqueen las teclas
 	var move_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	velocity = move_direction * speed
 	
 	if move_direction != Vector2.ZERO:
-		player_direction = move_direction
+		velocity = move_direction * speed 
+		is_moving = true
+		
+		# Solo cambiamos la dirección si realmente se está presionando una tecla
+		if abs(move_direction.x) > abs(move_direction.y):
+			current_facing = "west" if move_direction.x < 0 else "east"
+		else:
+			current_facing = "north" if move_direction.y < 0 else "south"
+	else:
+		# FIX DEL BUG DE FLOTAR: En vez de frenar a cero instantáneamente,
+		# aplicamos una pequeña desaceleración. Esto evita que la animación parpadee.
+		velocity = velocity.move_toward(Vector2.ZERO, speed * 0.4)
+		if velocity.length() < 2:
+			velocity = Vector2.ZERO
+			is_moving = false
 
-# --- LÓGICA DE HERRAMIENTAS & SISTEMA DE HIT ---
-func on_tool_selected(tool: DataTypes.Tools) -> void:
-	current_tool = tool
-	if hit_component:
-		hit_component.current_tool = tool
+func update_state_visuals() -> void:
+	if not animation_player: return
+	var anim_name = ("walk_" if is_moving else "idle_") + current_facing
+	if animation_player.current_animation != anim_name:
+		animation_player.play(anim_name)
 
-# --- LÓGICA DE RECOLECCIÓN (Mundo Abierto / Sandbox) ---
 func _on_hurt_box_area_entered(area: Area2D) -> void:
-	if area.has_method("collect"):
-		area.collect(inventory)
+	if not is_multiplayer_authority(): return
+	if area.has_method("collect"): area.collect(inventory)
 
 func _unhandled_input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("interact"):
-		PlayerManager.interact_pressed.emit()
+	if not is_multiplayer_authority(): return
+	if Input.is_action_just_pressed("interact"): PlayerManager.interact_pressed.emit()
