@@ -1,10 +1,146 @@
-[gd_scene load_steps=4 format=3 uid="uid://dl2cq71d16f1p"]
+[gd_scene format=3 uid="uid://dl2cq71d16f1p"]
 
 [ext_resource type="Theme" uid="uid://0cvm54pni1el" path="res://scenes/ui_definitive/login_screen.tres" id="1_2pxth"]
 [ext_resource type="Script" uid="uid://ch2kav3vbeubq" path="res://scenes/ui_definitive/register_screen.gd" id="2_2pxth"]
-[ext_resource type="Texture2D" uid="uid://dx4ytx1y8mqrb" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="3_q75e0"]
+[ext_resource type="Texture2D" uid="uid://bieg8w1jx5ta6" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_75nfc"]
+[ext_resource type="Texture2D" uid="uid://dv3ibqsu2jia4" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="3_q75e0"]
+[ext_resource type="Texture2D" uid="uid://cuf6r56ne7mm0" path="res://icon.png" id="5_q75e0"]
 
-[node name="RegisterScreen" type="Control"]
+[sub_resource type="Animation" id="Animation_vbtqh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fondo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-12.40625, -36.667)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NinePatchRect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(294.18832, 58.33333)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("NinePatchRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.6666665, 323.3333)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TextureRect:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_y3o0h"]
+resource_name = "fondo animado"
+length = 30.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fondo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 29.866665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-12.40625, -36.667), Vector2(-982.406, -36.667)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NinePatchRect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(294.188, 558.333), Vector2(294.18832, 58.33333)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("NinePatchRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(-0.3, 0, 1, 2, 3, 4, 5, 6, 7, 7.9666667, 8.933333, 9.966666, 10.933333, 12.033334, 13.033334, 14, 14.966666, 16, 16.966667, 18, 18.966667, 20, 20.966667, 21.933332, 23, 23.966667, 25, 25.933332, 27, 27.966667, 28.966667, 30.033333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(6.6666665, 323.3333), Vector2(6.667, 538.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TextureRect:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(-0.2666667, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q75e0"]
+_data = {
+&"RESET": SubResource("Animation_vbtqh"),
+&"fondo animado": SubResource("Animation_y3o0h")
+}
+
+[node name="RegisterScreen" type="Control" unique_id=1356066723]
 layout_mode = 3
 anchor_right = 1.557
 anchor_bottom = 1.9890001
@@ -16,7 +152,26 @@ scale = Vector2(0.3, 0.3)
 theme = ExtResource("1_2pxth")
 script = ExtResource("2_2pxth")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
+[node name="Fondo" type="TextureRect" parent="." unique_id=2093136937]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.40625
+offset_top = -36.667
+offset_right = 3916.0166
+offset_bottom = 1013.9997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_75nfc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=346515927]
+libraries/ = SubResource("AnimationLibrary_q75e0")
+autoplay = &"fondo animado"
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=728787939]
+modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.38431373, 0.5764706, 1, 1)
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -25,10 +180,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -124.34523
-offset_top = -198.4524
-offset_right = 124.34523
-offset_bottom = 198.4524
+offset_left = -129.16666
+offset_top = -168.33333
+offset_right = 175.14929
+offset_bottom = 209.98453
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_q75e0")
@@ -38,70 +193,94 @@ patch_margin_top = 28
 patch_margin_right = 28
 patch_margin_bottom = 28
 
-[node name="BoxContainer" type="VBoxContainer" parent="NinePatchRect"]
+[node name="BoxContainer" type="VBoxContainer" parent="NinePatchRect" unique_id=576912845]
 layout_direction = 2
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 15.0
-offset_top = 13.0
-offset_right = -15.0
-offset_bottom = -52.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -170.5
+offset_right = 128.0
+offset_bottom = 170.5
 grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 4
 
-[node name="Titulo" type="Label" parent="NinePatchRect/BoxContainer"]
+[node name="Titulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=528453158]
 layout_mode = 2
 text = "Registrarse"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UsuarioTItulo" type="Label" parent="NinePatchRect/BoxContainer"]
+[node name="UsuarioTItulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=346644776]
 layout_mode = 2
 text = "Usuario:"
 
-[node name="Usuario" type="LineEdit" parent="NinePatchRect/BoxContainer"]
+[node name="Usuario" type="LineEdit" parent="NinePatchRect/BoxContainer" unique_id=1378042594]
 layout_mode = 2
 
-[node name="ContraseñaTitulo" type="Label" parent="NinePatchRect/BoxContainer"]
+[node name="ContraseñaTitulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=223244979]
 layout_mode = 2
-text = "Contraseña:"
+text = "clave:"
 
-[node name="Contraseña" type="LineEdit" parent="NinePatchRect/BoxContainer"]
-layout_mode = 2
-secret = true
-
-[node name="CorfirmarContraseñaTitulo" type="Label" parent="NinePatchRect/BoxContainer"]
-layout_mode = 2
-text = "Confirmar Contraseña:"
-
-[node name="ConfirmarContraseña" type="LineEdit" parent="NinePatchRect/BoxContainer"]
+[node name="Contraseña" type="LineEdit" parent="NinePatchRect/BoxContainer" unique_id=2028464440]
 layout_mode = 2
 secret = true
 
-[node name="separation" type="Control" parent="NinePatchRect/BoxContainer"]
+[node name="CorfirmarContraseñaTitulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=965630936]
+layout_mode = 2
+text = "Confirmar clave:"
+
+[node name="ConfirmarContraseña" type="LineEdit" parent="NinePatchRect/BoxContainer" unique_id=912368731]
+layout_mode = 2
+secret = true
+
+[node name="separation" type="Control" parent="NinePatchRect/BoxContainer" unique_id=187753594]
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 
-[node name="BotonAccion" type="Button" parent="NinePatchRect/BoxContainer"]
+[node name="BotonAccion" type="Button" parent="NinePatchRect/BoxContainer" unique_id=1088727263]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Registrar"
+text = " Registrar "
 
-[node name="separation2" type="Control" parent="NinePatchRect/BoxContainer"]
+[node name="separation2" type="Control" parent="NinePatchRect/BoxContainer" unique_id=378551960]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
-[node name="BotonModo" type="Button" parent="NinePatchRect/BoxContainer"]
+[node name="BotonModo" type="Button" parent="NinePatchRect/BoxContainer" unique_id=1808893363]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "  Ya tengo cuanta  "
+text = "  Ya tengo cuenta  "
 
-[node name="LabelError" type="RichTextLabel" parent="NinePatchRect/BoxContainer"]
+[node name="LabelError" type="RichTextLabel" parent="NinePatchRect/BoxContainer" unique_id=1293465175]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
+
+[node name="Label" type="Label" parent="." unique_id=2055879178]
+layout_mode = 1
+offset_right = 266.66663
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(1, 0.9882353, 0.7647059, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0.09019608, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 22
+text = "learnicraft"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=96112876]
+layout_mode = 0
+offset_left = 6.6666665
+offset_top = 323.3333
+offset_right = 508.66666
+offset_bottom = 820.33636
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("5_q75e0")
