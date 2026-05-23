@@ -23,10 +23,12 @@ func conectar_al_servidor() -> void:
 # Funciones puente que llamará tu botón de la interfaz
 func enviar_solicitud_registro(username: String, password_hasheada: String) -> void:
 	if _esta_desconectado(): return
+	# Enviamos de forma explícita y confiable al ID 1 (el servidor)
 	rpc_id(1, "solicitar_registro", username, password_hasheada)
 
 func enviar_solicitud_login(username: String, password_hasheada: String) -> void:
 	if _esta_desconectado(): return
+	# Enviamos de forma explícita y confiable al ID 1 (el servidor)
 	rpc_id(1, "solicitar_login", username, password_hasheada)
 
 func _esta_desconectado() -> bool:
@@ -36,15 +38,16 @@ func _esta_desconectado() -> bool:
 	return false
 
 # --- INTERFAZ RPC (RECEPTOR DESDE EL SERVIDOR) ---
-# Al estar en el Autoload, la ruta coincide perfectamente con la del servidor remoto
+# Al estar registrado como Autoload en la raíz del proyecto, el Servidor encontrará la ruta de forma óptima
 
-@rpc("any_peer")
+@rpc("any_peer", "reliable")
 func recibir_respuesta_autenticacion(exito: bool, mensaje: String, datos_jugador: Dictionary = {}) -> void:
 	# Recibimos del servidor y disparamos la señal para que la UI se entere
 	autenticacion_procesada.emit(exito, mensaje, datos_jugador)
 
-# Espejos obligatorios para que Godot reconozca los RPCs salientes
-@rpc("any_peer")
+# Espejos obligatorios idénticos para que el compilador de red de Godot resuelva las salidas
+@rpc("any_peer", "reliable")
 func solicitar_registro(_username: String, _password_hasheada: String) -> void: pass
-@rpc("any_peer")
+
+@rpc("any_peer", "reliable")
 func solicitar_login(_username: String, _password_hasheada: String) -> void: pass
