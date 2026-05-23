@@ -2,7 +2,7 @@ extends Node
 
 # Configuración de red para el cliente
 var client_peer: WebSocketMultiplayerPeer = WebSocketMultiplayerPeer.new()
-@export var server_ip: String = "127.0.0.1" # Cambiar por IP pública en producción
+@export var server_ip: String = "192.168.100.28" # Cambiar por IP pública en producción
 @export var server_port: int = 8915
 
 # Señal para avisarle a la interfaz (login_screen) cuando el servidor responda

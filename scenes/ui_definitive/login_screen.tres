@@ -1,9 +1,8 @@
-[gd_resource type="Theme" load_steps=9 format=3 uid="uid://0cvm54pni1el"]
+[gd_resource type="Theme" format=3 uid="uid://0cvm54pni1el"]
 
-[ext_resource type="FontFile" uid="uid://bf5sod46q4fkn" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="1_1knrx"]
-[ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_7i1tm"]
-[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_iuhxq"]
-[ext_resource type="FontFile" uid="uid://oo1xtoe01h2h" path="res://assets/ui/fonts/Saira/static/Saira_Expanded-Light.ttf" id="1_nutvu"]
+[ext_resource type="Texture2D" uid="uid://bwefwlr0nhl3g" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_7i1tm"]
+[ext_resource type="Texture2D" uid="uid://bq1goce50jx21" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_iuhxq"]
+[ext_resource type="FontFile" uid="uid://c4ddkq730twfg" path="res://assets/ui/fonts/Bongo-8 Mono.ttf" id="3_1knrx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1knrx"]
 atlas = ExtResource("1_iuhxq")
@@ -36,10 +35,10 @@ Button/colors/font_hover_color = Color(0, 0, 0, 1)
 Button/colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 Button/colors/font_pressed_color = Color(0, 0, 0, 1)
 Button/font_sizes/font_size = 12
-Button/fonts/font = ExtResource("1_1knrx")
+Button/fonts/font = ExtResource("3_1knrx")
 Button/styles/normal = SubResource("StyleBoxTexture_twjxk")
 Label/colors/font_color = Color(1, 0.9882353, 0.7647059, 1)
 Label/constants/line_spacing = 0
-Label/fonts/font = ExtResource("1_nutvu")
+Label/fonts/font = ExtResource("3_1knrx")
 LineEdit/constants/minimum_character_width = 4
 LineEdit/styles/normal = SubResource("StyleBoxTexture_iuhxq")

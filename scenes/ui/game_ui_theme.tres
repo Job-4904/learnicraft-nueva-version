@@ -1,8 +1,8 @@
-[gd_resource type="Theme" load_steps=54 format=3 uid="uid://dsqqvhb4jwh3h"]
+[gd_resource type="Theme" format=3 uid="uid://dsqqvhb4jwh3h"]
 
-[ext_resource type="Texture2D" uid="uid://3phmn78wq84k" path="res://assets/ui/Sprite sheet for Basic Pack.png" id="1_nhbk8"]
+[ext_resource type="Texture2D" uid="uid://bypkospti1y4y" path="res://assets/ui/Sprite sheet for Basic Pack.png" id="1_nhbk8"]
 [ext_resource type="FontVariation" uid="uid://rk47sq8ukvor" path="res://assets/ui/fonts/orbitron.tres" id="2_68i34"]
-[ext_resource type="FontFile" uid="uid://3cfx3iqwsick" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_mtjyl"]
+[ext_resource type="FontFile" uid="uid://dr82bdqtujarf" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_mtjyl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_68i34"]
 atlas = ExtResource("1_nhbk8")
