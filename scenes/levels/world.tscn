@@ -222,42 +222,6 @@ position = Vector2(1291, 294)
 [node name="4" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
 position = Vector2(1193, 361)
 
-[node name="5" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(895, 175)
-
-[node name="6" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(1292, 19)
-
-[node name="7" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(362, 439)
-
-[node name="8" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(287, 578)
-
-[node name="9" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(810, 574)
-
-[node name="10" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(570, 473)
-
-[node name="11" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(1417, 522)
-
-[node name="12" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(1449, 263)
-
-[node name="13" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(1357, 128)
-
-[node name="14" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(1216, 132)
-
-[node name="15" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(1019, 126)
-
-[node name="16" type="Marker2D" parent="SpawnLocations" groups=["PlayerSpawnPoint"]]
-position = Vector2(449, 623)
-
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("..")
 

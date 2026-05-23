@@ -1,7 +1,7 @@
-[gd_resource type="TileSet" format=3 uid="uid://ctc612yolyyd0"]
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://ctc612yolyyd0"]
 
-[ext_resource type="Texture2D" uid="uid://gulbycfem5xr" path="res://assets/game/tilesets/city/32x32/Room_Builder_free_32x32.png" id="1_6n8ha"]
-[ext_resource type="Texture2D" uid="uid://protdcmjai55" path="res://assets/game/tilesets/city/16x16/Room_Builder_free_16x16.png" id="2_kggc8"]
+[ext_resource type="Texture2D" uid="uid://b6k7rh6abuhgt" path="res://assets/game/tilesets/city/32x32/Room_Builder_free_32x32.png" id="1_6n8ha"]
+[ext_resource type="Texture2D" uid="uid://dcst0g3b6javv" path="res://assets/game/tilesets/city/16x16/Room_Builder_free_16x16.png" id="2_kggc8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6n8ha"]
 texture = ExtResource("1_6n8ha")
