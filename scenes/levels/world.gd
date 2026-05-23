@@ -24,21 +24,32 @@ func activar_mundo_y_spawn() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	
-	if multiplayer.is_server():
-		print(" CONSOLA WEB [SERVIDOR]: Conectando señales vivas de red y registrando alumnos en sala...")
-		multiplayer.peer_connected.connect(spawn_player)
-		multiplayer.peer_disconnected.connect(remove_player)
-		
-		# Spawneamos inmediatamente al Host (ID 1)
-		spawn_player(1)
-		
-		# Spawneamos a todos los alumnos que ya esperaban registrados en el GameManager
-		for id in multiplayer.get_peers():
-			spawn_player(id)
+	# DETECCIÓN HÍBRIDA: Verificamos si hay una red multijugador activa
+	var tiene_red_activa: bool = multiplayer.multiplayer_peer and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+	
+	if tiene_red_activa:
+		if multiplayer.is_server():
+			print(" CONSOLA WEB [SERVIDOR]: Conectando señales vivas de red y registrando alumnos en sala...")
+			if not multiplayer.peer_connected.is_connected(spawn_player):
+				multiplayer.peer_connected.connect(spawn_player)
+			if not multiplayer.peer_disconnected.is_connected(remove_player):
+				multiplayer.peer_disconnected.connect(remove_player)
+			
+			# Spawneamos inmediatamente al Host (ID 1)
+			spawn_player(1)
+			
+			# Spawneamos a todos los alumnos que ya esperaban registrados en el GameManager
+			for id in multiplayer.get_peers():
+				spawn_player(id)
+	else:
+		# MODO LOCAL / DESARROLLO INDIVIDUAL (Offline):
+		print(" CONSOLA WEB [DESARROLLO]: Detectado modo local sin red activa. Forzando spawn directo...")
+		# Usamos el ID único actual de Godot (que por defecto en local suele ser 1 o 0)
+		spawn_player(multiplayer.get_unique_id())
 	
 	print(" CONSOLA WEB [MUNDO]: Flujo completado con éxito. El juego está corriendo.")
 
-# 1. EL SERVIDOR SÓLO CALCULA LOS DATOS
+# 1. EL SERVIDOR O LA INSTANCIA LOCAL CALCULA LOS DATOS
 func spawn_player(peer_id: int):
 	if has_node(str(peer_id)):
 		return
@@ -58,21 +69,31 @@ func spawn_player(peer_id: int):
 			var spawn_node = spawn_container.get_child(index) as Marker2D
 			if spawn_node:
 				posicion_final = spawn_node.global_position
-				print(" CONSOLA WEB [SERVIDOR]: Calculando nacimiento ordenado para ID ", peer_id, " en posición global: ", posicion_final)
+				print(" CONSOLA WEB [SISTEMA]: Calculando nacimiento ordenado para ID ", peer_id, " en posición: ", posicion_final)
 	
 	players_connected_count += 1
 	
-	# Creamos un paquete de datos para enviar a través de la red
+	# Creamos el paquete de datos para el nacimiento
 	var datos_nacimiento = {
 		"peer_id": peer_id,
 		"position": posicion_final
 	}
 	
-	# Dejamos que el Spawner haga la magia sincronizada
-	if multiplayer_spawner:
-		multiplayer_spawner.spawn(datos_nacimiento)
+	# DETECCIÓN DE RED PARA EL SPAWN:
+	var tiene_red_activa: bool = multiplayer.multiplayer_peer and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+	
+	if tiene_red_activa and multiplayer.is_server():
+		# Si hay red y somos el servidor, dejamos que el MultiplayerSpawner haga su magia
+		if multiplayer_spawner:
+			multiplayer_spawner.spawn(datos_nacimiento)
+	else:
+		# SI ESTAMOS JUGANDO LOCALMENTE SOLOS:
+		# Como el MultiplayerSpawner no funciona sin red activa, instanciamos el personaje manualmente
+		print(" CONSOLA WEB [LOCAL]: Instanciando personaje de forma manual directa en el árbol.")
+		var local_player = _custom_player_spawn(datos_nacimiento)
+		add_child(local_player)
 
-# 2. ESTA FUNCIÓN SE EJECUTA EN EL SERVIDOR Y EN EL CLIENTE AL MISMO TIEMPO EN LA WEB
+# 2. ESTA FUNCIÓN SE EJECUTA POR EL SPAWNER EN RED O MANUALMENTE EN LOCAL
 func _custom_player_spawn(data: Dictionary) -> Node:
 	var player_scene = load("res://scenes/characters/player/player.tscn")
 	var new_player = player_scene.instantiate()
@@ -81,7 +102,6 @@ func _custom_player_spawn(data: Dictionary) -> Node:
 	new_player.name = str(data.peer_id)
 	
 	# Llamamos a una función diferida para aplicar la posición de forma segura
-	# tan pronto como el nodo entre oficialmente al árbol de escenas
 	_aplicar_posicion_segura.call_deferred(new_player, data.position, data.peer_id)
 	
 	return new_player
@@ -107,7 +127,7 @@ func remove_player(peer_id: int) -> void:
 			players_connected_count -= 1
 
 func _exit_tree() -> void:
-	if multiplayer.is_server():
+	if multiplayer.multiplayer_peer and multiplayer.is_server():
 		if multiplayer.peer_connected.is_connected(spawn_player):
 			multiplayer.peer_connected.disconnect(spawn_player)
 		if multiplayer.peer_disconnected.is_connected(remove_player):

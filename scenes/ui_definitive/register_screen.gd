@@ -5,17 +5,12 @@ extends Control
 @onready var confirmar_contrasena_input = $NinePatchRect/BoxContainer/ConfirmarContraseña
 @onready var boton_accion = $NinePatchRect/BoxContainer/BotonAccion
 @onready var boton_volver_a_login = $NinePatchRect/BoxContainer/BotonModo
-@onready var titulo = $NinePatchRect/BoxContainer/Titulo
 @onready var label_error = $NinePatchRect/BoxContainer/LabelError # Opcional: Para mostrar alertas en la UI
 
 func _ready() -> void:
 	NetworkManager.autenticacion_procesada.connect(_on_autenticacion_servidor)
 	boton_accion.pressed.connect(_on_boton_registrar_pressed)
 	boton_volver_a_login.pressed.connect(_on_volver_a_login)
-	
-	titulo.text = "Registrar Usuario"
-	boton_accion.text = "Crear Cuenta"
-	boton_volver_a_login.text = " Ya tengo cuenta (Volver) "
 
 func _on_boton_registrar_pressed() -> void:
 	var username = usuario_input.text.strip_edges()
@@ -24,15 +19,15 @@ func _on_boton_registrar_pressed() -> void:
 	
 	# Validaciones Locales (No gastan recursos de red ni de base de datos)
 	if username == "" or password == "" or confirm_password == "":
-		_mostrar_error("Error: Todos los campos son obligatorios.")
+		_mostrar_error("[wave]Error: Todos los campos \nson obligatorios.[/wave]")
 		return
 		
 	if password.length() < 6:
-		_mostrar_error("Seguridad: La contraseña debe tener al menos 6 caracteres.")
+		_mostrar_error("[wave]La contraseña debe tener \nal menos 6 caracteres.[/wave]")
 		return
 		
 	if password != confirm_password:
-		_mostrar_error("Validación: Las contraseñas no coinciden.")
+		_mostrar_error("[wave]Las contraseñas no coinciden.[/wave]")
 		return
 		
 	# Si pasa los filtros, procesamos el envío

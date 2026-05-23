@@ -92,12 +92,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "  Crear Cuenta  "
 
-[node name="LabelError" type="Label" parent="NinePatchRect/BoxContainer"]
-custom_minimum_size = Vector2(20, 20)
+[node name="LabelError" type="RichTextLabel" parent="NinePatchRect/BoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
-
-[node name="LabelError2" type="Label" parent="NinePatchRect/BoxContainer"]
-custom_minimum_size = Vector2(20, 20)
-layout_mode = 2
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true

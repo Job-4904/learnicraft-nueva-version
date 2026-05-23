@@ -96,8 +96,14 @@ func _on_join_button_down():
 	multiplayer.set_multiplayer_peer(peer)
 
 func _on_start_game_button_down():
-	if multiplayer.is_server():
+	# Si estamos en una sesión multijugador real como servidor, ordenamos a todos iniciar
+	if multiplayer.multiplayer_peer and multiplayer.is_server():
+		print("SISTEMA RED: Enviando orden de inicio global por RPC...")
 		StartGame.rpc()
+	else:
+		# SI ESTÁS PROBANDO SOLO (Modo offline / desarrollo): Ejecuta directo
+		print("SISTEMA RED: Iniciando juego en modo local/desarrollo (Sin Host activo)...")
+		StartGame()
 
 @rpc("any_peer", "call_local", "reliable")
 func StartGame():

@@ -53,7 +53,7 @@ theme_override_constants/separation = 4
 
 [node name="Titulo" type="Label" parent="NinePatchRect/BoxContainer"]
 layout_mode = 2
-text = "Iniciar Sesión"
+text = "Registrarse"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -88,7 +88,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Acceder"
+text = "Registrar"
 
 [node name="separation2" type="Control" parent="NinePatchRect/BoxContainer"]
 custom_minimum_size = Vector2(0, 8)
@@ -98,9 +98,10 @@ layout_mode = 2
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "  Crear Cuenta  "
+text = "  Ya tengo cuanta  "
 
-[node name="LabelError" type="Label" parent="NinePatchRect/BoxContainer"]
-custom_minimum_size = Vector2(20, 20)
+[node name="LabelError" type="RichTextLabel" parent="NinePatchRect/BoxContainer"]
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true

@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dvhdmorcq4463" path="res://npc/npc.tscn" id="10_q418o"]
 [ext_resource type="PackedScene" uid="uid://dnu2e7srrpr5n" path="res://npc/npc_behavior_patrol.tscn" id="11_pj0xw"]
 [ext_resource type="PackedScene" uid="uid://d31ayrd2auxyg" path="res://npc/patrol_location.tscn" id="12_gs7m4"]
-[ext_resource type="PackedScene" uid="uid://s3hsnenqpwdj" path="res://scenes/ui_definitive/definitive_screen.tscn" id="16_q418o"]
+[ext_resource type="PackedScene" uid="uid://6o18i2gtv5mk" path="res://scenes/ui_definitive/definitive_screen.tscn" id="16_q418o"]
 [ext_resource type="PackedScene" uid="uid://bqae5yv5tlt7o" path="res://scenes/houses_city/house park/house_park2.tscn" id="19_btahq"]
 [ext_resource type="PackedScene" uid="uid://dw1uavc0kfj2n" path="res://scenes/houses_city/house urban/house_3.tscn" id="20_jtmcs"]
 [ext_resource type="PackedScene" uid="uid://bgunyx42225fw" path="res://scenes/houses_city/house urban/house_4.tscn" id="21_3lsws"]
@@ -203,8 +203,6 @@ offset_top = 3.0
 offset_right = 236.5
 offset_bottom = 157.5
 
-[node name="GameScreen" parent="." instance=ExtResource("16_q418o")]
-
 [node name="SpawnLocations" type="Node2D" parent="."]
 z_index = 1
 y_sort_enabled = true
@@ -262,6 +260,8 @@ position = Vector2(449, 623)
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
 spawn_path = NodePath("..")
+
+[node name="GameScreen" parent="." instance=ExtResource("16_q418o")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

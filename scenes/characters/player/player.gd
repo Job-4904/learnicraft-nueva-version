@@ -16,11 +16,27 @@ var current_facing: String = "south"
 var is_moving: bool = false
 
 func _enter_tree() -> void:
-	var peer_id = str(name).to_int()
-	if peer_id == 0: peer_id = 1
+	# DETECCIÓN INTELIGENTE DE ID:
+	# Primero verificamos si hay una red multijugador activa de partida (puerto 8910)
+	var tiene_red_partida: bool = multiplayer.multiplayer_peer and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+	
+	var peer_id: int = 1
+	
+	if tiene_red_partida:
+		# Si hay red activa, el nombre del nodo asignado por el Spawner es el ID correcto
+		peer_id = str(name).to_int()
+		if peer_id == 0: peer_id = multiplayer.get_unique_id()
+	else:
+		# MODO OFFLINE / LOCAL: El dueño es el ID único actual de esta ventana de juego
+		peer_id = multiplayer.get_unique_id()
+	
+	# Aplicamos la autoridad real calculada de manera blindada
 	set_multiplayer_authority(peer_id)
+	
 	if has_node("MultiplayerSynchronizer"):
 		$MultiplayerSynchronizer.set_multiplayer_authority(peer_id)
+		
+	print("--- [PLAYER LOG] --- Autoridad asignada de forma segura al ID: ", peer_id, " | Mi ID único actual es: ", multiplayer.get_unique_id())
 
 func _ready() -> void:
 	if is_multiplayer_authority():
@@ -37,7 +53,12 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if is_multiplayer_authority() and animation_player:
-		_sync_visuals.rpc(animation_player.current_animation)
+		# VERIFICACIÓN DE RED ACTIVA:
+		# Solo disparamos el RPC si el peer existe y está efectivamente conectado en una partida
+		var tiene_red_activa: bool = multiplayer.multiplayer_peer and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+		
+		if tiene_red_activa:
+			_sync_visuals.rpc(animation_player.current_animation)
 
 @rpc("call_remote", "unreliable")
 func _sync_visuals(anim_name: String) -> void:

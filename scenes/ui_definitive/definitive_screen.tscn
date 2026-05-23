@@ -1,87 +1,63 @@
-[gd_scene load_steps=12 format=3 uid="uid://s3hsnenqpwdj"]
+[gd_scene load_steps=7 format=3 uid="uid://6o18i2gtv5mk"]
 
-[ext_resource type="Theme" uid="uid://dsqqvhb4jwh3h" path="res://scenes/ui/game_ui_theme.tres" id="1_xuyuf"]
-[ext_resource type="PackedScene" uid="uid://bhx2our1mi6tf" path="res://scenes/ui_definitive/emotes_panel.tscn" id="2_am35w"]
-[ext_resource type="Texture2D" uid="uid://cyjnb84kp76ce" path="res://scenes/characters/lpc/01/standard/All.png" id="3_xuyuf"]
-[ext_resource type="PackedScene" uid="uid://cqd5nx0lbbxfd" path="res://scenes/ui_definitive/day_and_night_panel.tscn" id="5_lqxga"]
-[ext_resource type="PackedScene" uid="uid://6o18i2gtv5mk" path="res://scenes/ui_definitive/canvas_layer.tscn" id="5_xuyuf"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_am35w"]
-atlas = ExtResource("3_xuyuf")
-region = Rect2(1104, 20, 48, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rdrlk"]
-atlas = ExtResource("3_xuyuf")
-region = Rect2(1056, 20, 48, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_it47w"]
-atlas = ExtResource("3_xuyuf")
-region = Rect2(1008, 20, 48, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lqxga"]
-atlas = ExtResource("3_xuyuf")
-region = Rect2(960, 20, 48, 10)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3bfox"]
-atlas = ExtResource("3_xuyuf")
-region = Rect2(912, 20, 48, 10)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_o0mnw"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_am35w")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rdrlk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_it47w")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lqxga")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3bfox")
-}],
-"loop": false,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="Script" uid="uid://dn4n5e4ixvy8y" path="res://scenes/ui_definitive/canvas_layer.gd" id="1_wghuw"]
+[ext_resource type="PackedScene" uid="uid://cygxq15be4kww" path="res://scenes/ui_definitive/inventory_gui.tscn" id="2_fo1yb"]
+[ext_resource type="PackedScene" uid="uid://bitjtufclyduf" path="res://scenes/ui_definitive/hot_bar.tscn" id="3_o3u30"]
+[ext_resource type="PackedScene" uid="uid://tv1dtsk44bep" path="res://scenes/ui_definitive/barra_x_panimada.tscn" id="4_am35w"]
+[ext_resource type="PackedScene" uid="uid://bhx2our1mi6tf" path="res://scenes/ui_definitive/emotes_panel.tscn" id="4_kmp7w"]
+[ext_resource type="PackedScene" uid="uid://cqd5nx0lbbxfd" path="res://scenes/ui_definitive/day_and_night_panel.tscn" id="6_vmlpr"]
 
 [node name="GameScreen" type="CanvasLayer"]
-scale = Vector2(0.36, 0.36)
-transform = Transform2D(0.36, 0, 0, 0.36, 0, 0)
+script = ExtResource("1_wghuw")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="UI" type="NinePatchRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 208.14813
-offset_bottom = 116.85185
+offset_right = 268.0
+offset_bottom = 135.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-theme = ExtResource("1_xuyuf")
-theme_override_constants/margin_right = 2
+scale = Vector2(0.5, 0.5)
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 4.0
+offset_bottom = 268.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
 
-[node name="EmotesPanel" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_am35w")]
-layout_mode = 2
-
-[node name="BarraXPanimada" type="AnimatedSprite2D" parent="MarginContainer/VBoxContainer"]
-position = Vector2(34.999996, 62.499992)
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_o0mnw")
-frame = 4
-frame_progress = 1.0
-
-[node name="DayAndNightPanel" parent="MarginContainer" instance=ExtResource("5_lqxga")]
+[node name="DayAndNightPanel" parent="UI/MarginContainer" instance=ExtResource("6_vmlpr")]
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="CanvasLayer" parent="." instance=ExtResource("5_xuyuf")]
+[node name="EmotesPanel" parent="UI/MarginContainer" instance=ExtResource("4_kmp7w")]
+layout_mode = 2
+
+[node name="BarraXPanimada" parent="UI/MarginContainer" instance=ExtResource("4_am35w")]
+position = Vector2(48, 70)
+
+[node name="InventoryGui" parent="." instance=ExtResource("2_fo1yb")]
+
+[node name="HotBar" parent="." instance=ExtResource("3_o3u30")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -54.0
+offset_top = -20.0
+offset_right = 54.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8

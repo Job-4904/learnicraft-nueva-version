@@ -5,7 +5,6 @@ extends Control
 @onready var contrasena_input = $NinePatchRect/BoxContainer/Contraseña
 @onready var boton_accion = $NinePatchRect/BoxContainer/BotonAccion
 @onready var boton_ir_a_registro = $NinePatchRect/BoxContainer/BotonModo
-@onready var titulo = $NinePatchRect/BoxContainer/Titulo
 @onready var label_error = $NinePatchRect/BoxContainer/LabelError # Nodo para feedback visual
 
 func _ready() -> void:
@@ -15,11 +14,6 @@ func _ready() -> void:
 	# Configuración de botones
 	boton_accion.pressed.connect(_on_boton_entrar_pressed)
 	boton_ir_a_registro.pressed.connect(_on_ir_a_registro)
-	
-	# Estado inicial de textos
-	titulo.text = "Iniciar Sesión"
-	boton_accion.text = "Entrar"
-	boton_ir_a_registro.text = " No tengo cuenta (Registrar) "
 	
 	# Limpiamos el texto de error al iniciar
 	if label_error:
@@ -31,7 +25,7 @@ func _on_boton_entrar_pressed() -> void:
 	
 	# Validación Local
 	if username == "" or password == "":
-		_mostrar_error("Error: Los campos no pueden estar vacíos.")
+		_mostrar_error("[wave]Error: Los campos no pueden \nestar vacíos.[/wave]")
 		return
 		
 	# Si pasa los filtros, procesamos el envío
@@ -57,5 +51,5 @@ func _on_autenticacion_servidor(exito: bool, mensaje: String, datos_jugador: Dic
 func _mostrar_error(texto: String) -> void:
 	print("--- [UI LOGIN: RECHAZADO] --- ", texto)
 	if label_error:
-		label_error.text = texto
+		label_error.text = "\n[wave]" + texto + "[/wave]"
 		label_error.modulate = Color.RED
