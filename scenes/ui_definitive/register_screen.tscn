@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://0cvm54pni1el" path="res://scenes/ui_definitive/login_screen.tres" id="1_2pxth"]
 [ext_resource type="Script" uid="uid://ch2kav3vbeubq" path="res://scenes/ui_definitive/register_screen.gd" id="2_2pxth"]
-[ext_resource type="Texture2D" uid="uid://bieg8w1jx5ta6" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_75nfc"]
+[ext_resource type="Texture2D" uid="uid://bjk3q8t8vute3" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_75nfc"]
 [ext_resource type="Texture2D" uid="uid://dv3ibqsu2jia4" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="3_q75e0"]
 [ext_resource type="Texture2D" uid="uid://cuf6r56ne7mm0" path="res://icon.png" id="5_q75e0"]
 
@@ -214,6 +214,10 @@ layout_mode = 2
 text = "Registrarse"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Control" type="Control" parent="NinePatchRect/BoxContainer" unique_id=262467650]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
 
 [node name="UsuarioTItulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=346644776]
 layout_mode = 2

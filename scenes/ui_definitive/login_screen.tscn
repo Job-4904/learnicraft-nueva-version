@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dv3ibqsu2jia4" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="1_criu8"]
 [ext_resource type="Theme" uid="uid://0cvm54pni1el" path="res://scenes/ui_definitive/login_screen.tres" id="1_hkmvb"]
 [ext_resource type="Script" uid="uid://db2cipkt27pfi" path="res://scenes/ui_definitive/login_screen.gd" id="2_vbtqh"]
-[ext_resource type="Texture2D" uid="uid://bieg8w1jx5ta6" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_hkmvb"]
+[ext_resource type="Texture2D" uid="uid://bjk3q8t8vute3" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_hkmvb"]
 [ext_resource type="Texture2D" uid="uid://cuf6r56ne7mm0" path="res://icon.png" id="5_vbtqh"]
 
 [sub_resource type="Animation" id="Animation_vbtqh"]
@@ -178,8 +178,8 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -129.16666
 offset_top = -168.33333
-offset_right = 129.16443
-offset_bottom = 168.32962
+offset_right = 129.1637
+offset_bottom = 168.32858
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_criu8")
@@ -207,6 +207,10 @@ layout_mode = 2
 text = "Iniciar Sesión"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Control" type="Control" parent="NinePatchRect/BoxContainer" unique_id=296469044]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
 
 [node name="UsuarioTItulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=1013905144]
 layout_mode = 2
@@ -258,7 +262,7 @@ layout_mode = 0
 offset_left = 6.6666665
 offset_top = 323.3333
 offset_right = 508.66666
-offset_bottom = 820.33624
+offset_bottom = 820.3359
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_vbtqh")
 
