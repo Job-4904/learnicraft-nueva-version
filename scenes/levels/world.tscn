@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=4 uid="uid://cv6ul5wil4h1g"]
+[gd_scene load_steps=61 format=4 uid="uid://cv6ul5wil4h1g"]
 
 [ext_resource type="Script" uid="uid://3vt2ljtf1xki" path="res://scenes/levels/world.gd" id="1_8cjxf"]
 [ext_resource type="PackedScene" uid="uid://d3pk6dgajsnih" path="res://scenes/levels/background.tscn" id="2_7k8c1"]
@@ -15,15 +15,23 @@
 [ext_resource type="PackedScene" uid="uid://dvhdmorcq4463" path="res://npc/npc.tscn" id="10_q418o"]
 [ext_resource type="PackedScene" uid="uid://dnu2e7srrpr5n" path="res://npc/npc_behavior_patrol.tscn" id="11_pj0xw"]
 [ext_resource type="PackedScene" uid="uid://d31ayrd2auxyg" path="res://npc/patrol_location.tscn" id="12_gs7m4"]
+[ext_resource type="PackedScene" uid="uid://dv6lto6slmakr" path="res://scenes/houses_city/house park/house_park3.tscn" id="15_rm5ru"]
+[ext_resource type="PackedScene" uid="uid://b3ogf2cvmbfg3" path="res://scenes/houses_city/house urban/house_6.tscn" id="16_ocgkh"]
 [ext_resource type="PackedScene" uid="uid://6o18i2gtv5mk" path="res://scenes/ui_definitive/definitive_screen.tscn" id="16_q418o"]
+[ext_resource type="PackedScene" uid="uid://n5nfbniptpgs" path="res://scenes/houses_city/house urban/house_7.tscn" id="17_omm8w"]
 [ext_resource type="PackedScene" uid="uid://bqae5yv5tlt7o" path="res://scenes/houses_city/house park/house_park2.tscn" id="19_btahq"]
 [ext_resource type="PackedScene" uid="uid://dw1uavc0kfj2n" path="res://scenes/houses_city/house urban/house_3.tscn" id="20_jtmcs"]
 [ext_resource type="PackedScene" uid="uid://bgunyx42225fw" path="res://scenes/houses_city/house urban/house_4.tscn" id="21_3lsws"]
 [ext_resource type="PackedScene" uid="uid://c1arfjkbjg0ur" path="res://scenes/houses_city/shops/shop10.tscn" id="22_0e0f6"]
+[ext_resource type="PackedScene" uid="uid://sr4oknbn7fth" path="res://scenes/houses_city/house park/house_park11.tscn" id="22_74wsf"]
 [ext_resource type="PackedScene" uid="uid://cvafwwk62a018" path="res://scenes/houses_city/shops/shop2.tscn" id="22_yywnm"]
 [ext_resource type="PackedScene" uid="uid://i1p8105w5tnk" path="res://scenes/houses_city/shops/shop9.tscn" id="23_68ntl"]
+[ext_resource type="PackedScene" uid="uid://dsy4jhwec0y4h" path="res://scenes/houses_city/house park/house_park12.tscn" id="23_f4jkh"]
+[ext_resource type="PackedScene" uid="uid://lpuko6w8rgym" path="res://scenes/houses_city/house urban/house_8.tscn" id="24_663yh"]
 [ext_resource type="PackedScene" uid="uid://bj1x1votn1jfs" path="res://scenes/houses_city/shops/shop8.tscn" id="24_jjsu1"]
 [ext_resource type="PackedScene" uid="uid://cd5exi3xukvlo" path="res://scenes/houses_city/shops/shop7.tscn" id="25_c1wn0"]
+[ext_resource type="PackedScene" uid="uid://dwj5wohb88nna" path="res://scenes/houses_city/house urban/house_9.tscn" id="25_l583n"]
+[ext_resource type="PackedScene" uid="uid://cot524eodl5iq" path="res://scenes/houses_city/shops/shop14.tscn" id="26_5x8su"]
 [ext_resource type="PackedScene" uid="uid://bjkscfustl4ib" path="res://scenes/houses_city/shops/shop6.tscn" id="26_rm5ru"]
 [ext_resource type="PackedScene" uid="uid://dtrmebskyydpv" path="res://scenes/houses_city/shops/shop5.tscn" id="27_ocgkh"]
 [ext_resource type="PackedScene" uid="uid://d26gvj4e4mufk" path="res://scenes/houses_city/shops/shop4.tscn" id="28_6gyxr"]
@@ -32,6 +40,26 @@
 [ext_resource type="PackedScene" uid="uid://b8fffnrjo8rmr" path="res://scenes/houses_city/shops/shop3.tscn" id="29_usygc"]
 [ext_resource type="PackedScene" uid="uid://cpv7yl8i28ahn" path="res://scenes/interiors_houses/inside_house_02.tscn" id="30_c1wn0"]
 [ext_resource type="PackedScene" uid="uid://253mg7h8l2cj" path="res://GUI/multiplayerScene.tscn" id="31_jjsu1"]
+[ext_resource type="PackedScene" uid="uid://cy0i8cl22n3nm" path="res://scenes/houses_city/shops/shop12.tscn" id="34_5ihvu"]
+[ext_resource type="PackedScene" uid="uid://boutec7qr3vkc" path="res://scenes/houses_city/buildings/building8.tscn" id="34_rs22y"]
+[ext_resource type="PackedScene" uid="uid://dktwftftxn7un" path="res://scenes/houses_city/buildings/building9.tscn" id="35_6sr5u"]
+[ext_resource type="PackedScene" uid="uid://dmhjnqpuvemdi" path="res://scenes/houses_city/buildings/building10.tscn" id="36_r7wlb"]
+[ext_resource type="PackedScene" uid="uid://cs6cqffis5i1q" path="res://scenes/houses_city/shops/shop13.tscn" id="37_4l7la"]
+[ext_resource type="PackedScene" uid="uid://ddijt31fpp12m" path="res://scenes/houses_city/buildings/building11.tscn" id="37_v6wx1"]
+[ext_resource type="PackedScene" uid="uid://dbfyj1bc4sei4" path="res://scenes/houses_city/house park/house_park13.tscn" id="38_i4m5r"]
+[ext_resource type="PackedScene" uid="uid://05mcigwr0mtx" path="res://scenes/houses_city/buildings/building12.tscn" id="38_v0el5"]
+[ext_resource type="PackedScene" uid="uid://l6vf5w51nrem" path="res://scenes/houses_city/house park/house_park7.tscn" id="38_w8ydf"]
+[ext_resource type="PackedScene" uid="uid://belnxnqtiq1mt" path="res://scenes/houses_city/house park/house_park8.tscn" id="39_2nxe7"]
+[ext_resource type="PackedScene" uid="uid://dkt0c4vfwvqis" path="res://scenes/houses_city/house urban/house_5.tscn" id="39_6sr5u"]
+[ext_resource type="PackedScene" uid="uid://bmy7lyhuaefce" path="res://scenes/houses_city/house park/house_park14.tscn" id="39_gjfgj"]
+[ext_resource type="PackedScene" uid="uid://bla4wxsyct3l2" path="res://scenes/houses_city/house park/house_park15.tscn" id="40_rs22y"]
+[ext_resource type="PackedScene" uid="uid://cs4j3cwrne2r2" path="res://scenes/houses_city/house park/house_park9.tscn" id="40_ua54x"]
+[ext_resource type="PackedScene" uid="uid://dnd01sxhfwghd" path="res://scenes/houses_city/house park/house_park16.tscn" id="41_6sr5u"]
+[ext_resource type="PackedScene" uid="uid://8ibnu0v78q7y" path="res://scenes/houses_city/house park/house_park10.tscn" id="41_pa6as"]
+[ext_resource type="PackedScene" uid="uid://dit5kvrq36bsp" path="res://scenes/houses_city/buildings/building5.tscn" id="42_r7wlb"]
+[ext_resource type="PackedScene" uid="uid://dg2og8qfkm2lj" path="res://scenes/houses_city/buildings/building6.tscn" id="43_v6wx1"]
+[ext_resource type="PackedScene" uid="uid://bekqrqa7pak10" path="res://scenes/houses_city/house urban/house_10.tscn" id="44_f4jkh"]
+[ext_resource type="PackedScene" uid="uid://bhw0htawnj3m0" path="res://scenes/houses_city/buildings/building7.tscn" id="54_663yh"]
 
 [node name="World" type="Node2D"]
 y_sort_enabled = true
@@ -78,6 +106,21 @@ position = Vector2(371, 406)
 [node name="Houses" type="Node2D" parent="GameTileMap"]
 y_sort_enabled = true
 
+[node name="House14" parent="GameTileMap/Houses" instance=ExtResource("38_w8ydf")]
+position = Vector2(893, 480)
+
+[node name="House15" parent="GameTileMap/Houses" instance=ExtResource("39_2nxe7")]
+position = Vector2(1430, 284)
+
+[node name="House16" parent="GameTileMap/Houses" instance=ExtResource("40_ua54x")]
+position = Vector2(1733, 470)
+
+[node name="House17" parent="GameTileMap/Houses" instance=ExtResource("41_pa6as")]
+position = Vector2(1679, 470)
+
+[node name="House18" parent="GameTileMap/Houses" instance=ExtResource("41_pa6as")]
+position = Vector2(1749, 321)
+
 [node name="House" parent="GameTileMap/Houses" instance=ExtResource("4_mmplq")]
 position = Vector2(686, 480)
 
@@ -100,12 +143,81 @@ position = Vector2(542, 849)
 [node name="House6" parent="GameTileMap/Houses" instance=ExtResource("21_3lsws")]
 position = Vector2(1210, 840)
 
+[node name="House7" parent="GameTileMap/Houses" instance=ExtResource("15_rm5ru")]
+position = Vector2(1173, 280)
+
+[node name="House8" parent="GameTileMap/Houses" instance=ExtResource("16_ocgkh")]
+position = Vector2(1358, 283)
+
+[node name="House9" parent="GameTileMap/Houses" instance=ExtResource("17_omm8w")]
+position = Vector2(700, 1130)
+
+[node name="House10" parent="GameTileMap/Houses" instance=ExtResource("22_74wsf")]
+position = Vector2(1176, 601)
+
+[node name="House11" parent="GameTileMap/Houses" instance=ExtResource("23_f4jkh")]
+position = Vector2(1322, 605)
+
+[node name="House12" parent="GameTileMap/Houses" instance=ExtResource("24_663yh")]
+position = Vector2(1643, 919)
+
+[node name="House13" parent="GameTileMap/Houses" instance=ExtResource("25_l583n")]
+position = Vector2(203, 858)
+
+[node name="House19" parent="GameTileMap/Houses" instance=ExtResource("38_i4m5r")]
+position = Vector2(454, 1079)
+
+[node name="House20" parent="GameTileMap/Houses" instance=ExtResource("39_gjfgj")]
+position = Vector2(505, 1079)
+
+[node name="House21" parent="GameTileMap/Houses" instance=ExtResource("40_rs22y")]
+position = Vector2(1561, 1076)
+
+[node name="House22" parent="GameTileMap/Houses" instance=ExtResource("41_6sr5u")]
+position = Vector2(1560, 1221)
+
+[node name="House23" parent="GameTileMap/Houses" instance=ExtResource("42_r7wlb")]
+position = Vector2(1386, 1120)
+
+[node name="House24" parent="GameTileMap/Houses" instance=ExtResource("43_v6wx1")]
+position = Vector2(996, 1132)
+
+[node name="House25" parent="GameTileMap/Houses" instance=ExtResource("44_f4jkh")]
+position = Vector2(1185, 1111)
+
+[node name="House26" parent="GameTileMap/Houses" instance=ExtResource("54_663yh")]
+position = Vector2(1417, 648)
+
+[node name="House27" parent="GameTileMap/Houses" instance=ExtResource("16_ocgkh")]
+position = Vector2(203, 1092)
+
+[node name="House28" parent="GameTileMap/Houses" instance=ExtResource("34_rs22y")]
+position = Vector2(1630, 649)
+
+[node name="House29" parent="GameTileMap/Houses" instance=ExtResource("35_6sr5u")]
+position = Vector2(375, 953)
+
+[node name="House30" parent="GameTileMap/Houses" instance=ExtResource("36_r7wlb")]
+position = Vector2(851, 1295)
+
+[node name="House31" parent="GameTileMap/Houses" instance=ExtResource("37_v6wx1")]
+position = Vector2(735, 1295)
+
+[node name="House32" parent="GameTileMap/Houses" instance=ExtResource("38_v0el5")]
+position = Vector2(975, 1575)
+
+[node name="House33" parent="GameTileMap/Houses" instance=ExtResource("39_6sr5u")]
+position = Vector2(799, 759)
+
 [node name="Shop" type="Node2D" parent="GameTileMap"]
 y_sort_enabled = true
 
 [node name="Shop" parent="GameTileMap/Shop" instance=ExtResource("9_q418o")]
 position = Vector2(1311, 442)
 metadata/_edit_group_ = true
+
+[node name="Shop" parent="GameTileMap/Shop/Shop" instance=ExtResource("26_5x8su")]
+position = Vector2(106, 927)
 
 [node name="Shop2" parent="GameTileMap/Shop" instance=ExtResource("9_q418o")]
 position = Vector2(833, 362)
@@ -125,6 +237,9 @@ position = Vector2(1437, 809)
 [node name="Shop7" parent="GameTileMap/Shop" instance=ExtResource("25_c1wn0")]
 position = Vector2(253, 1354)
 
+[node name="CollisionPolygon2D" parent="GameTileMap/Shop/Shop7" index="3"]
+position = Vector2(0, -8)
+
 [node name="Shop8" parent="GameTileMap/Shop" instance=ExtResource("26_rm5ru")]
 position = Vector2(462, 1425)
 
@@ -139,6 +254,12 @@ position = Vector2(1226, 1415)
 
 [node name="Shop12" parent="GameTileMap/Shop" instance=ExtResource("22_0e0f6")]
 position = Vector2(1094, 1415)
+
+[node name="Shop13" parent="GameTileMap/Shop" instance=ExtResource("34_5ihvu")]
+position = Vector2(849, 1133)
+
+[node name="Shop14" parent="GameTileMap/Shop" instance=ExtResource("37_4l7la")]
+position = Vector2(582, 840)
 
 [node name="Npcs" type="Node2D" parent="GameTileMap"]
 y_sort_enabled = true
