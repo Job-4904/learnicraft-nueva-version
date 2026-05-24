@@ -5,140 +5,7 @@
 [ext_resource type="Script" uid="uid://db2cipkt27pfi" path="res://scenes/ui_definitive/login_screen.gd" id="2_vbtqh"]
 [ext_resource type="Texture2D" uid="uid://bjk3q8t8vute3" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_hkmvb"]
 [ext_resource type="Texture2D" uid="uid://cuf6r56ne7mm0" path="res://icon.png" id="5_vbtqh"]
-
-[sub_resource type="Animation" id="Animation_vbtqh"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Fondo:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(-12.40625, -36.667)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("NinePatchRect:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(294.18832, 58.33333)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("NinePatchRect:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TextureRect:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(6.6666665, 323.3333)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("TextureRect:modulate")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_y3o0h"]
-resource_name = "fondo animado"
-length = 30.0
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Fondo:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 29.866665),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(-12.40625, -36.667), Vector2(-982.406, -36.667)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("NinePatchRect:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.9666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(295.188, 558.333), Vector2(294.18832, 58.33333)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("NinePatchRect:modulate")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.96666664),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TextureRect:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(-0.3, 0, 1, 2, 3, 4, 5, 6, 7, 7.9666667, 8.933333, 9.966666, 10.933333, 12.033334, 13.033334, 14, 14.966666, 16, 16.966667, 18, 18.966667, 20, 20.966667, 21.933332, 23, 23.966667, 25, 25.933332, 27, 27.966667, 28.966667, 30.033333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(6.6666665, 323.3333), Vector2(6.667, 538.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718), Vector2(6.667, 318.718), Vector2(6.667, 328.718)]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("TextureRect:modulate")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(-0.2666667, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_vub7b"]
-_data = {
-&"RESET": SubResource("Animation_vbtqh"),
-&"fondo animado": SubResource("Animation_y3o0h")
-}
+[ext_resource type="AnimationLibrary" uid="uid://bowcvlk63mpwa" path="res://scenes/ui_definitive/login_animations.tres" id="5_y3o0h"]
 
 [node name="LoginScreen" type="Control" unique_id=384219696]
 layout_mode = 3
@@ -254,7 +121,7 @@ theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2004615359]
-libraries/ = SubResource("AnimationLibrary_vub7b")
+libraries/ = ExtResource("5_y3o0h")
 autoplay = &"fondo animado"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=273386401]
