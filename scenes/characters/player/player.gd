@@ -16,9 +16,11 @@ var current_facing: String = "south"
 var is_moving: bool = false
 
 func _enter_tree() -> void:
-	# DETECCIÓN INTELIGENTE DE ID:
-	# Primero verificamos si hay una red multijugador activa de partida (puerto 8910)
-	var tiene_red_partida: bool = multiplayer.multiplayer_peer and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+	# DETECCIÓN INTELIGENTE DE RED ONLINE:
+	# Es una red de partida real si está conectada Y NO es el peer offline ficticio de simulación
+	var tiene_red_partida: bool = multiplayer.multiplayer_peer and \
+								  multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED and \
+								  not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer)
 	
 	var peer_id: int = 1
 	
@@ -27,8 +29,8 @@ func _enter_tree() -> void:
 		peer_id = str(name).to_int()
 		if peer_id == 0: peer_id = multiplayer.get_unique_id()
 	else:
-		# MODO OFFLINE / LOCAL: El dueño es el ID único actual de esta ventana de juego
-		peer_id = multiplayer.get_unique_id()
+		# MODO OFFLINE / LOCAL SEGURO: La autoridad por defecto siempre es el ID 1
+		peer_id = 1
 	
 	# Aplicamos la autoridad real calculada de manera blindada
 	set_multiplayer_authority(peer_id)
@@ -36,7 +38,7 @@ func _enter_tree() -> void:
 	if has_node("MultiplayerSynchronizer"):
 		$MultiplayerSynchronizer.set_multiplayer_authority(peer_id)
 		
-	print("--- [PLAYER LOG] --- Autoridad asignada de forma segura al ID: ", peer_id, " | Mi ID único actual es: ", multiplayer.get_unique_id())
+	print("--- [PLAYER LOG] --- Autoridad asignada de forma segura al ID: ", peer_id)
 
 func _ready() -> void:
 	if is_multiplayer_authority():
@@ -53,9 +55,11 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if is_multiplayer_authority() and animation_player:
-		# VERIFICACIÓN DE RED ACTIVA:
-		# Solo disparamos el RPC si el peer existe y está efectivamente conectado en una partida
-		var tiene_red_activa: bool = multiplayer.multiplayer_peer and multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED
+		# VERIFICACIÓN DE RED ONLINE REAL:
+		# Evitamos disparar llamadas de red remotas si estamos jugando en modo offline
+		var tiene_red_activa: bool = multiplayer.multiplayer_peer and \
+									  multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED and \
+									  not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer)
 		
 		if tiene_red_activa:
 			_sync_visuals.rpc(animation_player.current_animation)
@@ -77,21 +81,17 @@ func _physics_process(_delta: float) -> void:
 	update_state_visuals()
 
 func handle_input() -> void:
-	# Volvemos a tu Input directo para que no se bloqueen las teclas
 	var move_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	
 	if move_direction != Vector2.ZERO:
 		velocity = move_direction * speed 
 		is_moving = true
 		
-		# Solo cambiamos la dirección si realmente se está presionando una tecla
 		if abs(move_direction.x) > abs(move_direction.y):
 			current_facing = "west" if move_direction.x < 0 else "east"
 		else:
 			current_facing = "north" if move_direction.y < 0 else "south"
 	else:
-		# FIX DEL BUG DE FLOTAR: En vez de frenar a cero instantáneamente,
-		# aplicamos una pequeña desaceleración. Esto evita que la animación parpadee.
 		velocity = velocity.move_toward(Vector2.ZERO, speed * 0.4)
 		if velocity.length() < 2:
 			velocity = Vector2.ZERO

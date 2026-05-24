@@ -1,5 +1,9 @@
 extends Control
 
+# --- CONTROL DE ESTADO DE JUEGO ---
+enum ModoPartida { SOLO_OFFLINE, HOST_ONLINE, CLIENTE_ONLINE }
+var modo_actual: ModoPartida = ModoPartida.SOLO_OFFLINE # Por defecto, el jugador juega solo
+
 func _ready():
 	# Nos suscribimos a la señal del NetworkManager global
 	NetworkManager.conexion_partida_lista.connect(_on_red_lista)
@@ -11,10 +15,12 @@ func _on_red_lista():
 		SaveManager.load_game()
 
 func _on_host_button_down():
+	modo_actual = ModoPartida.HOST_ONLINE # <--- Marcamos que somos el HOST de la partida
 	NetworkManager.levantar_servidor_partida()
 	NetworkManager.SendPlayerInformation($LineEdit.text, multiplayer.get_unique_id())
 
 func _on_join_button_down():
+	modo_actual = ModoPartida.CLIENTE_ONLINE # <--- Marcamos que nos unimos a alguien
 	var ip_destino = ""
 	if get_node_or_null("LineEditIP") and get_node("LineEditIP").text != "":
 		ip_destino = get_node("LineEditIP").text
@@ -23,10 +29,29 @@ func _on_join_button_down():
 	NetworkManager.cambiar_a_puerto_partida(ip_destino)
 
 func _on_start_game_button_down():
-	if multiplayer.multiplayer_peer and multiplayer.is_server():
-		StartGame.rpc()
-	else:
-		StartGame()
+	# Evaluamos el modo real seleccionado por los botones, sin importar la red de login de fondo
+	match modo_actual:
+		ModoPartida.CLIENTE_ONLINE:
+			# Si el jugador presionó "Join", le prohibimos iniciar la partida de otros
+			print("SISTEMA PARTIDA: Un cliente intentó iniciar, pero solo el Host puede.")
+			
+		ModoPartida.HOST_ONLINE:
+			# Si presionó "Host", arranca el juego sincronizado para todos en la partida
+			print("SISTEMA PARTIDA: Iniciando juego en modo ONLINE (HOST).")
+			StartGame.rpc()
+			
+		ModoPartida.SOLO_OFFLINE:
+			print("SISTEMA PARTIDA: Iniciando juego en modo OFFLINE. Activando Peer Local...")
+			
+			# Cerramos la red de login de fondo de manera segura
+			if multiplayer.multiplayer_peer:
+				multiplayer.multiplayer_peer.close()
+			
+			# Asignamos el peer de simulación offline para evitar los errores del get_unique_id()
+			multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+			
+			# Iniciamos el juego puramente local
+			StartGame()
 
 @rpc("any_peer", "call_local", "reliable")
 func StartGame():

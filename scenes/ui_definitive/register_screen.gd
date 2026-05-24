@@ -5,29 +5,32 @@ extends Control
 @onready var confirmar_contrasena_input = $NinePatchRect/BoxContainer/ConfirmarContraseña
 @onready var boton_accion = $NinePatchRect/BoxContainer/BotonAccion
 @onready var boton_volver_a_login = $NinePatchRect/BoxContainer/BotonModo
-@onready var label_error = $NinePatchRect/BoxContainer/LabelError # Opcional: Para mostrar alertas en la UI
+@onready var label_error = $NinePatchRect/BoxContainer/LabelError # Para mostrar alertas en la UI
 
 func _ready() -> void:
 	NetworkManager.autenticacion_procesada.connect(_on_autenticacion_servidor)
 	boton_accion.pressed.connect(_on_boton_registrar_pressed)
 	boton_volver_a_login.pressed.connect(_on_volver_a_login)
+	
+	if label_error:
+		label_error.text = ""
 
 func _on_boton_registrar_pressed() -> void:
 	var username = usuario_input.text.strip_edges()
 	var password = contrasena_input.text
 	var confirm_password = confirmar_contrasena_input.text
 	
-	# Validaciones Locales (No gastan recursos de red ni de base de datos)
+	# Validaciones Locales
 	if username == "" or password == "" or confirm_password == "":
-		_mostrar_error("[wave]Error: Todos los campos \nson obligatorios.[/wave]")
+		_mostrar_feedback("Error: Todos los campos \nson obligatorios.", false)
 		return
 		
 	if password.length() < 6:
-		_mostrar_error("[wave]La contraseña debe tener \nal menos 6 caracteres.[/wave]")
+		_mostrar_feedback("La contraseña debe tener \nal menos 6 caracteres.", false)
 		return
 		
 	if password != confirm_password:
-		_mostrar_error("[wave]Las contraseñas no coinciden.[/wave]")
+		_mostrar_feedback("Las contraseñas no coinciden.", false)
 		return
 		
 	# Si pasa los filtros, procesamos el envío
@@ -38,16 +41,28 @@ func _on_boton_registrar_pressed() -> void:
 func _on_volver_a_login() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui_definitive/login_screen.tscn")
 
+# Añadimos la espera asíncrona antes de regresar al login
 func _on_autenticacion_servidor(exito: bool, mensaje: String, _datos_jugador: Dictionary) -> void:
 	if exito:
 		print("--- [UI REGISTRO: ÉXITO] --- ", mensaje)
-		# ¡Aquí ocurre la magia! Al registrar con éxito, lo mandamos directo al login para que digite sus datos.
+		# Desactivamos el botón para evitar doble envío durante la animación de espera
+		boton_accion.disabled = true
+		
+		# Mostramos el mensaje en verde (puedes usar el 'mensaje' que viene del servidor o uno personalizado)
+		_mostrar_feedback("¡Registro exitoso! Redirigiendo al Login", true)
+		
+		# ESPERA CRÍTICA: Espera 2.5 segundos para que el jugador lea el texto verde antes de cambiar
+		await get_tree().create_timer(2.5).timeout
+		
 		get_tree().change_scene_to_file("res://scenes/ui_definitive/login_screen.tscn")
 	else:
-		_mostrar_error(mensaje)
+		_mostrar_feedback(mensaje, false)
 
-func _mostrar_error(texto: String) -> void:
-	print(texto)
+# Función unificada para manejar el feedback visual
+func _mostrar_feedback(texto: String, es_exito: bool) -> void:
 	if label_error:
-		label_error.text = texto
-		label_error.modulate = Color.RED
+		label_error.text = "[wave]" + texto + "[/wave]"
+		if es_exito:
+			label_error.modulate = Color.GREEN
+		else:
+			label_error.modulate = Color.RED
