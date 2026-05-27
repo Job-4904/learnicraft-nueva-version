@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=4 uid="uid://cv6ul5wil4h1g"]
+[gd_scene load_steps=38 format=4 uid="uid://cv6ul5wil4h1g"]
 
 [ext_resource type="Script" uid="uid://3vt2ljtf1xki" path="res://scenes/levels/world.gd" id="1_8cjxf"]
 [ext_resource type="PackedScene" uid="uid://d3pk6dgajsnih" path="res://scenes/levels/background.tscn" id="2_7k8c1"]
@@ -32,6 +32,16 @@
 [ext_resource type="PackedScene" uid="uid://b8fffnrjo8rmr" path="res://scenes/houses_city/shops/shop3.tscn" id="29_usygc"]
 [ext_resource type="PackedScene" uid="uid://cpv7yl8i28ahn" path="res://scenes/interiors_houses/inside_house_02.tscn" id="30_c1wn0"]
 [ext_resource type="PackedScene" uid="uid://253mg7h8l2cj" path="res://GUI/multiplayerScene.tscn" id="31_jjsu1"]
+[ext_resource type="PackedScene" uid="uid://civr5rinovr7g" path="res://scenes/objects/devices/programmable_device.tscn" id="33_rm5ru"]
+[ext_resource type="Resource" uid="uid://fpmyb5vowuke" path="res://resources/devices/clock.tres" id="34_ocgkh"]
+[ext_resource type="Texture2D" uid="uid://b1xy6kflje78u" path="res://assets/game/objects/Basic_Furniture.png" id="35_6gyxr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_usygc"]
+radius = 7.017834
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6twch"]
+atlas = ExtResource("35_6gyxr")
+region = Rect2(81, 48, 13, 15)
 
 [node name="World" type="Node2D"]
 y_sort_enabled = true
@@ -203,6 +213,18 @@ offset_top = 3.0
 offset_right = 236.5
 offset_bottom = 157.5
 
+[node name="Devices" type="Node2D" parent="GameTileMap"]
+
+[node name="ProgrammableDevice" parent="GameTileMap/Devices" instance=ExtResource("33_rm5ru")]
+position = Vector2(158, -1454)
+device_data = ExtResource("34_ocgkh")
+
+[node name="CollisionShape2D" parent="GameTileMap/Devices/ProgrammableDevice" index="0"]
+shape = SubResource("CircleShape2D_usygc")
+
+[node name="Sprite2D" parent="GameTileMap/Devices/ProgrammableDevice" index="1"]
+texture = SubResource("AtlasTexture_6twch")
+
 [node name="SpawnLocations" type="Node2D" parent="."]
 z_index = 1
 y_sort_enabled = true
@@ -256,3 +278,4 @@ spawn_path = NodePath("..")
 [editable path="GameTileMap/Interiors/InsideHouse"]
 [editable path="GameTileMap/Interiors/InsideHouse2"]
 [editable path="GameTileMap/Interiors/InsideHouse3"]
+[editable path="GameTileMap/Devices/ProgrammableDevice"]

@@ -1,0 +1,55 @@
+[gd_resource type="Theme" load_steps=10 format=3 uid="uid://b3u8c8mom7afw"]
+
+[ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="1_j1d20"]
+[ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_ldpr5"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="2_j1d20"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30dvs"]
+atlas = ExtResource("2_j1d20")
+region = Rect2(558, 109, 5, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3r0jh"]
+texture = SubResource("AtlasTexture_30dvs")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1d20"]
+atlas = ExtResource("1_ldpr5")
+region = Rect2(65, 417, 62, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_30dvs"]
+texture = SubResource("AtlasTexture_j1d20")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+region_rect = Rect2(0, 0, 62, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7bqv"]
+atlas = ExtResource("1_ldpr5")
+region = Rect2(65, 417, 62, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j1d20"]
+texture = SubResource("AtlasTexture_i7bqv")
+texture_margin_left = 1.0
+texture_margin_top = 2.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(0, 0, 62, 14)
+
+[resource]
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_color = Color(0, 0, 0, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/fonts/font = ExtResource("1_j1d20")
+Button/styles/disabled = SubResource("StyleBoxTexture_3r0jh")
+Button/styles/focus = SubResource("StyleBoxTexture_3r0jh")
+Button/styles/hover = SubResource("StyleBoxTexture_3r0jh")
+Button/styles/normal = SubResource("StyleBoxTexture_3r0jh")
+Button/styles/pressed = SubResource("StyleBoxTexture_3r0jh")
+LineEdit/colors/font_color = Color(0, 0, 0, 1)
+LineEdit/fonts/font = ExtResource("1_j1d20")
+LineEdit/styles/normal = SubResource("StyleBoxTexture_30dvs")
+ScrollContainer/styles/panel = SubResource("StyleBoxTexture_j1d20")

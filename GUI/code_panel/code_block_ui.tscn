@@ -1,0 +1,66 @@
+[gd_scene load_steps=9 format=3 uid="uid://vkxrbuaijb85"]
+
+[ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="1_f26ek"]
+[ext_resource type="Script" uid="uid://drj3qblcnwuuh" path="res://GUI/code_panel/code_block_ui.gd" id="1_r6xbt"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_ysc4a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f26ek"]
+atlas = ExtResource("1_ysc4a")
+region = Rect2(558, 109, 5, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rsxbb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = SubResource("AtlasTexture_f26ek")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ysc4a"]
+load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cohhr"]
+atlas = SubResource("CompressedTexture2D_ysc4a")
+region = Rect2(558, 109, 5, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mg7wq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+texture = SubResource("AtlasTexture_cohhr")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+modulate_color = Color(2.1168277, 2.1168277, 2.1168277, 1)
+
+[node name="CodeBlockUi" type="Button"]
+offset_right = 15.0
+offset_bottom = 36.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+theme_override_fonts/font = ExtResource("1_f26ek")
+theme_override_font_sizes/font_size = 44
+theme_override_styles/normal = SubResource("StyleBoxTexture_rsxbb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_rsxbb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mg7wq")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_rsxbb")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rsxbb")
+text = "c"
+script = ExtResource("1_r6xbt")
