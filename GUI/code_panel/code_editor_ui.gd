@@ -79,7 +79,7 @@ func _on_teclado_virtual_pulsado(caracter: String) -> void:
 			
 		# COMPORTAMIENTO DIRECTO PARA NÚMEROS Y SÍMBOLOS
 		"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", \
-		".", "_", "@", "#", "$", "^", "&", ";", ":", "\"", "(", ")", "[", "]", "¿", "?", "¡", "!", ",", "%", "|", "{", "}", "´", "'", "+", "-", "*", "/", "\\", "<", ">", "=":
+		".", "_", "@", "#", "$", "^", "&", ";", ":", "\"", "(", ")", "[", "]", "¿", "?", "¡", "!", ",", "%", "|", "{", "}", "`", "'", "+", "-", "*", "/", "\\", "<", ">", "=":
 			var recurso_simbolo = CodeWordData.new()
 			recurso_simbolo.word_text = entrada_limpia
 			añadir_bloque_al_panel_azul(recurso_simbolo)

@@ -17,7 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="Learnicraft"
 run/main_scene="uid://cv6ul5wil4h1g"
 config/features=PackedStringArray("4.5", "GL Compatibility")
-config/icon="uid://cuf6r56ne7mm0"
+config/icon="uid://bnuj75iktxi23"
 
 [audio]
 

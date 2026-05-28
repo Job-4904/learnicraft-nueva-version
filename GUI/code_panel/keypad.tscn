@@ -340,7 +340,7 @@ theme = ExtResource("1_8s7tf")
 theme_override_constants/separation = 1
 
 [node name="(" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -363,7 +363,7 @@ text = "(
 "
 
 [node name=")" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -385,7 +385,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = ")"
 
 [node name="[" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -407,7 +407,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = "["
 
 [node name="]" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -429,7 +429,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = "]"
 
 [node name="¿" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -451,7 +451,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = "¿"
 
 [node name="?" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -473,7 +473,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = "?"
 
 [node name="¡" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -495,7 +495,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = "¡"
 
 [node name="!" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -517,7 +517,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = "!"
 
 [node name="," type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -539,7 +539,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = ","
 
 [node name="Porcentaje" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
-custom_minimum_size = Vector2(17, 10)
+custom_minimum_size = Vector2(16, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
@@ -559,6 +559,29 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_l7i44")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_jruou")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = "%"
+
+[node name="=" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
+custom_minimum_size = Vector2(16, 10)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/pressed = SubResource("StyleBoxTexture_l7i44")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_jruou")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
+text = "=
+"
 
 [node name="Fila3simbolos" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -634,7 +657,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_jruou")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
 text = "}"
 
-[node name="´" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila3simbolos"]
+[node name="`" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila3simbolos"]
 custom_minimum_size = Vector2(15, 10)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -654,7 +677,7 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7i44")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_jruou")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
-text = "´"
+text = "`"
 
 [node name="+" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila3simbolos"]
 custom_minimum_size = Vector2(15, 10)
