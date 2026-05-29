@@ -1,43 +1,56 @@
-[gd_resource type="Theme" load_steps=10 format=3 uid="uid://cp40fd2vu7qcd"]
+[gd_resource type="Theme" load_steps=14 format=3 uid="uid://cp40fd2vu7qcd"]
 
-[ext_resource type="Texture2D" uid="uid://3phmn78wq84k" path="res://assets/ui/Sprite sheet for Basic Pack.png" id="1_tge16"]
+[ext_resource type="FontFile" uid="uid://csceotqbq4jaf" path="res://GUI/dialog_system/fonts/Abaddon Bold.ttf" id="1_xukoe"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="3_mlgyr"]
+[ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="4_my13y"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_da7dv"]
-atlas = ExtResource("1_tge16")
-region = Rect2(59, 59, 26, 26)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mlgyr"]
+load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rm2g8"]
-texture = SubResource("AtlasTexture_da7dv")
+[sub_resource type="AtlasTexture" id="AtlasTexture_my13y"]
+atlas = SubResource("CompressedTexture2D_mlgyr")
+region = Rect2(288, 166, 64, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_da7dv"]
+texture = SubResource("AtlasTexture_my13y")
 texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.2393923
+texture_margin_top = 1.0
+texture_margin_right = 2.0
 texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 64, 20)
+modulate_color = Color(0.65297323, 0.65297335, 0.6529733, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ptclq"]
-atlas = ExtResource("1_tge16")
-region = Rect2(59, 107, 26, 26)
+atlas = ExtResource("3_mlgyr")
+region = Rect2(288, 166, 64, 20)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oammv"]
 texture = SubResource("AtlasTexture_ptclq")
 texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
+texture_margin_top = 1.0
+texture_margin_right = 2.0
 texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 64, 20)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_61pev"]
-atlas = ExtResource("1_tge16")
-region = Rect2(59, 155, 26, 26)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rm2g8"]
+load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7dy07"]
-texture = SubResource("AtlasTexture_61pev")
+[sub_resource type="AtlasTexture" id="AtlasTexture_preor"]
+atlas = SubResource("CompressedTexture2D_rm2g8")
+region = Rect2(288, 166, 64, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ptclq"]
+texture = SubResource("AtlasTexture_preor")
 texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
+texture_margin_top = 1.0
+texture_margin_right = 2.0
 texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 64, 20)
+modulate_color = Color(0.8460439, 0.84604394, 0.8460439, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mlgyr"]
-atlas = ExtResource("1_tge16")
-region = Rect2(259, 180, 90, 25)
+atlas = ExtResource("4_my13y")
+region = Rect2(432, 32, 104, 147)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_my13y"]
 texture = SubResource("AtlasTexture_mlgyr")
@@ -45,15 +58,23 @@ texture_margin_left = 4.0
 texture_margin_top = 4.0
 texture_margin_right = 4.0
 texture_margin_bottom = 4.0
+modulate_color = Color(0, 0.6862745, 1, 1)
 
 [resource]
-Button/styles/hover = SubResource("StyleBoxTexture_rm2g8")
+Button/colors/font_color = Color(0, 0, 0, 1)
+Button/colors/font_focus_color = Color(0.14767176, 0.14767176, 0.14767227, 1)
+Button/colors/font_hover_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+Button/colors/font_pressed_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+Button/fonts/font = ExtResource("1_xukoe")
+Button/styles/hover = SubResource("StyleBoxTexture_da7dv")
 Button/styles/normal = SubResource("StyleBoxTexture_oammv")
-Button/styles/pressed = SubResource("StyleBoxTexture_7dy07")
+Button/styles/pressed = SubResource("StyleBoxTexture_ptclq")
 CharacterNameText/base_type = &"RichTextLabel"
 CharacterNameText/font_sizes/normal_font_size = 14
+CharacterNameText/fonts/normal_font = ExtResource("1_xukoe")
 DialogueText/base_type = &"RichTextLabel"
 DialogueText/font_sizes/normal_font_size = 12
+DialogueText/fonts/normal_font = ExtResource("1_xukoe")
 MarginContainer/constants/margin_bottom = 10
 MarginContainer/constants/margin_left = 10
 MarginContainer/constants/margin_right = 10

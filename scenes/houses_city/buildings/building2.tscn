@@ -24,7 +24,7 @@ texture = SubResource("AtlasTexture_qtlar")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 position = Vector2(0, -10)
-polygon = PackedVector2Array(-36, -48, 36, -48, 36.000008, 0.9326248, 27, 10, 12, 10, 12, -11, -14, -11, -14, 10, -26, 10, -36, 1)
+polygon = PackedVector2Array(-36, -55, 36, -55, 36.000008, 0.9326248, 27, 10, 12, 10, 12, -11, -14, -11, -14, 10, -26, 10, -36, 1)
 
 [node name="SceneTrigger" type="Area2D" parent="."]
 script = ExtResource("3_sfqrh")

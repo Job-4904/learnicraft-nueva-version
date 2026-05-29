@@ -1,10 +1,12 @@
-[gd_scene load_steps=9 format=3 uid="uid://cjccn2v8qtd0e"]
+[gd_scene load_steps=10 format=3 uid="uid://cjccn2v8qtd0e"]
 
 [ext_resource type="Script" uid="uid://bh2k5321crqkv" path="res://dialogue/game_dialogue_balloon.gd" id="1_sjhsj"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_cindb"]
 [ext_resource type="Theme" uid="uid://cp40fd2vu7qcd" path="res://dialogue/dialogue_balloon_theme.tres" id="2_xkmgq"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_aimjp"]
-[ext_resource type="PackedScene" uid="uid://b12ckxsrnfgou" path="res://scenes/ui/emotes_panel.tscn" id="3_vwqec"]
+[ext_resource type="PackedScene" uid="uid://bhx2our1mi6tf" path="res://scenes/ui_definitive/emotes_panel.tscn" id="4_vwqec"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vwqec"]
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
@@ -54,72 +56,72 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 270.0
-offset_bottom = 142.0
+offset_right = -152.0
+offset_bottom = 135.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("2_xkmgq")
 
 [node name="Dialogue" type="PanelContainer" parent="Balloon"]
 clip_children = 2
-custom_minimum_size = Vector2(400, 70)
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -90.0
-offset_right = 200.0
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 0
-mouse_filter = 1
-metadata/_edit_use_anchors_ = true
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -125.0
+offset_right = 110.0
+offset_bottom = 125.0
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon/Dialogue"]
 layout_mode = 2
+size_flags_horizontal = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/Dialogue/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/Dialogue/MarginContainer"]
+custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
+size_flags_horizontal = 0
 
-[node name="EmotesPanel" parent="Balloon/Dialogue/MarginContainer/HBoxContainer" instance=ExtResource("3_vwqec")]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/Dialogue/MarginContainer/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/Dialogue/MarginContainer/HBoxContainer/VBoxContainer"]
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/Dialogue/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.501961)
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 mouse_filter = 1
 theme_type_variation = &"CharacterNameText"
 bbcode_enabled = true
-text = "Character"
+text = "Asistencia"
 fit_content = true
 scroll_active = false
 
-[node name="DialogueLabel" parent="Balloon/Dialogue/MarginContainer/HBoxContainer/VBoxContainer" instance=ExtResource("2_cindb")]
+[node name="DialogueLabel" parent="Balloon/Dialogue/MarginContainer/VBoxContainer" instance=ExtResource("2_cindb")]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DialogueText"
+theme_override_styles/normal = SubResource("StyleBoxTexture_vwqec")
 text = "Dialogue..."
 
-[node name="Control" type="Control" parent="Balloon/Dialogue/MarginContainer/HBoxContainer"]
-custom_minimum_size = Vector2(20, 10)
+[node name="EmotesPanel" parent="Balloon/Dialogue/MarginContainer/VBoxContainer" instance=ExtResource("4_vwqec")]
 layout_mode = 2
+
+[node name="Control" type="Control" parent="Balloon/Dialogue/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 5)
+layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 8
 
-[node name="Progress" type="Polygon2D" parent="Balloon/Dialogue/MarginContainer/HBoxContainer/Control"]
+[node name="Progress" type="Polygon2D" parent="Balloon/Dialogue/MarginContainer/VBoxContainer/Control"]
 unique_name_in_owner = true
+position = Vector2(64, 0)
+scale = Vector2(0.7, 0.6)
 polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/Dialogue/MarginContainer/HBoxContainer/Control"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/Dialogue/MarginContainer/VBoxContainer/Control"]
 libraries = {
 &"": SubResource("AnimationLibrary_1337t")
 }
@@ -133,25 +135,29 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = 272.0
-offset_bottom = 74.0
+offset_bottom = 135.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_xkmgq")
 
-[node name="ResponsesMenu" type="VBoxContainer" parent="Responses"]
+[node name="MarginContainer" type="MarginContainer" parent="Responses"]
+layout_mode = 2
+theme_override_constants/margin_top = 70
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Responses/MarginContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 4
-theme_override_constants/separation = 2
+theme_override_constants/separation = 0
 alignment = 1
 script = ExtResource("3_aimjp")
 
-[node name="ResponseExample" type="Button" parent="Responses/ResponsesMenu"]
+[node name="ResponseExample" type="Button" parent="Responses/MarginContainer/ResponsesMenu"]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-text = "Response example"
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 12
+text = "Response"
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
-[connection signal="response_selected" from="Responses/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]
+[connection signal="response_selected" from="Responses/MarginContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

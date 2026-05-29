@@ -14,7 +14,7 @@ size = Vector2(25.5, 21.25)
 [node name="House" type="StaticBody2D"]
 z_index = 1
 y_sort_enabled = true
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1.7, 1.7)
 script = ExtResource("1_ma1bu")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

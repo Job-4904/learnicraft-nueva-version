@@ -1,6 +1,6 @@
 extends BaseGameDialogueBalloon
 
-@onready var emotes_panel = $Balloon/Dialogue/MarginContainer/HBoxContainer/EmotesPanel
+@onready var emotes_panel = $Balloon/Dialogue/MarginContainer/VBoxContainer/EmotesPanel
 
 @warning_ignore("shadowed_variable_base_class")
 func start(dialogue_resource: DialogueResource = null, title: String = "", extra_game_states: Array = []) -> void:
