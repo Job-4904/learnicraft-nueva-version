@@ -1,5 +1,6 @@
 extends Control
 
+signal codigo_enviado(codigo_final: String)
 # ESCENAS CONSTANTES
 const CODE_BLOCK_MINI_UI = preload("res://GUI/code_panel/code_block_ui.tscn")
 # Nueva escena para los Labels estáticos del panel azul superior
@@ -203,3 +204,26 @@ func _crear_palabras_de_ejemplo() -> void:
 		var nueva_w = CodeWordData.new()
 		nueva_w.word_text = p
 		todas_las_palabras_desbloqueadas.append(nueva_w)
+
+# 2. Agrega esta función al final del script para compilar los tokens
+func obtener_codigo_compuesto() -> String:
+	var codigo_completo: String = ""
+	
+	# Recorremos cada fila dentro del contenedor de líneas azul
+	for fila in contenedor_lineas.get_children():
+		if fila is HBoxContainer:
+			# El segundo hijo (índice 1) es el 'fila_de_bloques' que contiene tus CODE_LABEL_MINI_UI
+			var contenedor_bloques = fila.get_child(1)
+			if contenedor_bloques and contenedor_bloques is HBoxContainer:
+				for label_bloque in contenedor_bloques.get_children():
+					if label_bloque is Label and not label_bloque.is_queued_for_deletion():
+						# Sumamos el texto de forma consecutiva ignorando espacios vacíos externos
+						codigo_completo += label_bloque.text.strip_edges()
+						
+	print("[DEBUG Editor] Código compuesto generado: ", codigo_completo)
+	return codigo_completo
+
+# 3. Función auxiliar para cuando agregues un botón de "Ejecutar" en tu UI, o para cuando se cierra
+func enviar_codigo_a_dispositivo() -> void:
+	var codigo_jugador = obtener_codigo_compuesto()
+	codigo_enviado.emit(codigo_jugador)

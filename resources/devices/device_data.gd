@@ -10,3 +10,5 @@ class_name DeviceData extends Resource
 
 # Configuración del reto
 @export var target_exercise_id: String = ""
+
+@export_multiline var expected_code_solution: String = ""

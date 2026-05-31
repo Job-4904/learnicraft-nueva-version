@@ -4,7 +4,7 @@ extends NPCBehavior
 const DIRECTIONS = [ Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT ]
 
 @export var wander_range : int = 2 : set = _set_wander_range
-@export var wander_speed : float = 30.0
+@export var wander_speed : float = 15.0
 @export var wander_duration : float = 1.0
 @export var idle_duration : float = 1.0
 

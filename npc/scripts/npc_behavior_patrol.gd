@@ -3,7 +3,7 @@ extends NPCBehavior
 
 const COLORS = [ Color(1,0,0), Color(1,1,0), Color(0,1,0), Color(0,1,1), Color(0,0,1), Color(1,0,1) ]
 
-@export var walk_speed : float = 30.0
+@export var walk_speed : float = 15.0
 
 var patrol_locations : Array[ PatrolLocation ]
 var current_location_index : int = 0

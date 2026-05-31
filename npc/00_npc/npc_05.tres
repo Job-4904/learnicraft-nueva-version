@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NPCResource" load_steps=3 format=3 uid="uid://bo42slc0ulk7b"]
+
+[ext_resource type="Texture2D" uid="uid://b5h1l5glfo1f2" path="res://npc/sprites/robot-completo-3.png" id="2_2kxfs"]
+[ext_resource type="Script" uid="uid://c5burft102c4y" path="res://npc/scripts/npc_resource.gd" id="2_j1q45"]
+
+[resource]
+script = ExtResource("2_j1q45")
+npc_name = "Kenny"
+sprite = ExtResource("2_2kxfs")
+metadata/_custom_type_script = "uid://c5burft102c4y"
