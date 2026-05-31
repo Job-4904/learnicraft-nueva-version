@@ -11,7 +11,7 @@ const BALLOON_SCENE = preload("res://dialogue/game_dialogue_balloon.tscn")
 @onready var interactable_label_component: Control = $InteractableLabelComponent
 
 # Nueva referencia para tu AnimationPlayer local para simular el funcionamiento
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+#@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var in_range: bool = false
 var is_panel_open: bool = false
@@ -94,12 +94,11 @@ func ejecutar_simulacion_exitosa() -> void:
 	is_resolved = true
 	
 	# Ejecutamos la animación en el objeto real (Ej: el reloj empieza a girar, la pantalla brilla)
-	if animation_player and animation_player.has_animation("funcionando"):
-		animation_player.play("funcionando")
-	else:
+#		animation_player.play("funcionando")
+#	else:
 		# Alternativa visual si no tienes animación configurada todavía: modulamos en verde
-		var tween = create_tween()
-		tween.tween_property(sprite_2d, "modulate", Color(0.3, 1.0, 0.3), 0.5)
+#		var tween = create_tween()
+#		tween.tween_property(sprite_2d, "modulate", Color(0.3, 1.0, 0.3), 0.5)
 		
 	# Aquí puedes añadir código para abrir una puerta, dar puntos de experiencia, etc.
 

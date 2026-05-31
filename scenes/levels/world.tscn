@@ -81,6 +81,7 @@ tile_set = ExtResource("3_btahq")
 [node name="GameTileMap" parent="." instance=ExtResource("4_gjfgj")]
 
 [node name="ElementsWorld" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="City" type="Node2D" parent="ElementsWorld"]
 y_sort_enabled = true
