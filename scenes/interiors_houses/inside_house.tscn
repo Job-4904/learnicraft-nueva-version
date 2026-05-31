@@ -1,8 +1,8 @@
-[gd_scene load_steps=12 format=4 uid="uid://bggrwcygfdh78"]
+[gd_scene format=4 uid="uid://bggrwcygfdh78"]
 
-[ext_resource type="Texture2D" uid="uid://cl0l5s8yt4bea" path="res://assets/game/other_tiles/TilesetWallSimple-transparentbg.png" id="1_wriv2"]
-[ext_resource type="Texture2D" uid="uid://cg7hiegjuivj0" path="res://assets/game/other_tiles/TilesetElement.png" id="2_k5w3f"]
-[ext_resource type="Texture2D" uid="uid://c238x1pgygh7o" path="res://assets/game/other_tiles/TilesetInteriorFloor.png" id="3_xoj0w"]
+[ext_resource type="Texture2D" uid="uid://cxcpiu1onaset" path="res://assets/game/other_tiles/TilesetWallSimple-transparentbg.png" id="1_wriv2"]
+[ext_resource type="Texture2D" uid="uid://cstspryn1w2m5" path="res://assets/game/other_tiles/TilesetElement.png" id="2_k5w3f"]
+[ext_resource type="Texture2D" uid="uid://n8b01wq830pf" path="res://assets/game/other_tiles/TilesetInteriorFloor.png" id="3_xoj0w"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="5_2evw2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_08v5b"]
@@ -474,6 +474,9 @@ texture = ExtResource("2_k5w3f")
 3:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.504938, -14.35155, 8.543289, -14.298769, 7.7682724, 14.351551, -8.294933, 14.351551)
 6:7/size_in_atlas = Vector2i(2, 2)
 6:7/0 = 0
+8:7/size_in_atlas = Vector2i(2, 2)
+8:7/0 = 0
+8:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_k5w3f"]
 physics_layer_0/collision_layer = 1
@@ -482,34 +485,33 @@ sources/0 = SubResource("TileSetAtlasSource_wriv2")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8e8ew"]
 size = Vector2(18, 12)
 
-[node name="InsideHouse" type="Node2D" groups=["interiores"]]
+[node name="InsideHouse" type="Node2D" unique_id=568744654 groups=["interiores"]]
 y_sort_enabled = true
 
-[node name="Walls" type="TileMapLayer" parent="."]
+[node name="Walls" type="TileMapLayer" parent="." unique_id=2055860371]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAEAAIAAwAIAAAAAAAFAAIAAwAIAAAAAAAGAAIAAwAIAAAAAAAHAAIAAwAIAAAAAAAIAAIAAwAIAAAAAAAJAAIAAwAIAAAAAAAKAAIAAwAIAAAAAAADAAIAAwAFAAAAAAALAAIAAwAJAAAAAAALAAMAAwAJAAEAAAALAAQAAwAJAAEAAAALAAUAAwAJAAEAAAADAAMAAwAFAAEAAAADAAQAAwAFAAEAAAADAAUAAwAFAAEAAAALAAYAAwAJAAQAAAADAAYAAwAFAAQAAAAKAAYAAwAIAAQAAAAJAAYAAwAIAAQAAAAIAAYAAwAIAAQAAAAEAAYAAwAIAAQAAAAFAAYAAwAGAAQAAAAHAAYAAwAHAAQAAAAEAAMABQAMAAEAAAAEAAQABQAMAAEAAAAEAAUABQAMAAEAAAAFAAMABQAMAAEAAAAFAAQABQAMAAEAAAAFAAUABQAMAAEAAAAGAAMABQAMAAEAAAAGAAQABQAMAAEAAAAGAAUABQAMAAEAAAAHAAMABQAMAAEAAAAHAAQABQAMAAEAAAAHAAUABQAMAAEAAAAIAAMABQAMAAEAAAAIAAQABQAMAAEAAAAIAAUABQAMAAEAAAAJAAMABQAMAAEAAAAJAAQABQAMAAEAAAAJAAUABQAMAAEAAAAKAAMABQAMAAEAAAAKAAQABQAMAAEAAAAKAAUABQAMAAEAAAA=")
+tile_map_data = PackedByteArray("AAAOAAMAAwAJAAcAAAAOAAQAAwAJAAcAAAAOAAUAAwAJAAcAAAAHAAEAAwAIAAYAAAAIAAEAAwAIAAYAAAAJAAEAAwAIAAYAAAAKAAEAAwAIAAYAAAALAAEAAwAIAAYAAAAMAAEAAwAIAAYAAAANAAEAAwAIAAYAAAAOAAEAAwAJAAYAAAAOAAIAAwAJAAcAAAACAAMAAwAFAAcAAAACAAIAAwAFAAcAAAACAAEAAwAFAAYAAAADAAEAAwAIAAYAAAAEAAEAAwAIAAYAAAAFAAEAAwAIAAYAAAAGAAEAAwAIAAYAAAACAAQAAwAFAAcAAAACAAUAAwAFAAcAAAAOAAYAAwAJAAcAAAAOAAcAAwAJAAoAAAANAAcAAwAIAAoAAAAMAAcAAwAIAAoAAAALAAcAAwAIAAoAAAAKAAcAAwAIAAoAAAAJAAcAAwAIAAoAAAAIAAcAAwAIAAoAAAAHAAcAAwAHAAoAAAAFAAcAAwAGAAoAAAAEAAcAAwAIAAoAAAADAAcAAwAIAAoAAAACAAcAAwAFAAoAAAACAAYAAwAFAAcAAAADAAYABQAMAAEAAAADAAUABQAMAAEAAAADAAQABQAMAAEAAAADAAMABQAMAAEAAAADAAIABQAMAAEAAAAEAAIABQAMAAEAAAAFAAIABQAMAAEAAAAGAAIABQAMAAEAAAAHAAIABQAMAAEAAAAIAAIABQAMAAEAAAAJAAIABQAMAAEAAAAKAAIABQAMAAEAAAALAAIABQAMAAEAAAAMAAIABQAMAAEAAAANAAIABQAMAAEAAAANAAMABQAMAAEAAAAMAAMABQAMAAEAAAALAAMABQAMAAEAAAAKAAMABQAMAAEAAAAJAAMABQAMAAEAAAAIAAMABQAMAAEAAAAHAAMABQAMAAEAAAAGAAMABQAMAAEAAAAFAAMABQAMAAEAAAAEAAMABQAMAAEAAAAEAAQABQAMAAEAAAAFAAQABQAMAAEAAAAGAAQABQAMAAEAAAAHAAQABQAMAAEAAAAIAAQABQAMAAEAAAAJAAQABQAMAAEAAAAKAAQABQAMAAEAAAALAAQABQAMAAEAAAAMAAQABQAMAAEAAAANAAQABQAMAAEAAAANAAUABQAMAAEAAAANAAYABQAMAAEAAAAMAAYABQAMAAEAAAALAAYABQAMAAEAAAALAAUABQAMAAEAAAAKAAUABQAMAAEAAAAJAAUABQAMAAEAAAAIAAUABQAMAAEAAAAHAAUABQAMAAEAAAAGAAUABQAMAAEAAAAFAAUABQAMAAEAAAAEAAYABQAMAAEAAAAEAAUABQAMAAEAAAAFAAYABQAMAAEAAAAGAAYABQAMAAEAAAAHAAYABQAMAAEAAAAIAAYABQAMAAEAAAAJAAYABQAMAAEAAAAKAAYABQAMAAEAAAAMAAUABQAMAAEAAAA=")
 tile_set = SubResource("TileSet_qkv2e")
 
-[node name="Objects" type="TileMapLayer" parent="."]
+[node name="Objects" type="TileMapLayer" parent="." unique_id=1657770381]
 z_index = 1
 y_sort_enabled = true
 scale = Vector2(0.65, 0.65)
-tile_map_data = PackedByteArray("AAAMAAQAAAADAAcAAAANAAQAAAADAAcAAAALAAQAAAADAAcAAAAGAAUAAAAAAAcAAAAHAAUAAAAAAAcAAAAGAAYAAAAAAAcAAAAQAAgAAAACAAkAAAAPAAgAAAACAAkAAAAOAAgAAAACAAkAAAA=")
+tile_map_data = PackedByteArray("AAAUAAMAAAAIAAcAAAA=")
 tile_set = SubResource("TileSet_k5w3f")
 
-[node name="EntranceMarkers" type="Node2D" parent="."]
+[node name="EntranceMarkers" type="Node2D" parent="." unique_id=1951266198]
 
-[node name="World" type="Marker2D" parent="EntranceMarkers"]
+[node name="World" type="Marker2D" parent="EntranceMarkers" unique_id=1578650632]
 z_index = 1
-position = Vector2(104, 83)
+position = Vector2(105, 95)
 
-[node name="SceneTrigger" type="Area2D" parent="." node_paths=PackedStringArray("camera_limit_zone")]
+[node name="SceneTrigger" type="Area2D" parent="." unique_id=1108404408]
 script = ExtResource("5_2evw2")
 entrance_name = "InsideHouse"
-camera_limit_zone = NodePath("")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger"]
-position = Vector2(104, 103)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger" unique_id=1372319739]
+position = Vector2(105, 121)
 shape = SubResource("RectangleShape2D_8e8ew")
 
 [connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

@@ -1,5 +1,5 @@
 extends Node
-
+var skin_index: int = 0
 var Players = {}
 
 # Called when the node enters the scene tree for the first time.

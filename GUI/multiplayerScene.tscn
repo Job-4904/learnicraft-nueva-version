@@ -1,14 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://253mg7h8l2cj"]
+[gd_scene format=3 uid="uid://253mg7h8l2cj"]
 
+[ext_resource type="Theme" uid="uid://0cvm54pni1el" path="res://scenes/ui_definitive/login_screen.tres" id="1_imfgl"]
 [ext_resource type="Script" uid="uid://ceqgmcma4d4hy" path="res://GUI/multiplayer_controller.gd" id="1_n1d08"]
+[ext_resource type="Texture2D" uid="uid://bieg8w1jx5ta6" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_poq57"]
+[ext_resource type="Texture2D" uid="uid://dv3ibqsu2jia4" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="4_1yb54"]
+[ext_resource type="Script" uid="uid://bskjxrq7dimij" path="res://GUI/selector_personaje.gd" id="5_poq57"]
+[ext_resource type="AnimationLibrary" uid="uid://bowcvlk63mpwa" path="res://scenes/ui_definitive/login_animations.tres" id="5_q4wm0"]
+[ext_resource type="Texture2D" path="res://scenes/characters/skins/1.png" id="6_sfler"]
+[ext_resource type="Texture2D" uid="uid://bnuj75iktxi23" path="res://icon.png" id="6_sshtb"]
+[ext_resource type="Texture2D" uid="uid://wv36mhkcdeu4" path="res://scenes/characters/skins/02.png" id="7_24gm1"]
+[ext_resource type="Texture2D" uid="uid://bpx2wki3hsagp" path="res://scenes/characters/skins/03.png" id="8_vnh4n"]
 
-[sub_resource type="Gradient" id="Gradient_n1d08"]
-colors = PackedColorArray(0.50534403, 0.5053441, 0.50534403, 1, 0.5058824, 0.5058824, 0.5058824, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_e08p6"]
-gradient = SubResource("Gradient_n1d08")
-
-[node name="MenuMultiplayer" type="Control"]
+[node name="MenuMultiplayer" type="Control" unique_id=2095032142]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,48 +21,17 @@ offset_bottom = 418.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.25, 0.25)
+theme = ExtResource("1_imfgl")
 script = ExtResource("1_n1d08")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 0
-offset_left = -36.0
-offset_top = -24.0
-offset_right = 1816.0
-offset_bottom = 1164.0
-texture = SubResource("GradientTexture2D_e08p6")
-
-[node name="Host" type="Button" parent="."]
-layout_mode = 0
-offset_left = 74.0
-offset_top = 120.0
-offset_right = 251.0
-offset_bottom = 168.0
-text = "Host"
-
-[node name="Join" type="Button" parent="."]
-layout_mode = 0
-offset_left = 270.0
-offset_top = 120.0
-offset_right = 447.0
-offset_bottom = 168.0
-text = "Join"
-
-[node name="StartGame" type="Button" parent="."]
-layout_mode = 0
-offset_left = 479.0
-offset_top = 120.0
-offset_right = 656.0
-offset_bottom = 168.0
-text = "Start Game"
-
-[node name="LineEdit" type="LineEdit" parent="."]
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1772447694]
 layout_mode = 0
 offset_left = 156.0
 offset_top = 68.0
 offset_right = 508.0
 offset_bottom = 99.0
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=388426344]
 layout_mode = 0
 offset_left = 75.0
 offset_top = 70.0
@@ -67,6 +39,143 @@ offset_right = 122.0
 offset_bottom = 96.0
 text = "Name"
 
-[connection signal="button_down" from="Host" to="." method="_on_host_button_down"]
-[connection signal="button_down" from="Join" to="." method="_on_join_button_down"]
-[connection signal="button_down" from="StartGame" to="." method="_on_start_game_button_down"]
+[node name="Fondo" type="TextureRect" parent="." unique_id=1611946381]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -95.8833
+offset_top = -36.667
+offset_right = 3832.5386
+offset_bottom = 1013.99976
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_poq57")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1876341989]
+self_modulate = Color(0.1882353, 0.5764706, 1, 1)
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -245.81168
+offset_top = -218.16667
+offset_right = 319.18848
+offset_bottom = 187.4997
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_1yb54")
+region_rect = Rect2(64, 32, 224, 160)
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect" unique_id=1270361741]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.5
+offset_top = -188.0
+offset_right = 256.5
+offset_bottom = 188.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Titulo" type="Label" parent="NinePatchRect/VBoxContainer" unique_id=1551437487]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Elege tu Personaje"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectorPersonaje" type="HBoxContainer" parent="NinePatchRect/VBoxContainer" unique_id=724694384]
+layout_mode = 2
+alignment = 1
+script = ExtResource("5_poq57")
+skins = Array[Texture2D]([ExtResource("6_sfler"), ExtResource("7_24gm1"), ExtResource("8_vnh4n")])
+
+[node name="BotonDerecho" type="Button" parent="NinePatchRect/VBoxContainer/SelectorPersonaje" unique_id=1410654653]
+layout_mode = 2
+text = "<"
+
+[node name="TextureRect" type="TextureRect" parent="NinePatchRect/VBoxContainer/SelectorPersonaje" unique_id=1148771977]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+stretch_mode = 5
+
+[node name="BotonIzquierdo" type="Button" parent="NinePatchRect/VBoxContainer/SelectorPersonaje" unique_id=1988192010]
+layout_mode = 2
+text = ">"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect/VBoxContainer" unique_id=1710166014]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Host" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer" unique_id=1579593185]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+text = "Crear Sala"
+
+[node name="Join" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer" unique_id=1531309614]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "
+Unirse 
+a una
+sala
+  "
+
+[node name="StartGame" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer" unique_id=1212596901]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Entrar 
+Al
+Mundo"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1419488560]
+libraries/login_animations = ExtResource("5_q4wm0")
+autoplay = &"login_animations/fondo animado"
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=914542607]
+layout_mode = 0
+offset_left = 6.667
+offset_top = 321.6546
+offset_right = 508.667
+offset_bottom = 818.6571
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("6_sshtb")
+
+[node name="Label2" type="Label" parent="." unique_id=1173171877]
+layout_mode = 0
+offset_right = 266.66663
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.99999994, 0.97435266, 0.5975356, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 1, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 22
+text = "learnicraft"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="NinePatchRect/VBoxContainer/SelectorPersonaje/BotonDerecho" to="NinePatchRect/VBoxContainer/SelectorPersonaje" method="_on_right_pressed"]
+[connection signal="pressed" from="NinePatchRect/VBoxContainer/SelectorPersonaje/BotonIzquierdo" to="NinePatchRect/VBoxContainer/SelectorPersonaje" method="_on_left_pressed"]
+[connection signal="button_down" from="NinePatchRect/VBoxContainer/HBoxContainer/Host" to="." method="_on_host_button_down"]
+[connection signal="button_down" from="NinePatchRect/VBoxContainer/HBoxContainer/Join" to="." method="_on_join_button_down"]
+[connection signal="button_down" from="NinePatchRect/VBoxContainer/HBoxContainer/StartGame" to="." method="_on_start_game_button_down"]
