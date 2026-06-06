@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dpkf82ywu8536" path="res://assets/game/tilesets/city/tilemap_packed.png" id="1_3d26k"]
 [ext_resource type="Texture2D" uid="uid://dqkuupp7sdo2f" path="res://assets/game/tilesets/city/CP_V1.0.4.png" id="2_hcynv"]
 [ext_resource type="Texture2D" uid="uid://bvf13vql7ou3w" path="res://assets/game/objects/Basic Grass Biom things 1.png" id="2_ytgdo"]
-[ext_resource type="Texture2D" uid="uid://u0wbe4ksh8t2" path="res://assets/game/tilesets/city/tilemap_packed_3.png" id="3_ytgdo"]
-[ext_resource type="Texture2D" uid="uid://br0m0qxnqr01b" path="res://assets/game/tilesets/city/tilemap_packed_4.png" id="4_ijisc"]
+[ext_resource type="Texture2D" uid="uid://csntslprcbb87" path="res://assets/game/tilesets/city/tilemap_packed_3.png" id="3_ytgdo"]
+[ext_resource type="Texture2D" uid="uid://e50d2g3mno5o" path="res://assets/game/tilesets/city/tilemap_packed_4.png" id="4_ijisc"]
 [ext_resource type="Texture2D" uid="uid://bwl3sop7847md" path="res://assets/game/tilesets/city/tilemap_packed_2.png" id="4_nkdee"]
 [ext_resource type="Texture2D" uid="uid://ha6n3nomlvfc" path="res://assets/game/tilesets/city/tilemap_street.png" id="6_ijisc"]
 
@@ -2497,7 +2497,9 @@ texture = ExtResource("3_ytgdo")
 25:9/0 = 0
 26:9/0 = 0
 0:10/0 = 0
+0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.5, 8, -3.5, 8, 8, -8, 8)
 1:10/0 = 0
+1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.5, 8, -3.5, 8, 8, -8, 8)
 2:10/0 = 0
 3:10/0 = 0
 4:10/0 = 0
@@ -2526,8 +2528,10 @@ texture = ExtResource("3_ytgdo")
 25:10/0 = 0
 26:10/0 = 0
 0:11/0 = 0
+0:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.5, 8, -3.5, 8, 8, -8, 8)
 1:11/0 = 0
 2:11/0 = 0
+2:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.5, -8, 1.5, -8, 1.5, 8, -1.5, 8)
 3:11/0 = 0
 4:11/0 = 0
 5:11/0 = 0
@@ -5348,6 +5352,7 @@ texture = ExtResource("4_nkdee")
 0:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -1, 5.5, -1, 5.5, 8, -5.5, 8)
 1:11/0 = 0
 2:11/0 = 0
+2:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.5, 8, -3.5, 8, 8, -8, 8)
 3:11/0 = 0
 3:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.5, -1, 5.5, -1, 5.5, 8, -5.5, 8)
 4:11/0 = 0

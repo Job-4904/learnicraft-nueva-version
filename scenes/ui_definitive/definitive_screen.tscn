@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://6o18i2gtv5mk"]
+[gd_scene load_steps=8 format=3 uid="uid://6o18i2gtv5mk"]
 
 [ext_resource type="Script" uid="uid://dn4n5e4ixvy8y" path="res://scenes/ui_definitive/canvas_layer.gd" id="1_wghuw"]
 [ext_resource type="PackedScene" uid="uid://cygxq15be4kww" path="res://scenes/ui_definitive/inventory_gui.tscn" id="2_fo1yb"]
+[ext_resource type="Theme" uid="uid://b73qoyppdn6om" path="res://scenes/ui_definitive/ui_theme_deftive.tres" id="2_rdrlk"]
 [ext_resource type="PackedScene" uid="uid://bitjtufclyduf" path="res://scenes/ui_definitive/hot_bar.tscn" id="3_o3u30"]
 [ext_resource type="PackedScene" uid="uid://tv1dtsk44bep" path="res://scenes/ui_definitive/barra_x_panimada.tscn" id="4_am35w"]
 [ext_resource type="PackedScene" uid="uid://bhx2our1mi6tf" path="res://scenes/ui_definitive/emotes_panel.tscn" id="4_kmp7w"]
@@ -19,6 +20,7 @@ offset_bottom = 135.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.5, 0.5)
+theme = ExtResource("2_rdrlk")
 patch_margin_left = 8
 patch_margin_top = 8
 patch_margin_right = 8

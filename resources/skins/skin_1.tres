@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SkinResource" load_steps=4 format=3 uid="uid://ceitcnsc2apif"]
 
 [ext_resource type="Script" uid="uid://kojkwnjerky4" path="res://resources/skins/SkinResource.gd" id="1_gi6t5"]
-[ext_resource type="Texture2D" uid="uid://ygjojk1jqf7y" path="res://scenes/characters/lpc/01/standard/Complete.png" id="2_f5tfm"]
+[ext_resource type="Texture2D" uid="uid://dv0grw62ebjau" path="res://scenes/characters/lpc/01/standard/Complete.png" id="2_f5tfm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f5tfm"]
 atlas = ExtResource("2_f5tfm")

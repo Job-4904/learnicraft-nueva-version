@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=4 uid="uid://cv6ul5wil4h1g"]
+[gd_scene load_steps=44 format=4 uid="uid://cv6ul5wil4h1g"]
 
 [ext_resource type="Script" uid="uid://3vt2ljtf1xki" path="res://scenes/levels/world.gd" id="1_8cjxf"]
 [ext_resource type="PackedScene" uid="uid://upqbkjwgj2id" path="res://scenes/components/day_night_component.tscn" id="2_c1wn0"]
@@ -30,7 +30,6 @@
 [ext_resource type="PackedScene" uid="uid://l6vf5w51nrem" path="res://scenes/houses_city/house park/house_park7.tscn" id="32_c1wn0"]
 [ext_resource type="PackedScene" uid="uid://8ibnu0v78q7y" path="res://scenes/houses_city/house park/house_park10.tscn" id="33_ocgkh"]
 [ext_resource type="PackedScene" uid="uid://sr4oknbn7fth" path="res://scenes/houses_city/house park/house_park11.tscn" id="34_6gyxr"]
-[ext_resource type="PackedScene" uid="uid://debx453inuvaf" path="res://scenes/objects/devices/reloj_device.tscn" id="41_ua54x"]
 [ext_resource type="PackedScene" uid="uid://cvafwwk62a018" path="res://scenes/houses_city/shops/shop2.tscn" id="43_4l7la"]
 [ext_resource type="PackedScene" uid="uid://b8fffnrjo8rmr" path="res://scenes/houses_city/shops/shop3.tscn" id="44_w8ydf"]
 [ext_resource type="PackedScene" uid="uid://d26gvj4e4mufk" path="res://scenes/houses_city/shops/shop4.tscn" id="45_2nxe7"]
@@ -138,9 +137,6 @@ y_sort_enabled = true
 
 [node name="House4" parent="ElementsWorld/Houses" instance=ExtResource("19_btahq")]
 position = Vector2(825, 488)
-
-[node name="SceneTrigger" parent="ElementsWorld/Houses/House4" index="3" node_paths=PackedStringArray("camera_limit_zone")]
-camera_limit_zone = NodePath("")
 
 [node name="House" parent="ElementsWorld/Houses" instance=ExtResource("10_6gyxr")]
 position = Vector2(145, 681)
@@ -304,48 +300,6 @@ position = Vector2(1158, 1117)
 [node name="Shop14" parent="ElementsWorld/Shop" instance=ExtResource("54_663yh")]
 position = Vector2(1648, 466)
 
-[node name="Devices" type="Node2D" parent="ElementsWorld"]
-
-[node name="RelojDevice" parent="ElementsWorld/Devices" instance=ExtResource("41_ua54x")]
-position = Vector2(162, -1455)
-
-[node name="Npcs" type="Node2D" parent="ElementsWorld"]
-y_sort_enabled = true
-
-[node name="InsideHouse" parent="ElementsWorld/Interiors" unique_id=785905231 instance=ExtResource("28_68ntl")]
-position = Vector2(1, -1498)
-
-[node name="SceneTrigger" parent="ElementsWorld/Interiors/InsideHouse" index="3" unique_id=1108404408 node_paths=PackedStringArray("target_marker")]
-target_marker = NodePath("../../../Houses/House4/EntranceMarkers/World")
-
-[node name="CamLimits" type="ReferenceRect" parent="ElementsWorld/Interiors/InsideHouse" unique_id=419762854]
-offset_left = 28.0
-offset_top = 16.0
-offset_right = 241.0
-offset_bottom = 126.0
-mouse_filter = 2
-
-[node name="InsideHouse2" parent="ElementsWorld/Interiors" unique_id=1400965593 instance=ExtResource("29_jjsu1")]
-position = Vector2(445, -1509)
-
-[node name="SceneTrigger" parent="ElementsWorld/Interiors/InsideHouse2" index="5" unique_id=1040239502 node_paths=PackedStringArray("target_marker")]
-target_marker = NodePath("../../../City/building1/EntranceMarkers/World")
-
-[node name="CamLimits" type="ReferenceRect" parent="ElementsWorld/Interiors/InsideHouse2" unique_id=796793652]
-offset_left = 2.0
-offset_top = 1.0
-offset_right = 239.0
-offset_bottom = 160.0
-
-[node name="InsideHouse3" parent="ElementsWorld/Interiors" unique_id=717554901 instance=ExtResource("30_c1wn0")]
-position = Vector2(913, -1509)
-
-[node name="CamLimits" type="ReferenceRect" parent="ElementsWorld/Interiors/InsideHouse3" unique_id=1566507922]
-offset_left = 3.0
-offset_top = 3.0
-offset_right = 236.5
-offset_bottom = 157.5
-
 [node name="SpawnLocations" type="Node2D" parent="."]
 z_index = 1
 y_sort_enabled = true
@@ -369,10 +323,8 @@ position = Vector2(1193, 492)
 spawn_path = NodePath("..")
 
 [node name="GameScreen" parent="." instance=ExtResource("16_q418o")]
-visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
-visible = false
 
 [node name="Control" parent="CanvasLayer" instance=ExtResource("31_jjsu1")]
 mouse_filter = 2
@@ -384,6 +336,3 @@ position = Vector2(233.015, 104.11984)
 position = Vector2(729, 95)
 
 [editable path="ElementsWorld/Houses/House4"]
-[editable path="ElementsWorld/Interiors/InsideHouse"]
-[editable path="ElementsWorld/Interiors/InsideHouse2"]
-[editable path="ElementsWorld/Interiors/InsideHouse3"]
