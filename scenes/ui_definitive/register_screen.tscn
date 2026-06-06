@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ch2kav3vbeubq" path="res://scenes/ui_definitive/register_screen.gd" id="2_2pxth"]
 [ext_resource type="Texture2D" uid="uid://dphkywjcphq33" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_75nfc"]
 [ext_resource type="Texture2D" uid="uid://dx4ytx1y8mqrb" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="3_q75e0"]
-[ext_resource type="AnimationLibrary" uid="uid://bowcvlk63mpwa" path="res://scenes/ui_definitive/login_animations.tres" id="4_q6sxu"]
+[ext_resource type="AnimationLibrary" uid="uid://bowcvlk63mpwa" path="res://scenes/ui_definitive/login_animations_2.tres" id="4_q6sxu"]
 [ext_resource type="Texture2D" uid="uid://bnuj75iktxi23" path="res://icon.png" id="5_q75e0"]
 
 [node name="RegisterScreen" type="Control"]
