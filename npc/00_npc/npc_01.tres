@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="NPCResource" load_steps=4 format=3 uid="uid://b2bcmwuk0veat"]
 
-[ext_resource type="Texture2D" uid="uid://bnw62r07cdogq" path="res://npc/sprites/portraits/npc_portrait_01.png" id="1_ehxsw"]
+[ext_resource type="Texture2D" uid="uid://588fabscm555" path="res://npc/sprites/portraits/npc_portrait_01.png" id="1_ehxsw"]
 [ext_resource type="Script" uid="uid://c5burft102c4y" path="res://npc/scripts/npc_resource.gd" id="1_nusa2"]
-[ext_resource type="Texture2D" uid="uid://c2d5fwsqic2a3" path="res://npc/sprites/npc_sprite.png" id="3_hlhmf"]
+[ext_resource type="Texture2D" uid="uid://c4fnxk2h4bott" path="res://npc/sprites/npc_sprite.png" id="3_hlhmf"]
 
 [resource]
 script = ExtResource("1_nusa2")
-npc_name = "Oren"
+npc_name = "Asistente"
 sprite = ExtResource("3_hlhmf")
 portrait = ExtResource("1_ehxsw")
 metadata/_custom_type_script = "uid://c5burft102c4y"

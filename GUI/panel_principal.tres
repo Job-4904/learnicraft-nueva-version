@@ -1,8 +1,9 @@
-[gd_resource type="Theme" load_steps=10 format=3 uid="uid://b3u8c8mom7afw"]
+[gd_resource type="Theme" load_steps=15 format=3 uid="uid://b3u8c8mom7afw"]
 
 [ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="1_j1d20"]
 [ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_ldpr5"]
 [ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="2_j1d20"]
+[ext_resource type="FontFile" uid="uid://bf5sod46q4fkn" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="3_30dvs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_30dvs"]
 atlas = ExtResource("2_j1d20")
@@ -27,6 +28,18 @@ texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 region_rect = Rect2(0, 0, 62, 14)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3yaj"]
+atlas = ExtResource("1_ldpr5")
+region = Rect2(65, 353, 30, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xpsxi"]
+texture = SubResource("AtlasTexture_w3yaj")
+texture_margin_left = 3.0
+texture_margin_top = 2.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(0, 0, 224, 160)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_i7bqv"]
 atlas = ExtResource("1_ldpr5")
 region = Rect2(65, 417, 62, 14)
@@ -37,6 +50,18 @@ texture_margin_left = 1.0
 texture_margin_top = 2.0
 texture_margin_bottom = 3.0
 region_rect = Rect2(0, 0, 62, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3r0jh"]
+atlas = ExtResource("1_ldpr5")
+region = Rect2(65, 289, 30, 30)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w3yaj"]
+texture = SubResource("AtlasTexture_3r0jh")
+texture_margin_left = 2.0102072
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+region_rect = Rect2(0, 0, 30, 30)
 
 [resource]
 Button/colors/font_color = Color(0, 0, 0, 1)
@@ -52,4 +77,7 @@ Button/styles/pressed = SubResource("StyleBoxTexture_3r0jh")
 LineEdit/colors/font_color = Color(0, 0, 0, 1)
 LineEdit/fonts/font = ExtResource("1_j1d20")
 LineEdit/styles/normal = SubResource("StyleBoxTexture_30dvs")
+RichTextLabel/styles/normal = SubResource("StyleBoxTexture_xpsxi")
 ScrollContainer/styles/panel = SubResource("StyleBoxTexture_j1d20")
+TextEdit/fonts/font = ExtResource("3_30dvs")
+TextEdit/styles/normal = SubResource("StyleBoxTexture_w3yaj")

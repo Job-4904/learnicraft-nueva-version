@@ -31,6 +31,7 @@ anchor_right = 1.0
 offset_right = 4.0
 offset_bottom = 268.0
 grow_horizontal = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
@@ -46,6 +47,7 @@ layout_mode = 2
 position = Vector2(48, 70)
 
 [node name="InventoryGui" parent="." instance=ExtResource("2_fo1yb")]
+mouse_filter = 2
 
 [node name="HotBar" parent="." instance=ExtResource("3_o3u30")]
 anchors_preset = 7

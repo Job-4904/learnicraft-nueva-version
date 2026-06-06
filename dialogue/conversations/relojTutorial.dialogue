@@ -1,0 +1,128 @@
+~ inicio_reloj
+Guia: Bienvenido al módulo de programación temporal avanzada. Diseñaremos un Reloj Base en formato de 24 horas usando lógica secuencial e iterativa.
+Guia: Puedes hacer clic con el ratón o presionar Espacio para avanzar la teoría.
+Guia: Sigue los requerimientos de la ingeniería de software: el programa debe estar perfectamente ordenado carácter por carácter. # [clear_input_block]
+=> guia_linea_0
+
+~ guia_linea_0
+Guia: Paso 1: Importar dependencias. Escribe 'import' seguido de 'time'. Los lenguajes modulares requieren librerías externas para manejar hardware complejo (Joyanes, Fundamentos de Programación).
+=> END
+~ err_linea_0
+Guia: ¡Error detectado! Revisa la línea 1. Debes escribir exactamente la palabra reservada 'import' y luego la librería 'time'. Borra y corrige.
+=> END
+
+~ guia_linea_1
+Guia: Paso 2: Declaración de Variables. Inicializaremos los registros de memoria. En la línea 2, escribe 'horas = 23' usando el operador de asignación '='.
+=> END
+~ err_linea_1
+Guia: ¡Alto! El formato es incorrecto en la línea 2. Debes declarar la variable exactamente como 'horas = 23'.
+=> END
+
+~ guia_linea_2
+Guia: Excelente. Ahora en la línea 3 declara la variable para los minutos inicializándola en 59. Escribe: 'minutos = 59'.
+=> END
+~ err_linea_2
+Guia: Error en línea 3. Verifica la ortografía. Debes escribir 'minutos = 59'.
+=> END
+
+~ guia_linea_3
+Guia: Ya casi completamos la memoria. En la línea 4 inicializa la variable 'segundos = 56'.
+=> END
+~ err_linea_3
+Guia: Error tipográfico en línea 4. Asegúrate de declarar 'segundos = 56'.
+=> END
+
+~ guia_linea_4
+Guia: Usaremos una función de salida estándar para confirmar el arranque. Escribe: print("Reloj Activo") usando comillas y paréntesis.
+=> END
+~ err_linea_4
+Guia: Cuidado en línea 5. La función requiere paréntesis y comillas exactas: print("Reloj Activo").
+=> END
+
+~ guia_linea_5
+Guia: Paso 3: Estructura Iterativa. Para que el reloj sea infinito, usa un ciclo. Escribe 'while True:' (con la T mayúscula y dos puntos al final).
+=> END
+~ err_linea_5
+Guia: Error en línea 6. Un bucle while infinito requiere la constante booleana escrita estrictamente como 'while True:'.
+=> END
+
+~ guia_linea_6
+Guia: Hemos entrado al bloque del bucle. ¡Cuidado con la indentación! Escribe: print(f"Hora Base {horas}:{minutos}:{segundos}")
+=> END
+~ err_linea_6
+Guia: Falla estructural. Revisa los corchetes de interpolación 'f' y las comillas en tu print format.
+=> END
+
+~ guia_linea_7
+Guia: Pausaremos el hilo principal del CPU para simular un segundo físico. Escribe: time.sleep(1)
+=> END
+~ err_linea_7
+Guia: Error. La sintaxis correcta para acceder al método de pausa es 'time.sleep(1)'.
+=> END
+
+~ guia_linea_8
+Guia: Es momento de incrementar el tiempo. Usaremos un operador de asignación compuesta. Escribe: segundos += 1
+=> END
+~ err_linea_8
+Guia: Operador inválido. Utiliza '+=' para acumular, así: segundos += 1.
+=> END
+
+~ guia_linea_9
+Guia: Estructura Condicional. Evaluaremos si llegamos a un minuto completo (sistema sexagesimal). Escribe: if segundos == 60:
+=> END
+~ err_linea_9
+Guia: Error relacional. Debes usar el operador de igualdad '==' y terminar con ':'. Escribe: if segundos == 60:
+=> END
+
+~ guia_linea_10
+Guia: Si hay 60 segundos, debemos reiniciar el contador. Mantén la sangría y escribe: segundos = 0
+=> END
+~ err_linea_10
+Guia: Error de asignación. Recuerda que para reiniciar es solo un igual: segundos = 0.
+=> END
+
+~ guia_linea_11
+Guia: Y como pasaron 60 segundos, sumamos un minuto. Escribe debajo: minutos += 1
+=> END
+~ err_linea_11
+Guia: Error al incrementar. Acumula el minuto escribiendo: minutos += 1.
+=> END
+
+~ guia_linea_12
+Guia: Repetimos la lógica. Si llegamos a 60 minutos, evaluamos. Escribe: if minutos == 60:
+=> END
+~ err_linea_12
+Guia: Error en el condicional de minutos. Escribe: if minutos == 60:
+=> END
+
+~ guia_linea_13
+Guia: Reinicia los minutos a cero. Escribe: minutos = 0
+=> END
+~ err_linea_13
+Guia: Sintaxis incorrecta. Escribe: minutos = 0.
+=> END
+
+~ guia_linea_14
+Guia: E incrementa la hora correspondientemente. Escribe: horas += 1
+=> END
+~ err_linea_14
+Guia: Error de incremento horario. Debe ser: horas += 1.
+=> END
+
+~ guia_linea_15
+Guia: Para evitar el desbordamiento a un día de 25 horas, controlamos el límite. Escribe: if horas == 24:
+=> END
+~ err_linea_15
+Guia: Condicional final incorrecto. Compara con doble igual: if horas == 24:
+=> END
+
+~ guia_linea_16
+Guia: Si la hora es 24, el día se reinicia. Escribe por última vez: horas = 0
+=> END
+~ err_linea_16
+Guia: Cierre defectuoso. Reinicia la hora con: horas = 0.
+=> END
+
+~ guia_final
+Guia: ¡Análisis de Sintaxis en Tiempo Real completado con éxito! El código es estructuralmente perfecto. Dale al botón de Play verde superior para compilar.
+=> END

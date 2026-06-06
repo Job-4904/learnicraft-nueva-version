@@ -38,6 +38,7 @@ SaveMenu="*res://GUI/save_menu.tscn"
 DialogSystem="*res://GUI/dialog_system/dialog_system.tscn"
 AutosaveService="*res://scripts/00_Globals/autosave_service.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+DialogGuideSystem="*res://GUI/dialog_system/dialog_guide_system.tscn"
 
 [display]
 
@@ -160,7 +161,7 @@ pause={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogue/conversations/guide.dialogue", "res://dialogue/conversations/chest.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogue/conversations/guide.dialogue", "res://dialogue/conversations/chest.dialogue", "res://dialogue/conversations/relojTutorial.dialogue")
 
 [layer_names]
 
