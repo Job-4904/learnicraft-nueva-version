@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SkinResource" load_steps=3 format=3 uid="uid://ciyyx50v6wfln"]
+
+[ext_resource type="Script" uid="uid://kojkwnjerky4" path="res://resources/skins/SkinResource.gd" id="1_hfut6"]
+[ext_resource type="Texture2D" uid="uid://cq8h386b56bhx" path="res://scenes/characters/lpc/04/standard/3.png" id="2_hfut6"]
+
+[resource]
+script = ExtResource("1_hfut6")
+menu_preview = ExtResource("2_hfut6")
+sprite_sheet = ExtResource("2_hfut6")
+metadata/_custom_type_script = "uid://kojkwnjerky4"

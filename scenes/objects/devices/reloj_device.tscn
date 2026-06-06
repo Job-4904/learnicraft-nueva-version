@@ -1,0 +1,114 @@
+[gd_scene load_steps=16 format=3 uid="uid://debx453inuvaf"]
+
+[ext_resource type="Script" uid="uid://4suxe35ypxvp" path="res://scenes/objects/devices/reloj_device.gd" id="1_skfvf"]
+[ext_resource type="Texture2D" uid="uid://c14dakr0y4dwe" path="res://assets/game/objects/Basic Furniture.png" id="2_5hctv"]
+[ext_resource type="PackedScene" uid="uid://dn5ishkohq8d5" path="res://scenes/components/interactable_component.tscn" id="2_fqtrt"]
+[ext_resource type="Script" uid="uid://c4ngf8dtcem08" path="res://resources/simulations/SimulacionReloj.gd" id="2_w41oh"]
+[ext_resource type="Texture2D" uid="uid://c71dquwlk265g" path="res://resources/simulations/sprites/Reloj-world.png" id="4_vwb3t"]
+[ext_resource type="PackedScene" uid="uid://byetulkptq50r" path="res://GUI/dialog_system/dialog_guide_interactaction.tscn" id="5_w41oh"]
+[ext_resource type="Script" uid="uid://tjs8ioojx0kv" path="res://GUI/dialog_system/scripts_guide/dialog_guide_text.gd" id="6_ouwuk"]
+[ext_resource type="Resource" uid="uid://b2bcmwuk0veat" path="res://npc/00_npc/npc_01.tres" id="7_ouwuk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hctv"]
+atlas = ExtResource("2_5hctv")
+region = Rect2(81, 48, 13, 15)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w41oh"]
+radius = 7.017834
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jqtwv"]
+radius = 24.04163
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vwb3t"]
+
+[sub_resource type="Animation" id="Animation_b2cas"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_vwb3t"]
+resource_name = "activado"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b2cas"]
+_data = {
+&"RESET": SubResource("Animation_b2cas"),
+&"activado": SubResource("Animation_vwb3t")
+}
+
+[node name="RelojDevice" type="Area2D" node_paths=PackedStringArray("boton_interaccion", "dialogo_interaccion", "nodo_texto_guia", "nodo_texto_error")]
+y_sort_enabled = true
+script = ExtResource("1_skfvf")
+script_simulacion = ExtResource("2_w41oh")
+device_name = "Reloj Antiguo"
+texture = SubResource("AtlasTexture_5hctv")
+boton_interaccion = NodePath("InteraccionButton")
+dialogo_interaccion = NodePath("DialogInteraction")
+nodo_texto_guia = NodePath("DialogInteraction/GuiaMold")
+nodo_texto_error = NodePath("DialogInteraction/ErrorMold")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1.5)
+shape = SubResource("CircleShape2D_w41oh")
+debug_color = Color(0.96335787, 0, 0.50202346, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("4_vwb3t")
+hframes = 4
+
+[node name="InteractableComponent" parent="." instance=ExtResource("2_fqtrt")]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent"]
+shape = SubResource("CircleShape2D_jqtwv")
+
+[node name="InteraccionButton" type="Button" parent="."]
+z_index = 2
+y_sort_enabled = true
+offset_left = -3.9999998
+offset_top = -14.0
+offset_right = 4.0
+offset_bottom = -6.0
+scale = Vector2(0.9, 0.8)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_vwb3t")
+
+[node name="DialogInteraction" parent="." instance=ExtResource("5_w41oh")]
+
+[node name="GuiaMold" type="Node" parent="DialogInteraction"]
+script = ExtResource("6_ouwuk")
+npc_info = ExtResource("7_ouwuk")
+metadata/_custom_type_script = "uid://tjs8ioojx0kv"
+
+[node name="ErrorMold" type="Node" parent="DialogInteraction"]
+script = ExtResource("6_ouwuk")
+npc_info = ExtResource("7_ouwuk")
+metadata/_custom_type_script = "uid://tjs8ioojx0kv"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_b2cas")
+}

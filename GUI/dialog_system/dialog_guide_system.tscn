@@ -1,0 +1,98 @@
+[gd_scene load_steps=9 format=3 uid="uid://cx3rvpomct4ks"]
+
+[ext_resource type="Script" uid="uid://csw1hd1sj22q" path="res://GUI/dialog_system/scripts_guide/dialog_guide_system.gd" id="1_17b0o"]
+[ext_resource type="Texture2D" uid="uid://cp0gbv484nkds" path="res://GUI/dialog_system/sprites/UI_TravelBook_Spritesheet01a.png" id="2_efts5"]
+[ext_resource type="FontFile" uid="uid://csceotqbq4jaf" path="res://GUI/dialog_system/fonts/Abaddon Bold.ttf" id="3_3pres"]
+[ext_resource type="Texture2D" uid="uid://588fabscm555" path="res://npc/sprites/portraits/npc_portrait_01.png" id="4_3sr06"]
+[ext_resource type="Script" uid="uid://boqjfwytrggs4" path="res://npc/scripts/dialog_portrait.gd" id="5_f3p1d"]
+[ext_resource type="AudioStream" uid="uid://bhi5mcnn7ovlo" path="res://GUI/dialog_system/audio/voice_blip.wav" id="6_1dybu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onhof"]
+atlas = ExtResource("2_efts5")
+region = Rect2(432, 32, 104, 147)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5yhxf"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+texture = SubResource("AtlasTexture_onhof")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[node name="DialogSystem" type="CanvasLayer"]
+process_mode = 3
+layer = 0
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
+script = ExtResource("1_17b0o")
+
+[node name="DialogUI" type="Control" parent="."]
+layout_mode = 3
+anchor_right = 2.0
+anchor_bottom = 2.0140846
+offset_right = -422.0
+offset_bottom = -1.9014282
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="PanelContainer" type="PanelContainer" parent="DialogUI"]
+modulate = Color(0, 1, 1, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -250.0
+offset_right = -8.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5yhxf")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogUI/PanelContainer"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0.20511743, 0.20511743, 0.20511743, 1)
+theme_override_fonts/normal_font = ExtResource("3_3pres")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 12
+theme_override_font_sizes/italics_font_size = 12
+theme_override_font_sizes/mono_font_size = 12
+bbcode_enabled = true
+text = "Example Text"
+scroll_active = false
+
+[node name="NameLabel" type="Label" parent="DialogUI"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 4.0
+offset_right = 51.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.89411765, 0.8627451, 0.79607844, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_fonts/font = ExtResource("3_3pres")
+text = "NAME"
+
+[node name="PortraitSprite" type="Sprite2D" parent="DialogUI"]
+position = Vector2(60, 215)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_3sr06")
+hframes = 4
+script = ExtResource("5_f3p1d")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="DialogUI"]
+stream = ExtResource("6_1dybu")
+
+[node name="Timer" type="Timer" parent="DialogUI"]
+one_shot = true

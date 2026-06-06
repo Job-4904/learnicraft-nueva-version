@@ -1,2 +1,6 @@
 # Normalize EOL for all files that Git considers text files.
 * text=auto eol=lf
+scenes/levels/world.tscn merge=ours
+scenes/levels/game_tile_map.tscn merge=ours
+scenes/ui_definitive/register_screen.tscn merge=ours
+scenes/ui_definitive/login_screen.tscn merge=ours

@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://db2cipkt27pfi" path="res://scenes/ui_definitive/login_screen.gd" id="2_vbtqh"]
 [ext_resource type="Texture2D" uid="uid://dphkywjcphq33" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_hkmvb"]
 [ext_resource type="Texture2D" uid="uid://bnuj75iktxi23" path="res://icon.png" id="5_vbtqh"]
-[ext_resource type="AnimationLibrary" uid="uid://bowcvlk63mpwa" path="res://scenes/ui_definitive/login_animations.tres" id="5_y3o0h"]
+[ext_resource type="AnimationLibrary" uid="uid://31e63oqxjtht" path="res://scenes/ui_definitive/login_animations.tres" id="5_y3o0h"]
 
 [node name="LoginScreen" type="Control"]
 layout_mode = 3
@@ -24,9 +24,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -12.40625
+offset_left = -70.40403
 offset_top = -36.667
-offset_right = 3916.016
+offset_right = 3858.0186
 offset_bottom = 1013.9997
 grow_horizontal = 2
 grow_vertical = 2
@@ -34,7 +34,6 @@ scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_hkmvb")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="."]
-modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.1882353, 0.5764706, 1, 1)
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -43,10 +42,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -153.14532
-offset_top = 331.66635
-offset_right = 105.18414
-offset_bottom = 668.32605
+offset_left = -154.14499
+offset_top = -168.33333
+offset_right = 104.18445
+offset_bottom = 168.32645
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_criu8")
@@ -129,9 +128,9 @@ autoplay = "login_animations/fondo animado"
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 6.667
-offset_top = 538.718
+offset_top = 326.5757
 offset_right = 508.667
-offset_bottom = 1035.7202
+offset_bottom = 823.5779
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_vbtqh")
 

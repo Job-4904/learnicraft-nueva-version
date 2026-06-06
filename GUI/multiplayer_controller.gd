@@ -10,14 +10,18 @@ func _ready():
 
 func _on_red_lista():
 	print("SISTEMA INTERFAZ: Red sincronizada. Enviando datos del perfil...")
-	NetworkManager.SendPlayerInformation.rpc_id(1, $LineEdit.text, multiplayer.get_unique_id())
+	# MODIFICADO: Añadido el parámetro de skin guardado al enviar la información al servidor
+	var skin_actual = GameManager.skin_index if "skin_index" in GameManager else 0
+	NetworkManager.SendPlayerInformation.rpc_id(1, $LineEdit.text, multiplayer.get_unique_id(), skin_actual)
 	if SaveManager.has_method("load_game"):
 		SaveManager.load_game()
 
 func _on_host_button_down():
 	modo_actual = ModoPartida.HOST_ONLINE # <--- Marcamos que somos el HOST de la partida
 	NetworkManager.levantar_servidor_partida()
-	NetworkManager.SendPlayerInformation($LineEdit.text, multiplayer.get_unique_id())
+	# MODIFICADO: Añadido el parámetro de skin al registrarse localmente como Host
+	var skin_actual = GameManager.skin_index if "skin_index" in GameManager else 0
+	NetworkManager.SendPlayerInformation($LineEdit.text, multiplayer.get_unique_id(), skin_actual)
 
 func _on_join_button_down():
 	modo_actual = ModoPartida.CLIENTE_ONLINE # <--- Marcamos que nos unimos a alguien
@@ -49,6 +53,16 @@ func _on_start_game_button_down():
 			
 			# Asignamos el peer de simulación offline para evitar los errores del get_unique_id()
 			multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+			
+			# === AGREGA ESTE BLOQUE AQUÍ ===
+			# Registramos de forma manual nuestra skin elegida en el diccionario de jugadores locales
+			var peer_id = multiplayer.get_unique_id()
+			var skin_actual = GameManager.skin_index if "skin_index" in GameManager else 0
+			GameManager.Players[peer_id] = {
+				"name": $LineEdit.text if has_node("LineEdit") else "Jugador Solo",
+				"skin_index": skin_actual
+			}
+			# ===============================
 			
 			# Iniciamos el juego puramente local
 			StartGame()

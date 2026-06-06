@@ -2,62 +2,82 @@
 class_name ProgrammableDevice extends Node2D
 
 const CODE_PANEL_SCENE = preload("res://GUI/code_panel/code_panel.tscn")
-const BALLOON_SCENE = preload("res://dialogue/game_dialogue_balloon.tscn")
 
-@export var device_data: DeviceData : set = _set_device_data
+@export_category("Configuración Base")
+@export var device_name: String = ""
+@export var texture: Texture2D : set = _set_texture
+
+@export_category("Referencias de Interfaz y Botones")
+@export var boton_interaccion: Button
+
+@export_category("Referencias de Diálogo")
+@export var dialogo_interaccion: DialogGuideInteraction
+@export var nodo_texto_guia: DialogGuideText
+@export var nodo_texto_error: DialogGuideText
 
 @onready var interactable_component: InteractableComponent = $InteractableComponent
 @onready var sprite_2d: Sprite2D = $Sprite2D
-@onready var interactable_label_component: Control = $InteractableLabelComponent
-
-# Nueva referencia para tu AnimationPlayer local para simular el funcionamiento
-#@onready var animation_player: AnimationPlayer = $AnimationPlayer
+# Detecta automáticamente el AnimationPlayer del dispositivo (Punto 3)
+@onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
 
 var in_range: bool = false
 var is_panel_open: bool = false
-var is_resolved: bool = false # Evita que se vuelva a activar si ya se resolvió
+var is_resolved: bool = false 
 
 var active_panel: Node = null
-var active_balloon: Node = null
 var game_screen_ref: Node = null
 
+var expected_code_solution: String = ""
+# Almacena el string en memoria de forma persistente (Punto 2)
+var codigo_guardado: String = ""
+
 func _ready() -> void:
-	_update_texture()
 	if Engine.is_editor_hint(): return
 	
-	interactable_label_component.hide()
-	interactable_component.interactable_activated.connect(_on_interactable_activated)
-	interactable_component.interactable_deactivated.connect(_on_interactable_deactivated)
+	if interactable_component:
+		interactable_component.interactable_activated.connect(_on_interactable_activated)
+		interactable_component.interactable_deactivated.connect(_on_interactable_deactivated)
+	
+	if boton_interaccion:
+		if boton_interaccion.pressed.is_connected(_on_boton_interaccion_pressed):
+			boton_interaccion.pressed.disconnect(_on_boton_interaccion_pressed)
+		boton_interaccion.pressed.connect(_on_boton_interaccion_pressed)
+		boton_interaccion.disabled = false
+		
+	_inicializar_dispositivo()
+	
+	# Si ya estaba resuelto al cargar el cuarto, mantiene viva la animación (Punto 3)
+	if is_resolved and animation_player:
+		animation_player.play("activado") # Cambia "activado" por el nombre exacto de tu animación
+
+func _inicializar_dispositivo() -> void:
+	pass
+
+func evaluar_codigo_en_tiempo_real(_codigo_pantalla: String) -> void:
+	pass
 
 func _on_interactable_activated() -> void:
-	if not is_panel_open and not is_resolved:
-		interactable_label_component.show()
 	in_range = true
 
 func _on_interactable_deactivated() -> void:
-	interactable_label_component.hide()
 	in_range = false
 	if is_panel_open:
-		# Si se aleja, procesamos lo que tenga escrito como intento de validación automática
-		if active_panel and active_panel.has_method("enviar_codigo_a_dispositivo"):
-			active_panel.enviar_codigo_a_dispositivo()
 		close_device_interface()
+
+func _on_boton_interaccion_pressed() -> void:
+	# Eliminamos 'not is_resolved' para que te permita volver a entrar cuando quieras (Punto 1)
+	if in_range and not is_panel_open:
+		open_device_interface()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint(): return
-	
-	if in_range and not is_resolved:
-		if event.is_action_pressed("show_dialogue"): # Tecla "E"
+	# Eliminamos 'not is_resolved' también del teclado
+	if in_range:
+		if event.is_action_pressed("show_dialogue"): 
 			if not is_panel_open:
 				open_device_interface()
-			else:
-				# Al presionar E para cerrar, validamos el código automáticamente
-				if active_panel and active_panel.has_method("enviar_codigo_a_dispositivo"):
-					active_panel.enviar_codigo_a_dispositivo()
-				close_device_interface()
 
 func open_device_interface() -> void:
-	interactable_label_component.hide()
 	is_panel_open = true
 	
 	game_screen_ref = get_tree().current_scene.get_node_or_null("GameScreen")
@@ -65,65 +85,113 @@ func open_device_interface() -> void:
 		game_screen_ref.visible = false
 	
 	active_panel = CODE_PANEL_SCENE.instantiate()
-	get_tree().root.add_child(active_panel)
+	get_tree().current_scene.add_child(active_panel)
 	
-	# CONEXIÓN MAESTRA: Nos conectamos a la señal de validación del panel instanciado
-	if active_panel.has_signal("codigo_enviado"):
-		active_panel.codigo_enviado.connect(_on_codigo_recibido_para_validar)
+	var editor_ui = active_panel.get_node_or_null("CodeEditorUI")
+	if editor_ui:
+		editor_ui.dispositivo_activo_ref = self
+		editor_ui.solicitud_cierre.connect(close_device_interface)
+		editor_ui.codigo_enviado.connect(_on_codigo_recibido_para_validar)
+		
+		if "boton_salida" in editor_ui and is_instance_valid(editor_ui.boton_salida):
+			var acceso_directo = Shortcut.new()
+			var evento_accion = InputEventAction.new()
+			evento_accion.action = "show_dialogue"
+			acceso_directo.events.append(evento_accion)
+			editor_ui.boton_salida.shortcut = acceso_directo
 	
-	if device_data and device_data.dialogue_resource != null:
-		active_balloon = BALLOON_SCENE.instantiate()
-		get_tree().root.add_child(active_balloon)
-		active_balloon.start(device_data.dialogue_resource, device_data.dialogue_start_command)
+	if dialogo_interaccion and dialogo_interaccion.dialog_items.size() > 0:
+		if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
+			var system = get_tree().root.get_node("DialogGuideSystem")
+			system.show_dialog(dialogo_interaccion.dialog_items)
+			system.is_active = false
+		get_tree().paused = false
+		
+	if editor_ui:
+		editor_ui._ejecutar_analisis_tiempo_real()
 
 func _on_codigo_recibido_para_validar(codigo_jugador: String) -> void:
-	if not device_data: return
+	# Guardamos el código redactado de inmediato en la sesión (Punto 2)
+	codigo_guardado = codigo_jugador
 	
-	# Eliminamos espacios en blanco de la solución por si acaso
-	var solucion_esperada = device_data.expected_code_solution.strip_edges().replace(" ", "")
+	var solucion_esperada = expected_code_solution.replace("\r", "").strip_edges()
+	var codigo_limpio = codigo_jugador.replace("\r", "").strip_edges()
 	
-	print("[VALIDACIÓN] Comparando: '" , codigo_jugador, "' contra Solución: '", solucion_esperada, "'")
+	solucion_esperada = _limpiar_espacios_finales_por_linea(solucion_esperada)
+	codigo_limpio = _limpiar_espacios_finales_por_linea(codigo_limpio)
 	
-	if codigo_jugador == solucion_esperada and solucion_esperada != "":
-		print("[VALIDACIÓN] ¡CÓDIGO CORRECTO! Iniciando ejecución simulada...")
+	var esp_final_clean = solucion_esperada.replace(" ", "")
+	var jug_final_clean = codigo_limpio.replace(" ", "")
+	
+	var editor_ui = active_panel.get_node_or_null("CodeEditorUI")
+	
+	if jug_final_clean == esp_final_clean and esp_final_clean != "":
+		if editor_ui:
+			editor_ui.mostrar_mensaje_estado("Código correcto. Ejecutando Script...", false)
+			await get_tree().create_timer(1.2).timeout
+			
 		ejecutar_simulacion_exitosa()
 	else:
-		print("[VALIDACIÓN] Código incorrecto. Inténtalo de nuevo.")
+		if editor_ui:
+			editor_ui.mostrar_mensaje_estado("Código incorrecto. No se puede ejecutar. Verifica las instrucciones del asistente.", true)
 
 func ejecutar_simulacion_exitosa() -> void:
 	is_resolved = true
 	
-	# Ejecutamos la animación en el objeto real (Ej: el reloj empieza a girar, la pantalla brilla)
-#		animation_player.play("funcionando")
-#	else:
-		# Alternativa visual si no tienes animación configurada todavía: modulamos en verde
-#		var tween = create_tween()
-#		tween.tween_property(sprite_2d, "modulate", Color(0.3, 1.0, 0.3), 0.5)
-		
-	# Aquí puedes añadir código para abrir una puerta, dar puntos de experiencia, etc.
+	# Encendemos la animación física del dispositivo en el mapa (Punto 3)
+	if animation_player:
+		animation_player.play("activado") # Cambia "activado" por el nombre de tu animación
+	
+	if is_inside_tree() and get_tree().root.has_node("DialogSystem"):
+		get_tree().root.get_node("DialogSystem").hide_dialog()
+	if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
+		get_tree().root.get_node("DialogGuideSystem").hide_dialog()
+	
+	if is_instance_valid(active_panel):
+		var editor_ui = active_panel.get_node_or_null("CodeEditorUI")
+		var run_ui = active_panel.get_node_or_null("CodeRunUI")
+		if editor_ui: editor_ui.visible = false
+		if run_ui:
+			run_ui.visible = true
+			run_ui.solicitud_cierre.connect(close_device_interface)
+				
+			if "boton_salida" in run_ui and is_instance_valid(run_ui.boton_salida):
+				var acceso_directo = Shortcut.new()
+				var evento_accion = InputEventAction.new()
+				evento_accion.action = "show_dialogue"
+				acceso_directo.events.append(evento_accion)
+				run_ui.boton_salida.shortcut = acceso_directo
+				
+			if run_ui.has_method("inicialucion_simulacion") or run_ui.has_method("inicializar_simulacion"):
+				var metodo = "inicializar_simulacion" if run_ui.has_method("inicializar_simulacion") else "inicialucion_simulacion"
+				run_ui.call(metodo, self, null)
 
 func close_device_interface() -> void:
 	is_panel_open = false
 	
+	if is_inside_tree() and get_tree().root.has_node("DialogSystem"):
+		get_tree().root.get_node("DialogSystem").hide_dialog()
+	if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
+		get_tree().root.get_node("DialogGuideSystem").hide_dialog()
+	
 	if is_instance_valid(active_panel):
+		var run_ui = active_panel.get_node_or_null("CodeRunUI")
+		if run_ui and "simulacion_activa" in run_ui and is_instance_valid(run_ui.simulacion_activa):
+			run_ui.simulacion_activa.queue_free()
+			
 		active_panel.queue_free()
 		active_panel = null
-		
-	if is_instance_valid(active_balloon):
-		active_balloon.queue_free()
-		active_balloon = null
-		
 	if is_instance_valid(game_screen_ref) and "visible" in game_screen_ref:
 		game_screen_ref.visible = true
 		game_screen_ref = null
-		
-	if in_range and not is_resolved:
-		interactable_label_component.show()
 
-func _set_device_data(value: DeviceData) -> void:
-	device_data = value
-	_update_texture()
+func _limpiar_espacios_finales_por_linea(texto: String) -> String:
+	var lineas = texto.split("\n")
+	var lineas_limpias: Array[String] = []
+	for linea in lineas:
+		lineas_limpias.append(linea.strip_edges(false, true))
+	return "\n".join(lineas_limpias)
 
-func _update_texture() -> void:
-	if device_data and sprite_2d:
-		sprite_2d.texture = device_data.texture
+func _set_texture(value: Texture2D) -> void:
+	texture = value
+	if sprite_2d: sprite_2d.texture = value

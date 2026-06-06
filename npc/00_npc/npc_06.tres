@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="NPCResource" load_steps=3 format=3 uid="uid://c4430nmq1kdvx"]
 
 [ext_resource type="Script" uid="uid://c5burft102c4y" path="res://npc/scripts/npc_resource.gd" id="2_bxi7l"]
-[ext_resource type="Texture2D" uid="uid://cjaqww71ag7dc" path="res://npc/sprites/robot-completo.png" id="2_oqfnm"]
+[ext_resource type="Texture2D" uid="uid://b8e7bq2u3qsi0" path="res://npc/sprites/robot-completo.png" id="2_oqfnm"]
 
 [resource]
 script = ExtResource("2_bxi7l")

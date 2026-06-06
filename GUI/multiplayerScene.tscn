@@ -1,17 +1,64 @@
-[gd_scene format=3 uid="uid://253mg7h8l2cj"]
+[gd_scene load_steps=16 format=3 uid="uid://253mg7h8l2cj"]
 
 [ext_resource type="Theme" uid="uid://0cvm54pni1el" path="res://scenes/ui_definitive/login_screen.tres" id="1_imfgl"]
 [ext_resource type="Script" uid="uid://ceqgmcma4d4hy" path="res://GUI/multiplayer_controller.gd" id="1_n1d08"]
-[ext_resource type="Texture2D" uid="uid://bieg8w1jx5ta6" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_poq57"]
-[ext_resource type="Texture2D" uid="uid://dv3ibqsu2jia4" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="4_1yb54"]
+[ext_resource type="Texture2D" uid="uid://dphkywjcphq33" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_poq57"]
+[ext_resource type="Texture2D" uid="uid://dx4ytx1y8mqrb" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="4_1yb54"]
 [ext_resource type="Script" uid="uid://bskjxrq7dimij" path="res://GUI/selector_personaje.gd" id="5_poq57"]
-[ext_resource type="AnimationLibrary" uid="uid://bowcvlk63mpwa" path="res://scenes/ui_definitive/login_animations.tres" id="5_q4wm0"]
-[ext_resource type="Texture2D" path="res://scenes/characters/skins/1.png" id="6_sfler"]
+[ext_resource type="AnimationLibrary" uid="uid://bowcvlk63mpwa" path="res://scenes/ui_definitive/login_animations_2.tres" id="5_q4wm0"]
+[ext_resource type="Script" uid="uid://kojkwnjerky4" path="res://resources/skins/SkinResource.gd" id="6_sfler"]
 [ext_resource type="Texture2D" uid="uid://bnuj75iktxi23" path="res://icon.png" id="6_sshtb"]
-[ext_resource type="Texture2D" uid="uid://wv36mhkcdeu4" path="res://scenes/characters/skins/02.png" id="7_24gm1"]
-[ext_resource type="Texture2D" uid="uid://bpx2wki3hsagp" path="res://scenes/characters/skins/03.png" id="8_vnh4n"]
+[ext_resource type="Resource" uid="uid://ceitcnsc2apif" path="res://resources/skins/skin_1.tres" id="7_24gm1"]
+[ext_resource type="Resource" uid="uid://cgy5amprphmyc" path="res://resources/skins/skin_2.tres" id="8_vnh4n"]
+[ext_resource type="Resource" uid="uid://cnhhqtiv0ie8u" path="res://resources/skins/skin_3.tres" id="9_rax7a"]
+[ext_resource type="Resource" uid="uid://ciyyx50v6wfln" path="res://resources/skins/skin_4.tres" id="10_taimy"]
+[ext_resource type="AnimationLibrary" path="res://scenes/characters/player/player.res" id="11_vnh4n"]
 
-[node name="MenuMultiplayer" type="Control" unique_id=2095032142]
+[sub_resource type="Animation" id="Animation_vnh4n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CenterContainer:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(396, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CenterContainer:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.667, 538)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rax7a"]
+_data = {
+&"RESET": SubResource("Animation_vnh4n")
+}
+
+[node name="MenuMultiplayer" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,36 +71,44 @@ scale = Vector2(0.25, 0.25)
 theme = ExtResource("1_imfgl")
 script = ExtResource("1_n1d08")
 
-[node name="LineEdit" type="LineEdit" parent="." unique_id=1772447694]
-layout_mode = 0
-offset_left = 156.0
-offset_top = 68.0
-offset_right = 508.0
-offset_bottom = 99.0
+[node name="CenterContainer" type="CenterContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+y_sort_enabled = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36666667
+anchor_right = 0.6333333
+anchor_bottom = 0.5424955
+offset_right = 0.00012207031
+offset_bottom = 6.1035156e-05
+grow_horizontal = 2
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="." unique_id=388426344]
-layout_mode = 0
-offset_left = 75.0
-offset_top = 70.0
-offset_right = 122.0
-offset_bottom = 96.0
-text = "Name"
+[node name="Titulo" type="Label" parent="CenterContainer"]
+custom_minimum_size = Vector2(64, 300)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Elige tu Personaje"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Fondo" type="TextureRect" parent="." unique_id=1611946381]
+[node name="Fondo" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -95.8833
+offset_left = -12.40625
 offset_top = -36.667
-offset_right = 3832.5386
+offset_right = 4183.6084
 offset_bottom = 1013.99976
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_poq57")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1876341989]
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.1882353, 0.5764706, 1, 1)
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -62,10 +117,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -245.81168
-offset_top = -218.16667
-offset_right = 319.18848
-offset_bottom = 187.4997
+offset_left = -244.81201
+offset_top = 281.833
+offset_right = 223.1897
+offset_bottom = 579.16614
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_1yb54")
@@ -75,7 +130,7 @@ patch_margin_top = 28
 patch_margin_right = 28
 patch_margin_bottom = 28
 
-[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect" unique_id=1270361741]
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -91,45 +146,67 @@ grow_vertical = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Titulo" type="Label" parent="NinePatchRect/VBoxContainer" unique_id=1551437487]
-layout_mode = 2
-size_flags_vertical = 0
-text = "Elege tu Personaje"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SelectorPersonaje" type="HBoxContainer" parent="NinePatchRect/VBoxContainer" unique_id=724694384]
+[node name="SelectorPersonaje" type="HBoxContainer" parent="NinePatchRect/VBoxContainer"]
 layout_mode = 2
 alignment = 1
 script = ExtResource("5_poq57")
-skins = Array[Texture2D]([ExtResource("6_sfler"), ExtResource("7_24gm1"), ExtResource("8_vnh4n")])
+skins = Array[ExtResource("6_sfler")]([ExtResource("7_24gm1"), ExtResource("8_vnh4n"), ExtResource("9_rax7a"), ExtResource("10_taimy")])
 
-[node name="BotonDerecho" type="Button" parent="NinePatchRect/VBoxContainer/SelectorPersonaje" unique_id=1410654653]
+[node name="BotonDerecho" type="Button" parent="NinePatchRect/VBoxContainer/SelectorPersonaje"]
+custom_minimum_size = Vector2(10, 50)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
 text = "<"
 
-[node name="TextureRect" type="TextureRect" parent="NinePatchRect/VBoxContainer/SelectorPersonaje" unique_id=1148771977]
-custom_minimum_size = Vector2(128, 128)
+[node name="SkinPreview" type="Control" parent="NinePatchRect/VBoxContainer/SelectorPersonaje"]
+custom_minimum_size = Vector2(192, 192)
 layout_mode = 2
-stretch_mode = 5
 
-[node name="BotonIzquierdo" type="Button" parent="NinePatchRect/VBoxContainer/SelectorPersonaje" unique_id=1988192010]
+[node name="Sprite2D" type="Sprite2D" parent="NinePatchRect/VBoxContainer/SelectorPersonaje/SkinPreview"]
+position = Vector2(96, 96)
+scale = Vector2(3, 3)
+hframes = 9
+vframes = 9
+frame = 40
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="NinePatchRect/VBoxContainer/SelectorPersonaje/SkinPreview"]
+libraries = {
+&"player": ExtResource("11_vnh4n")
+}
+
+[node name="BotonIzquierdo" type="Button" parent="NinePatchRect/VBoxContainer/SelectorPersonaje"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
 text = ">"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect/VBoxContainer" unique_id=1710166014]
+[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="Host" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer" unique_id=1579593185]
+[node name="Host" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
-text = "Crear Sala"
+text = " Crear Sala "
 
-[node name="Join" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer" unique_id=1531309614]
+[node name="Join" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -139,7 +216,7 @@ a una
 sala
   "
 
-[node name="StartGame" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer" unique_id=1212596901]
+[node name="StartGame" type="Button" parent="NinePatchRect/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -147,20 +224,23 @@ text = "Entrar
 Al
 Mundo"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1419488560]
-libraries/login_animations = ExtResource("5_q4wm0")
-autoplay = &"login_animations/fondo animado"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rax7a"),
+&"login_animations_2": ExtResource("5_q4wm0")
+}
+autoplay = "login_animations_2/fondo animado"
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=914542607]
+[node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 6.667
-offset_top = 321.6546
+offset_top = 538.0
 offset_right = 508.667
-offset_bottom = 818.6571
+offset_bottom = 1035.0024
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_sshtb")
 
-[node name="Label2" type="Label" parent="." unique_id=1173171877]
+[node name="Label" type="Label" parent="."]
 layout_mode = 0
 offset_right = 266.66663
 offset_bottom = 70.0

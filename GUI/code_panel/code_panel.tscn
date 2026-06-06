@@ -1,9 +1,48 @@
-[gd_scene load_steps=6 format=3 uid="uid://camkab1grah88"]
+[gd_scene load_steps=19 format=3 uid="uid://camkab1grah88"]
 
 [ext_resource type="Theme" uid="uid://b3u8c8mom7afw" path="res://GUI/panel_principal.tres" id="1_0wafw"]
 [ext_resource type="Script" uid="uid://cdfknaiafhesb" path="res://GUI/code_panel/code_editor_ui.gd" id="2_7d31g"]
 [ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="3_j4v3t"]
 [ext_resource type="PackedScene" uid="uid://ci63bystb8dw1" path="res://GUI/code_panel/keypad.tscn" id="3_yuc73"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="5_3iyi5"]
+[ext_resource type="PackedScene" uid="uid://dqs0i32i0axmo" path="res://GUI/code_panel/code_run_ui.tscn" id="5_xxymd"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3iyi5"]
+load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3iyi5"]
+atlas = SubResource("CompressedTexture2D_3iyi5")
+region = Rect2(647, 168, 17, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ssjmc"]
+texture = SubResource("AtlasTexture_3iyi5")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_aqvoq"]
+load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nps5e"]
+atlas = SubResource("CompressedTexture2D_aqvoq")
+region = Rect2(647, 168, 17, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_snbnv"]
+texture = SubResource("AtlasTexture_nps5e")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+modulate_color = Color(2.454227, 2.454227, 2.454227, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8hn2p"]
+texture = SubResource("AtlasTexture_3iyi5")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+modulate_color = Color(2.454227, 2.454227, 2.454227, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4v3t"]
 bg_color = Color(0.5137255, 0.5137255, 0.5137255, 0.78431374)
@@ -12,10 +51,39 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_oihw4"]
+atlas = ExtResource("5_3iyi5")
+region = Rect2(558, 109, 5, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3iyi5"]
+texture = SubResource("AtlasTexture_oihw4")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nps5e"]
+texture = SubResource("AtlasTexture_oihw4")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xoo60"]
+texture = SubResource("AtlasTexture_oihw4")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+modulate_color = Color(4.415934, 4.415934, 4.415934, 1)
+
 [node name="CanvasLayer" type="CanvasLayer"]
 layer = 100
 
-[node name="CodeEditorUI" type="Control" parent="."]
+[node name="CodeRunUI" parent="." instance=ExtResource("5_xxymd")]
+visible = false
+
+[node name="CodeEditorUI" type="Control" parent="." node_paths=PackedStringArray("boton_salida")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,27 +91,61 @@ anchor_bottom = 1.0
 offset_right = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("1_0wafw")
 script = ExtResource("2_7d31g")
+boton_salida = NodePath("ExitButton")
+
+[node name="ExitButton" type="Button" parent="CodeEditorUI"]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 8.0
+offset_right = 233.0
+offset_bottom = 18.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ssjmc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ssjmc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_snbnv")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_8hn2p")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_8hn2p")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_8hn2p")
+theme_override_styles/focus = SubResource("StyleBoxTexture_8hn2p")
+
+[node name="ErrorLabel" type="RichTextLabel" parent="CodeEditorUI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -49.0
+offset_top = 18.0
+offset_right = -19.0
+offset_bottom = 62.0
+grow_horizontal = 0
+theme_override_font_sizes/normal_font_size = 4
+theme_override_font_sizes/bold_font_size = 4
+theme_override_font_sizes/bold_italics_font_size = 4
+theme_override_font_sizes/italics_font_size = 4
+theme_override_font_sizes/mono_font_size = 4
+scroll_following = true
+scroll_following_visible_characters = true
 
 [node name="MarginContainer" type="MarginContainer" parent="CodeEditorUI"]
 layout_mode = 0
 offset_right = 682.49994
 offset_bottom = 339.99997
 scale = Vector2(0.4, 0.4)
+mouse_filter = 2
 theme_override_constants/margin_left = 150
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 125
 theme_override_constants/margin_bottom = 20
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="CodeEditorUI/MarginContainer"]
-layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CodeEditorUI/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 1
 
 [node name="PanelSuperior" type="ScrollContainer" parent="CodeEditorUI/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 self_modulate = Color(0.36078432, 0.6862745, 0.99607843, 1)
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
@@ -61,6 +163,7 @@ layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="Label_Numero_Linea" type="Label" parent="CodeEditorUI/MarginContainer/VBoxContainer/PanelSuperior/MarginContainer"]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_j4v3t")
@@ -78,10 +181,33 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 1
 
-[node name="LineEdit" type="LineEdit" parent="CodeEditorUI/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CodeEditorUI/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LineEdit" type="LineEdit" parent="CodeEditorUI/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 16
+
+[node name="PlayButton" type="Button" parent="CodeEditorUI/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3iyi5")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_nps5e")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xoo60")
+text = "▶"
 
 [node name="PanelInferior" type="ScrollContainer" parent="CodeEditorUI/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
 self_modulate = Color(1, 1, 0, 1)
@@ -101,5 +227,6 @@ layout_mode = 2
 theme_override_constants/separation = 1
 
 [node name="Keypad" parent="CodeEditorUI/MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("3_yuc73")]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3

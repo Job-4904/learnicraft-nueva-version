@@ -1,9 +1,9 @@
-[gd_resource type="Theme" format=3 uid="uid://0cvm54pni1el"]
+[gd_resource type="Theme" load_steps=12 format=3 uid="uid://0cvm54pni1el"]
 
-[ext_resource type="FontFile" uid="uid://c2uvkcvch35a4" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="1_1knrx"]
-[ext_resource type="Texture2D" uid="uid://bwefwlr0nhl3g" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_7i1tm"]
-[ext_resource type="Texture2D" uid="uid://bq1goce50jx21" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_iuhxq"]
-[ext_resource type="FontFile" uid="uid://c4ddkq730twfg" path="res://assets/ui/fonts/Bongo-8 Mono.ttf" id="3_1knrx"]
+[ext_resource type="FontFile" uid="uid://bf5sod46q4fkn" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="1_1knrx"]
+[ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_7i1tm"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_iuhxq"]
+[ext_resource type="FontFile" uid="uid://cs0dbfut52iab" path="res://assets/ui/fonts/Bongo-8 Mono.ttf" id="3_1knrx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1knrx"]
 atlas = ExtResource("1_iuhxq")
@@ -15,6 +15,31 @@ texture_margin_left = 1.0
 texture_margin_top = 1.0
 texture_margin_right = 1.0
 texture_margin_bottom = 1.0
+
+[sub_resource type="DPITexture" id="DPITexture_1knrx"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#fff\" fill-opacity=\".75\" d=\"m1 3 2-2 5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z\"/></svg>
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twjxk"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nutvu"]
 atlas = ExtResource("1_7i1tm")
@@ -29,6 +54,20 @@ texture_margin_bottom = 3.0
 region_rect = Rect2(0, 0, 62, 14)
 modulate_color = Color(0.98830026, 0.999999, 0.69295245, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_612yh"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.3)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.3)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [resource]
 Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_focus_color = Color(0, 0, 0, 1)
@@ -41,7 +80,22 @@ Button/styles/normal = SubResource("StyleBoxTexture_twjxk")
 Label/colors/font_color = Color(1, 0.9882353, 0.7647059, 1)
 Label/constants/line_spacing = 0
 Label/fonts/font = ExtResource("3_1knrx")
+LineEdit/colors/caret_color = Color(0.95, 0.95, 0.95, 1)
+LineEdit/colors/clear_button_color = Color(0.875, 0.875, 0.875, 1)
+LineEdit/colors/clear_button_color_pressed = Color(1, 1, 1, 1)
+LineEdit/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+LineEdit/colors/font_outline_color = Color(0, 0, 0, 1)
+LineEdit/colors/font_placeholder_color = Color(0.875, 0.875, 0.875, 0.6)
+LineEdit/colors/font_selected_color = Color(1, 1, 1, 1)
+LineEdit/colors/font_uneditable_color = Color(0.875, 0.875, 0.875, 0.5)
+LineEdit/colors/selection_color = Color(0.5, 0.5, 0.5, 1)
+LineEdit/constants/caret_width = 1
 LineEdit/constants/minimum_character_width = 4
+LineEdit/constants/outline_size = 0
+LineEdit/font_sizes/font_size = 16
 LineEdit/fonts/font = ExtResource("1_1knrx")
+LineEdit/icons/clear = SubResource("DPITexture_1knrx")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_twjxk")
 LineEdit/styles/normal = SubResource("StyleBoxTexture_iuhxq")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_612yh")
 RichTextLabel/fonts/normal_font = ExtResource("3_1knrx")

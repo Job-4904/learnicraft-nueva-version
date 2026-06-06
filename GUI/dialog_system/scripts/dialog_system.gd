@@ -34,6 +34,9 @@ func _ready() -> void:
 	
 	timer.timeout.connect( _on_timer_timeout )
 	hide_dialog()
+	
+	if portrait_sprite and portrait_sprite.has_method("check_mouth_open"):
+		letter_added.connect(portrait_sprite.check_mouth_open)
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
