@@ -1,9 +1,9 @@
-[gd_resource type="TileSet" load_steps=9 format=3 uid="uid://cp7njpyxdj4w0"]
+[gd_resource type="TileSet" format=3 uid="uid://cp7njpyxdj4w0"]
 
 [ext_resource type="Texture2D" uid="uid://bj50lihl67tvt" path="res://assets/game/objects/tileset_bed.png" id="1_ijpc7"]
-[ext_resource type="Texture2D" uid="uid://cwxeahjeqabcp" path="res://assets/game/tilesets/city/16x16/Interiors_free_16x16.png" id="2_nld8u"]
-[ext_resource type="Texture2D" uid="uid://cg7hiegjuivj0" path="res://assets/game/other_tiles/TilesetElement.png" id="3_5gakw"]
-[ext_resource type="Texture2D" uid="uid://b1xy6kflje78u" path="res://assets/game/objects/Basic_Furniture.png" id="4_2upk4"]
+[ext_resource type="Texture2D" uid="uid://ct04qmfqhdpub" path="res://assets/game/tilesets/city/16x16/Interiors_free_16x16.png" id="2_nld8u"]
+[ext_resource type="Texture2D" uid="uid://cstspryn1w2m5" path="res://assets/game/other_tiles/TilesetElement.png" id="3_5gakw"]
+[ext_resource type="Texture2D" uid="uid://dtovy2sagr6g0" path="res://assets/game/objects/Basic_Furniture.png" id="4_2upk4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ijpc7"]
 texture = ExtResource("2_nld8u")
@@ -835,10 +835,14 @@ texture = ExtResource("2_nld8u")
 10:50/0 = 0
 9:50/0 = 0
 8:50/0 = 0
+8:50/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 3.2374573, -8, 3.057598)
 7:50/0 = 0
+7:50/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 3.2374573, -8, 3.057598)
 6:50/0 = 0
 5:50/0 = 0
+5:50/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 1.6187286, -8, 2.1583061)
 4:50/0 = 0
+4:50/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 1.6187286, -8, 2.1583061)
 3:50/0 = 0
 2:50/0 = 0
 1:50/0 = 0
@@ -875,7 +879,9 @@ texture = ExtResource("2_nld8u")
 10:53/0 = 0
 9:53/0 = 0
 8:53/0 = 0
+8:53/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 3.7770348, -8, 4.136751)
 7:53/0 = 0
+7:53/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 3.7770348, -8, 4.136751)
 6:53/0 = 0
 5:53/0 = 0
 4:53/0 = 0
@@ -895,6 +901,7 @@ texture = ExtResource("2_nld8u")
 11:55/0 = 0
 12:55/0 = 0
 13:55/0 = 0
+13:55/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 3.7770348, -8, 4.136751)
 14:55/0 = 0
 15:55/0 = 0
 14:56/0 = 0
@@ -1126,7 +1133,9 @@ texture = ExtResource("2_nld8u")
 7:70/0 = 0
 6:70/0 = 0
 5:70/0 = 0
+5:70/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0.35971832)
 4:70/0 = 0
+4:70/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0.35971832)
 3:70/0 = 0
 2:70/0 = 0
 1:70/0 = 0
@@ -1144,9 +1153,13 @@ texture = ExtResource("2_nld8u")
 12:71/0 = 0
 13:71/0 = 0
 14:71/0 = 0
+14:71/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 15:71/0 = 0
+15:71/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 15:72/0 = 0
+15:72/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 14:72/0 = 0
+14:72/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 13:72/0 = 0
 12:72/0 = 0
 11:72/0 = 0
@@ -1176,6 +1189,7 @@ texture = ExtResource("2_nld8u")
 12:73/0 = 0
 13:73/0 = 0
 14:73/0 = 0
+14:73/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0.35971832)
 0:71/0 = 0
 0:74/0 = 0
 1:74/0 = 0
@@ -1194,6 +1208,7 @@ texture = ExtResource("2_nld8u")
 14:74/0 = 0
 15:74/0 = 0
 15:73/0 = 0
+15:73/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, -8, 0.35971832)
 15:75/0 = 0
 14:75/0 = 0
 13:75/0 = 0
@@ -1457,7 +1472,9 @@ texture = ExtResource("1_ijpc7")
 3:3/0 = 0
 2:3/0 = 0
 1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:4/0 = 0
 3:4/0 = 0
 4:4/0 = 0
@@ -1479,8 +1496,11 @@ texture = ExtResource("1_ijpc7")
 6:3/0 = 0
 9:3/0 = 0
 0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:6/0 = 0
 1:7/0 = 0
 2:8/0 = 0
@@ -1492,6 +1512,7 @@ texture = ExtResource("1_ijpc7")
 0:7/0 = 0
 0:6/0 = 0
 1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:10/0 = 0
 0:11/0 = 0
 2:11/0 = 0

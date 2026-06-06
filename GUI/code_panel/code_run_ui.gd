@@ -1,6 +1,7 @@
 extends Control
 
 signal solicitud_cierre()
+signal entrada_recibida(texto_ingresado: String)
 
 @onready var line_edit_input: LineEdit = %LineEdit
 @onready var teclado_virtual: Control = %Keypad
@@ -15,6 +16,14 @@ var preguntas_inputs: Array[String] = []
 var es_mayuscula: bool = false
 
 var simulacion_activa: Node = null
+
+# Propiedad virtual para evitar el error de 'text' y redirigir al historial
+var text: String:
+	get:
+		return terminal_historial.text if terminal_historial else ""
+	set(value):
+		if terminal_historial:
+			terminal_historial.text = value
 
 func _ready() -> void:
 	if teclado_virtual and teclado_virtual.has_signal("tecla_pulsada"):
@@ -177,12 +186,16 @@ func confirmar_respuesta_actual() -> void:
 	respuestas_jugador.append(respuesta)
 	indice_pregunta_actual += 1
 	
+	# Emitimos la señal para destrabar el await en la simulación
+	entrada_recibida.emit(respuesta)
+	
 	if line_edit_input:
 		line_edit_input.text = ""
 		line_edit_input.focus_mode = Control.FOCUS_NONE
 		line_edit_input.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
-	procesar_siguiente_input()
+	if indice_pregunta_actual < preguntas_inputs.size():
+		procesar_siguiente_input()
 
 func arrancar_logica_hardware() -> void:
 	if line_edit_input:
@@ -206,3 +219,15 @@ func arrancar_logica_hardware() -> void:
 			simulacion_activa.ejecutar()
 	else:
 		await escribir_linea_terminal("❌ [ERROR] El dispositivo no cuenta con un método o script de simulación de hardware.")
+
+func solicitar_input_simulacion() -> String:
+	# 1. Habilitamos el input para que el jugador pueda escribir
+	if line_edit_input:
+		line_edit_input.text = ""
+		line_edit_input.focus_mode = Control.FOCUS_ALL
+		line_edit_input.mouse_filter = Control.MOUSE_FILTER_STOP
+		line_edit_input.grab_focus()
+		
+	# 2. Pausamos ESTA función hasta que se emita la señal (se presione ENTER)
+	var respuesta = await self.entrada_recibida
+	return respuesta

@@ -1,9 +1,9 @@
-[gd_resource type="Theme" load_steps=15 format=3 uid="uid://b3u8c8mom7afw"]
+[gd_resource type="Theme" format=3 uid="uid://b3u8c8mom7afw"]
 
-[ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="1_30dvs"]
-[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_j1d20"]
-[ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_ldpr5"]
-[ext_resource type="FontFile" uid="uid://bf5sod46q4fkn" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="3_30dvs"]
+[ext_resource type="FontFile" uid="uid://dlenjl50h6cwh" path="res://assets/ui/SpaceMono-Regular.ttf" id="1_30dvs"]
+[ext_resource type="Texture2D" uid="uid://bq1goce50jx21" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_j1d20"]
+[ext_resource type="Texture2D" uid="uid://bwefwlr0nhl3g" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_ldpr5"]
+[ext_resource type="FontFile" uid="uid://c2uvkcvch35a4" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="3_30dvs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_30dvs"]
 atlas = ExtResource("1_j1d20")

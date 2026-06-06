@@ -1,13 +1,13 @@
-[gd_scene load_steps=7 format=3 uid="uid://djbibr7v71my5"]
+[gd_scene format=3 uid="uid://djbibr7v71my5"]
 
-[ext_resource type="Texture2D" uid="uid://dx4ytx1y8mqrb" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="1_criu8"]
+[ext_resource type="Texture2D" uid="uid://dv3ibqsu2jia4" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="1_criu8"]
 [ext_resource type="Theme" uid="uid://0cvm54pni1el" path="res://scenes/ui_definitive/login_screen.tres" id="1_hkmvb"]
 [ext_resource type="Script" uid="uid://db2cipkt27pfi" path="res://scenes/ui_definitive/login_screen.gd" id="2_vbtqh"]
-[ext_resource type="Texture2D" uid="uid://dphkywjcphq33" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_hkmvb"]
+[ext_resource type="Texture2D" uid="uid://bieg8w1jx5ta6" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_hkmvb"]
 [ext_resource type="Texture2D" uid="uid://bnuj75iktxi23" path="res://icon.png" id="5_vbtqh"]
 [ext_resource type="AnimationLibrary" uid="uid://31e63oqxjtht" path="res://scenes/ui_definitive/login_animations.tres" id="5_y3o0h"]
 
-[node name="LoginScreen" type="Control"]
+[node name="LoginScreen" type="Control" unique_id=1050302327]
 layout_mode = 3
 anchor_right = 1.557
 anchor_bottom = 1.9890001
@@ -19,7 +19,7 @@ scale = Vector2(0.3, 0.3)
 theme = ExtResource("1_hkmvb")
 script = ExtResource("2_vbtqh")
 
-[node name="Fondo" type="TextureRect" parent="."]
+[node name="Fondo" type="TextureRect" parent="." unique_id=1600303358]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,7 +33,7 @@ grow_vertical = 2
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_hkmvb")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="."]
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=743341529]
 self_modulate = Color(0.1882353, 0.5764706, 1, 1)
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -55,7 +55,7 @@ patch_margin_top = 28
 patch_margin_right = 28
 patch_margin_bottom = 28
 
-[node name="BoxContainer" type="VBoxContainer" parent="NinePatchRect"]
+[node name="BoxContainer" type="VBoxContainer" parent="NinePatchRect" unique_id=286115892]
 layout_direction = 2
 layout_mode = 1
 anchors_preset = -1
@@ -68,64 +68,62 @@ offset_bottom = -52.0
 grow_horizontal = 2
 theme_override_constants/separation = 4
 
-[node name="Titulo" type="Label" parent="NinePatchRect/BoxContainer"]
+[node name="Titulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=4072477]
 layout_mode = 2
 text = "Iniciar Sesion"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control" type="Control" parent="NinePatchRect/BoxContainer"]
+[node name="Control" type="Control" parent="NinePatchRect/BoxContainer" unique_id=2040523036]
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
 
-[node name="UsuarioTItulo" type="Label" parent="NinePatchRect/BoxContainer"]
+[node name="UsuarioTItulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=2081583848]
 layout_mode = 2
 text = "Usuario:"
 
-[node name="Usuario" type="LineEdit" parent="NinePatchRect/BoxContainer"]
+[node name="Usuario" type="LineEdit" parent="NinePatchRect/BoxContainer" unique_id=2108419838]
 layout_mode = 2
 
-[node name="ContraseñaTitulo" type="Label" parent="NinePatchRect/BoxContainer"]
+[node name="ContraseñaTitulo" type="Label" parent="NinePatchRect/BoxContainer" unique_id=863271489]
 layout_mode = 2
 text = "clave:"
 
-[node name="Contraseña" type="LineEdit" parent="NinePatchRect/BoxContainer"]
+[node name="Contraseña" type="LineEdit" parent="NinePatchRect/BoxContainer" unique_id=1068490831]
 layout_mode = 2
 secret = true
 
-[node name="separation" type="Control" parent="NinePatchRect/BoxContainer"]
+[node name="separation" type="Control" parent="NinePatchRect/BoxContainer" unique_id=1947716915]
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 
-[node name="BotonAccion" type="Button" parent="NinePatchRect/BoxContainer"]
+[node name="BotonAccion" type="Button" parent="NinePatchRect/BoxContainer" unique_id=528042518]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Acceder"
 
-[node name="separation2" type="Control" parent="NinePatchRect/BoxContainer"]
+[node name="separation2" type="Control" parent="NinePatchRect/BoxContainer" unique_id=2144181193]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 
-[node name="BotonModo" type="Button" parent="NinePatchRect/BoxContainer"]
+[node name="BotonModo" type="Button" parent="NinePatchRect/BoxContainer" unique_id=126385324]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "  Crear Cuenta  "
 
-[node name="LabelError" type="RichTextLabel" parent="NinePatchRect/BoxContainer"]
+[node name="LabelError" type="RichTextLabel" parent="NinePatchRect/BoxContainer" unique_id=1636321346]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme_override_font_sizes/normal_font_size = 12
 bbcode_enabled = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"login_animations": ExtResource("5_y3o0h")
-}
-autoplay = "login_animations/fondo animado"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=634848893]
+libraries/login_animations = ExtResource("5_y3o0h")
+autoplay = &"login_animations/fondo animado"
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1524033958]
 layout_mode = 0
 offset_left = 6.667
 offset_top = 326.5757
@@ -134,7 +132,7 @@ offset_bottom = 823.5779
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_vbtqh")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1243687691]
 layout_mode = 0
 offset_right = 266.66663
 offset_bottom = 70.0
