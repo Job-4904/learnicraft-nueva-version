@@ -6,6 +6,9 @@ signal direction_changed(new_direction: Vector2)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var hit_component: HitComponent = get_node_or_null("HitComponent") 
+@onready var sprite: Sprite2D = $Sprite2D 
+
+@export var skins_disponibles: Array[Texture2D]
 
 @export var inventory: Inventory 
 @export var current_tool: DataTypes.Tools = DataTypes.Tools.None
@@ -46,6 +49,8 @@ func _ready() -> void:
 		if "player" in SceneManager: SceneManager.player = self
 		if SaveManager.current_save and SaveManager.current_save.get("player") and SaveManager.current_save.player.get("pos_x", 0) != 0:
 			global_position = Vector2(SaveManager.current_save.player.pos_x, SaveManager.current_save.player.pos_y)
+			if "skin_index" in GameManager:
+				_sync_skin.rpc(GameManager.skin_index)
 	else:
 		set_physics_process(false)
 		set_process(false)
@@ -110,3 +115,8 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 func _unhandled_input(_event: InputEvent) -> void:
 	if not is_multiplayer_authority(): return
 	if Input.is_action_just_pressed("interact"): PlayerManager.interact_pressed.emit()
+
+@rpc("any_peer", "call_local", "reliable")
+func _sync_skin(skin_id: int) -> void:
+	if skins_disponibles.size() > 0 and skin_id < skins_disponibles.size():
+		sprite.texture = skins_disponibles[skin_id]

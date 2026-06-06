@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Learnicraft"
 run/main_scene="uid://cv6ul5wil4h1g"
-config/features=PackedStringArray("4.5", "GL Compatibility")
+config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="uid://bnuj75iktxi23"
 
 [audio]
@@ -54,7 +54,7 @@ window/main_scene="uid://dgjo3mfqcvgbd"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/LPCAnimatedSprite/plugin.cfg", "res://addons/dialogue_manager/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 [file_customization]
 

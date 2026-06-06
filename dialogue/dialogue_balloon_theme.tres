@@ -1,11 +1,6 @@
-[gd_resource type="Theme" load_steps=14 format=3 uid="uid://cp40fd2vu7qcd"]
-
-[ext_resource type="FontFile" uid="uid://csceotqbq4jaf" path="res://GUI/dialog_system/fonts/Abaddon Bold.ttf" id="1_xukoe"]
-[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="3_mlgyr"]
-[ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="4_my13y"]
+[gd_resource type="Theme" format=3 uid="uid://cp40fd2vu7qcd"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mlgyr"]
-load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_my13y"]
 atlas = SubResource("CompressedTexture2D_mlgyr")
@@ -21,7 +16,6 @@ region_rect = Rect2(0, 0, 64, 20)
 modulate_color = Color(0.65297323, 0.65297335, 0.6529733, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ptclq"]
-atlas = ExtResource("3_mlgyr")
 region = Rect2(288, 166, 64, 20)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oammv"]
@@ -33,7 +27,6 @@ texture_margin_bottom = 4.0
 region_rect = Rect2(0, 0, 64, 20)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rm2g8"]
-load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_preor"]
 atlas = SubResource("CompressedTexture2D_rm2g8")
@@ -49,7 +42,6 @@ region_rect = Rect2(0, 0, 64, 20)
 modulate_color = Color(0.8460439, 0.84604394, 0.8460439, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mlgyr"]
-atlas = ExtResource("4_my13y")
 region = Rect2(432, 32, 104, 147)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_my13y"]
@@ -65,16 +57,16 @@ Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_focus_color = Color(0.14767176, 0.14767176, 0.14767227, 1)
 Button/colors/font_hover_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
 Button/colors/font_pressed_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
-Button/fonts/font = ExtResource("1_xukoe")
+Button/fonts/font = null
 Button/styles/hover = SubResource("StyleBoxTexture_da7dv")
 Button/styles/normal = SubResource("StyleBoxTexture_oammv")
 Button/styles/pressed = SubResource("StyleBoxTexture_ptclq")
 CharacterNameText/base_type = &"RichTextLabel"
 CharacterNameText/font_sizes/normal_font_size = 14
-CharacterNameText/fonts/normal_font = ExtResource("1_xukoe")
+CharacterNameText/fonts/normal_font = null
 DialogueText/base_type = &"RichTextLabel"
 DialogueText/font_sizes/normal_font_size = 12
-DialogueText/fonts/normal_font = ExtResource("1_xukoe")
+DialogueText/fonts/normal_font = null
 MarginContainer/constants/margin_bottom = 10
 MarginContainer/constants/margin_left = 10
 MarginContainer/constants/margin_right = 10

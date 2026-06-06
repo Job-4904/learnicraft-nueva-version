@@ -1,8 +1,6 @@
-[gd_resource type="Theme" load_steps=55 format=3 uid="uid://b73qoyppdn6om"]
+[gd_resource type="Theme" format=3 uid="uid://b73qoyppdn6om"]
 
-[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_fovqu"]
-[ext_resource type="Texture2D" uid="uid://3phmn78wq84k" path="res://assets/ui/Sprite sheet for Basic Pack.png" id="1_qtvuu"]
-[ext_resource type="FontFile" uid="uid://3cfx3iqwsick" path="res://assets/ui/fonts/pixelFont-7-8x14-sproutLands.ttf" id="2_778i6"]
+[ext_resource type="Texture2D" uid="uid://bq1goce50jx21" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_fovqu"]
 [ext_resource type="FontVariation" uid="uid://rk47sq8ukvor" path="res://assets/ui/fonts/orbitron.tres" id="3_qbpwt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_68i34"]
@@ -18,7 +16,6 @@ texture_margin_bottom = 2.0
 region_rect = Rect2(0, 0, 32, 32)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mtjyl"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1fwkl"]
 atlas = SubResource("CompressedTexture2D_mtjyl")
@@ -32,7 +29,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_owel7"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ivv52"]
 atlas = SubResource("CompressedTexture2D_owel7")
@@ -46,7 +42,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r32iy"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kwis4"]
 atlas = SubResource("CompressedTexture2D_r32iy")
@@ -60,7 +55,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_iyedh"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mfc43"]
 atlas = SubResource("CompressedTexture2D_iyedh")
@@ -74,7 +68,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2isuy"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_owel7"]
 atlas = SubResource("CompressedTexture2D_2isuy")
@@ -88,7 +81,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3405b"]
-atlas = ExtResource("1_qtvuu")
 region = Rect2(504, 131, 35, 18)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kwis4"]
@@ -99,7 +91,6 @@ texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3405b"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x862q"]
 atlas = SubResource("CompressedTexture2D_3405b")
@@ -113,7 +104,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 6.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mfc43"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pqxaa"]
 atlas = SubResource("CompressedTexture2D_mfc43")
@@ -127,7 +117,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 6.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gdma5"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_17at1"]
 atlas = SubResource("CompressedTexture2D_gdma5")
@@ -141,7 +130,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 6.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kwis4"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtujg"]
 atlas = SubResource("CompressedTexture2D_kwis4")
@@ -155,7 +143,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 6.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w57q2"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2isuy"]
 atlas = SubResource("CompressedTexture2D_w57q2")
@@ -169,7 +156,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 6.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nhbk8"]
-atlas = ExtResource("1_qtvuu")
 region = Rect2(107, 59, 26, 26)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_68i34"]
@@ -180,7 +166,6 @@ texture_margin_right = 4.0
 texture_margin_bottom = 4.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nhbk8"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtjyl"]
 atlas = SubResource("CompressedTexture2D_nhbk8")
@@ -195,7 +180,6 @@ texture_margin_bottom = 6.0
 region_rect = Rect2(0, 0, 26, 28)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1hvfw"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r32iy"]
 atlas = SubResource("CompressedTexture2D_1hvfw")
@@ -210,7 +194,6 @@ texture_margin_bottom = 6.0
 region_rect = Rect2(0, 0, 26, 28)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cqa1q"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1hvfw"]
 atlas = SubResource("CompressedTexture2D_cqa1q")
@@ -225,7 +208,6 @@ texture_margin_bottom = 6.0
 region_rect = Rect2(0, 0, 26, 28)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w57q2"]
-atlas = ExtResource("1_qtvuu")
 region = Rect2(11, 155, 26, 28)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3405b"]
@@ -237,7 +219,6 @@ texture_margin_bottom = 6.0
 region_rect = Rect2(0, 0, 26, 28)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_68i34"]
-load_path = "res://.godot/imported/Sprite sheet for Basic Pack.png-bf2b9bae7639a80c22ddd29682f75ee3.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cqa1q"]
 atlas = SubResource("CompressedTexture2D_68i34")
@@ -262,12 +243,12 @@ DayAndNightButton/styles/normal = SubResource("StyleBoxTexture_pqxaa")
 DayAndNightButton/styles/pressed = SubResource("StyleBoxTexture_ivv52")
 DayAndNightLabel/base_type = &"Label"
 DayAndNightLabel/font_sizes/font_size = 18
-DayAndNightLabel/fonts/font = ExtResource("2_778i6")
+DayAndNightLabel/fonts/font = null
 DayAndNightPanel/base_type = &"PanelContainer"
 DayAndNightPanel/styles/panel = SubResource("StyleBoxTexture_kwis4")
 GameMenuButton/base_type = &"Button"
 GameMenuButton/font_sizes/font_size = 18
-GameMenuButton/fonts/font = ExtResource("2_778i6")
+GameMenuButton/fonts/font = null
 GameMenuButton/styles/disabled = SubResource("StyleBoxTexture_iyedh")
 GameMenuButton/styles/focus = SubResource("StyleBoxTexture_ba0tq")
 GameMenuButton/styles/hover = SubResource("StyleBoxTexture_enpq1")
@@ -278,7 +259,7 @@ InventoryLabel/font_sizes/font_size = 12
 InventoryLabel/fonts/font = ExtResource("3_qbpwt")
 InvntoryItemPanel/base_type = &"PanelContainer"
 InvntoryItemPanel/styles/panel = SubResource("StyleBoxTexture_68i34")
-Label/fonts/font = ExtResource("2_778i6")
+Label/fonts/font = null
 MarginContainer/constants/margin_bottom = 10
 MarginContainer/constants/margin_left = 10
 MarginContainer/constants/margin_right = 10

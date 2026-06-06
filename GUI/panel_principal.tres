@@ -6,7 +6,6 @@
 [ext_resource type="FontFile" uid="uid://bf5sod46q4fkn" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="3_30dvs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_30dvs"]
-atlas = ExtResource("2_j1d20")
 region = Rect2(558, 109, 5, 5)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3r0jh"]
@@ -17,7 +16,6 @@ texture_margin_right = 1.0
 texture_margin_bottom = 1.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1d20"]
-atlas = ExtResource("1_ldpr5")
 region = Rect2(65, 417, 62, 14)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_30dvs"]
@@ -41,7 +39,6 @@ texture_margin_bottom = 8.0
 region_rect = Rect2(0, 0, 224, 160)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i7bqv"]
-atlas = ExtResource("1_ldpr5")
 region = Rect2(65, 417, 62, 14)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j1d20"]
@@ -68,14 +65,14 @@ Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_focus_color = Color(0, 0, 0, 1)
 Button/colors/font_hover_color = Color(0, 0, 0, 1)
 Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-Button/fonts/font = ExtResource("1_j1d20")
+Button/fonts/font = null
 Button/styles/disabled = SubResource("StyleBoxTexture_3r0jh")
 Button/styles/focus = SubResource("StyleBoxTexture_3r0jh")
 Button/styles/hover = SubResource("StyleBoxTexture_3r0jh")
 Button/styles/normal = SubResource("StyleBoxTexture_3r0jh")
 Button/styles/pressed = SubResource("StyleBoxTexture_3r0jh")
 LineEdit/colors/font_color = Color(0, 0, 0, 1)
-LineEdit/fonts/font = ExtResource("1_j1d20")
+LineEdit/fonts/font = null
 LineEdit/styles/normal = SubResource("StyleBoxTexture_30dvs")
 RichTextLabel/styles/normal = SubResource("StyleBoxTexture_xpsxi")
 ScrollContainer/styles/panel = SubResource("StyleBoxTexture_j1d20")
