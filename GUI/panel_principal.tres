@@ -1,4 +1,4 @@
-[gd_resource type="Theme" format=3 uid="uid://b3u8c8mom7afw"]
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://b3u8c8mom7afw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_30dvs"]
 region = Rect2(558, 109, 5, 5)

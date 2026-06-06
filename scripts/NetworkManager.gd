@@ -107,19 +107,21 @@ func _on_connection_failed() -> void:
 # --- COMPARTIMIENTO DE DATOS (RPCs) ---
 
 @rpc("any_peer", "reliable")
-func SendPlayerInformation(player_name: String, id: int) -> void:
+func SendPlayerInformation(player_name: String, id: int, skin_idx: int) -> void:
 	if not GameManager.Players.has(id):
 		GameManager.Players[id] = {
 			"name" : player_name,
 			"id" : id,
-			"score": 0
+			"score": 0,
+			"skin_index": skin_idx
 		}
 	if multiplayer.is_server():
 		for i in GameManager.Players:
-			SendPlayerInformation.rpc(GameManager.Players[i].name, i)
+			SendPlayerInformation.rpc(GameManager.Players[i].name, i, GameManager.Players[i].skin_index)
 
 @rpc("any_peer", "reliable")
 func recibir_respuesta_autenticacion(exito: bool, mensaje: String, datos_jugador: Dictionary = {}) -> void:
+	# CORREGIDO: Ahora el nombre de la señal coincide con el de la declaración de arriba
 	autenticacion_procesada.emit(exito, mensaje, datos_jugador)
 
 # Espejos obligatorios para el compilador de Godot

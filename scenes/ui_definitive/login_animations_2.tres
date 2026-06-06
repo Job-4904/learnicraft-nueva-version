@@ -1,0 +1,83 @@
+[gd_resource type="AnimationLibrary" load_steps=2 format=3 uid="uid://bowcvlk63mpwa"]
+
+[sub_resource type="Animation" id="Animation_y3o0h"]
+resource_name = "fondo animado"
+length = 30.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fondo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 29.866665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-12.40625, -36.667), Vector2(-982.406, -36.667)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NinePatchRect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(295.188, 558.333), Vector2(306, 127)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("NinePatchRect:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CenterContainer:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(396, 500), Vector2(396, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CenterContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.97),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("TextureRect:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.9724896, 2, 3, 4, 5, 5.9666667, 7, 8.066666, 9.066667, 10.066667, 11.066667, 12.033333, 13.066667, 14.133335, 15.133335, 16.133335, 17.133335, 18.100002, 19.133335, 20.2, 21.2, 22.2, 23.2, 24.166668, 25.2, 26.233335, 27.233335, 28.233335, 29.233335, 30.200003, 31.233335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(6.667, 538), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318), Vector2(6.667, 328), Vector2(6.667, 318)]
+}
+
+[resource]
+_data = {
+&"fondo animado": SubResource("Animation_y3o0h")
+}

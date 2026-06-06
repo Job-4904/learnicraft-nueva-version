@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="DeviceData" format=3 uid="uid://fpmyb5vowuke"]
+[gd_resource type="Resource" script_class="DeviceData" load_steps=5 format=3 uid="uid://fpmyb5vowuke"]
 
 [ext_resource type="Resource" uid="uid://bn1i3eoysowhp" path="res://dialogue/conversations/guide.dialogue" id="1_6twch"]
 [ext_resource type="Script" uid="uid://dkgwelyxk0o7d" path="res://resources/devices/device_data.gd" id="1_pggab"]
-[ext_resource type="Texture2D" uid="uid://dtovy2sagr6g0" path="res://assets/game/objects/Basic_Furniture.png" id="2_qpxje"]
+[ext_resource type="Texture2D" uid="uid://b1xy6kflje78u" path="res://assets/game/objects/Basic_Furniture.png" id="2_qpxje"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6twch"]
 atlas = ExtResource("2_qpxje")
