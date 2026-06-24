@@ -50,6 +50,9 @@ func _on_autenticacion_servidor(exito: bool, mensaje: String, datos_jugador: Dic
 			# ESPERA CRÍTICA: Pausa la ejecución de esta función por 2 segundos antes de cambiar de escena
 			await get_tree().create_timer(2.0).timeout
 			
+			# ¡Aquí es donde apagamos la música global para que no suene en el mapa!
+			MusicMenu.apagar_musica()
+			
 			get_tree().change_scene_to_file("res://scenes/levels/world.tscn")
 	else:
 		# Si el servidor rechaza, lo mostramos en la UI en rojo
