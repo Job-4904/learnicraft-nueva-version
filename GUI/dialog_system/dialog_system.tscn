@@ -116,12 +116,13 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -375.0
-offset_top = -93.0
-offset_right = -22.0
-offset_bottom = -19.0
+offset_left = -391.0
+offset_top = -111.0
+offset_right = -38.0
+offset_bottom = -37.0
 grow_horizontal = 0
 grow_vertical = 0
+scale = Vector2(0.95, 0.95)
 theme_override_styles/panel = SubResource("StyleBoxTexture_5yhxf")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="DialogUI/PanelContainer"]
@@ -134,10 +135,11 @@ scroll_active = false
 
 [node name="NameLabel" type="Label" parent="DialogUI"]
 layout_mode = 0
-offset_left = 172.0
-offset_top = 164.0
-offset_right = 207.0
-offset_bottom = 182.0
+offset_left = 156.0
+offset_top = 146.0
+offset_right = 191.0
+offset_bottom = 164.0
+scale = Vector2(0.95, 0.95)
 theme_override_colors/font_color = Color(0.89411765, 0.8627451, 0.79607844, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
@@ -145,7 +147,7 @@ theme_override_fonts/font = ExtResource("4_qocm2")
 text = "NAME"
 
 [node name="PortraitSprite" type="Sprite2D" parent="DialogUI"]
-position = Vector2(88, 200)
+position = Vector2(92, 190)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("4_vyuf5")
 hframes = 4
@@ -164,12 +166,13 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -62.0
-offset_top = -32.0
-offset_right = -17.0
-offset_bottom = -14.0
+offset_left = -78.0
+offset_top = -50.0
+offset_right = -33.0
+offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
+scale = Vector2(0.95, 0.95)
 theme_override_styles/panel = SubResource("StyleBoxFlat_umqd7")
 
 [node name="Label" type="Label" parent="DialogUI/DialogProgressIndicator"]
@@ -188,16 +191,16 @@ autoplay = "default"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="DialogUI"]
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -294.0
-offset_top = -41.0
-offset_right = -98.0
-offset_bottom = 12.0
-grow_horizontal = 0
+offset_left = -98.0
+offset_top = -72.5
+offset_right = 98.0
+offset_bottom = -19.5
+grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("8_vyuf5")
 

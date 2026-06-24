@@ -66,6 +66,7 @@ script = ExtResource("7_3bfox")
 label_nivel_asociado = NodePath("../Label")
 
 [node name="InventoryGui" parent="." instance=ExtResource("2_fo1yb")]
+visible = false
 mouse_filter = 2
 
 [node name="HotBar" parent="." instance=ExtResource("3_o3u30")]

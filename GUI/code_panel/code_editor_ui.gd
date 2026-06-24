@@ -43,8 +43,7 @@ func _ready() -> void:
 	
 	_inicializar_cursor_virtual()
 	
-	# 🌟 MODIFICACIÓN: Solo creamos línea limpia si el dispositivo no inyectó datos guardados previamente
-	# Usamos call_deferred para dar tiempo a que el manager asigne las variables en el frame de instanciación
+	# 🌟 MODIFICACIÓN ORIGINAL: Solo creamos línea limpia si el dispositivo no inyectó datos guardados previamente
 	await Engine.get_main_loop().process_frame
 	if contenedor_lineas.get_child_count() == 0:
 		crear_nueva_linea_de_codigo()
@@ -75,10 +74,13 @@ func _limpiar_mensaje_estado() -> void:
 		error_rich_text.hide()
 
 func _on_teclado_virtual_pulsado(caracter: String) -> void:
+	# 🛡️ ESCUDO DE SEGURIDAD: Bloquea entrada si el tutorial está activo
+	if MisionManager.tutorial_bloqueo_activo: return
+	
 	_limpiar_mensaje_estado()
 	var accion = caracter.to_upper().strip_edges()
 	
-	# Inyección de TAB limpia de 2 espacios puros (Unicode 32)
+	# Inyección de TAB limpia de 2 espacios puros
 	if accion == "TAB" or caracter == "\t":
 		var recurso_tab = CodeWordData.new()
 		recurso_tab.word_text = "  " 
@@ -250,10 +252,17 @@ func filtrar_palabras_en_panel_amarillo(filtro: String) -> void:
 				elif nuevo_bloque.has_node("Label"): nuevo_bloque.get_node("Label").add_theme_font_size_override("font_size", 12)
 					
 				if nuevo_bloque is Button:
-					nuevo_bloque.pressed.connect(func(): _on_palabra_seleccionada_desde_filtro(palabra))
+					nuevo_bloque.pressed.connect(func(): 
+						# 🛡️ ESCUDO DE SEGURIDAD: Evita clics en bloques del panel amarillo durante el tutorial
+						if MisionManager.tutorial_bloqueo_activo: return
+						_on_palabra_seleccionada_desde_filtro(palabra)
+					)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible: return
+	# 🛡️ ESCUDO DE SEGURIDAD: Evita que el teclado físico escriba mientras dura el tutorial explicativo
+	if MisionManager.tutorial_bloqueo_activo: return
+	
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_BACKSPACE:
 			_on_teclado_virtual_pulsado("BORRAR")
@@ -287,6 +296,9 @@ func _crear_palabras_de_ejemplo() -> void:
 		todas_las_palabras_desbloqueadas.append(nueva_w)
 
 func enviar_codigo_a_dispositivo() -> void:
+	# 🛡️ ESCUDO DE SEGURIDAD
+	if MisionManager.tutorial_bloqueo_activo: return
+	
 	var total_compilado = obtener_codigo_compuesto()
 	codigo_enviado.emit(total_compilado)
 
@@ -295,7 +307,6 @@ func _ejecutar_analisis_tiempo_real() -> void:
 		var codigo_actual = obtener_codigo_compuesto()
 		dispositivo_activo_ref.evaluar_codigo_en_tiempo_real(codigo_actual)
 
-# RECONSTRUCCIÓN Y CIERRE COMPLETO DEL MÉTODO TRUNCADO
 func obtener_codigo_compuesto() -> String:
 	var lineas_codigo: Array[String] = []
 	for fila in contenedor_lineas.get_children():
@@ -304,8 +315,53 @@ func obtener_codigo_compuesto() -> String:
 			if contenedor_bloques is HBoxContainer:
 				var texto_linea = ""
 				for hijo in contenedor_bloques.get_children():
-					# Recolectamos el texto de los bloques ignorando nodos del sistema o borrados
 					if hijo is Label and hijo != cursor_virtual and not hijo.is_queued_for_deletion():
 						texto_linea += hijo.text
 				lineas_codigo.append(texto_linea)
 	return "\n".join(lineas_codigo)
+
+# 🌟 NUEVAS FUNCIONES DE PERSISTENCIA (AÑADIDAS SIN ALTERAR LO ANTERIOR)
+
+func salvar_bloques_para_memoria() -> Array:
+	var datos_totales = []
+	for fila in contenedor_lineas.get_children():
+		if fila is HBoxContainer and fila.get_child_count() > 1:
+			var contenedor_bloques = fila.get_child(1)
+			if contenedor_bloques is HBoxContainer:
+				var bloques_fila = []
+				for hijo in contenedor_bloques.get_children():
+					if hijo != cursor_virtual and not hijo.is_queued_for_deletion():
+						if "word_data" in hijo and hijo.word_data != null:
+							bloques_fila.append(hijo.word_data)
+						elif hijo is Label:
+							var aux = CodeWordData.new()
+							aux.word_text = hijo.text
+							bloques_fila.append(aux)
+				if bloques_fila.size() > 0:
+					datos_totales.append(bloques_fila)
+	return datos_totales
+
+func cargar_codigo_desde_memoria(datos: Array) -> void:
+	for hijo in contenedor_lineas.get_children():
+		hijo.queue_free()
+	numero_linea_actual = 1
+	contenedor_bloques_actual = null
+	
+	await get_tree().process_frame
+	
+	for bloques_fila in datos:
+		crear_nueva_linea_de_codigo()
+		if cursor_virtual and cursor_virtual.get_parent():
+			cursor_virtual.get_parent().remove_child(cursor_virtual)
+			
+		for palabra in bloques_fila:
+			if palabra is CodeWordData:
+				var nuevo_label_bloque = CODE_LABEL_MINI_UI.instantiate()
+				contenedor_bloques_actual.add_child(nuevo_label_bloque)
+				if "word_data" in nuevo_label_bloque:
+					nuevo_label_bloque.word_data = palabra
+				else:
+					nuevo_label_bloque.text = palabra.word_text
+				nuevo_label_bloque.add_theme_font_size_override("font_size", 12)
+				
+	_finalizar_paso_entrada()

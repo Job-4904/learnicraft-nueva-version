@@ -25,10 +25,16 @@ var is_resolved: bool = false
 
 var active_panel: Node = null
 var game_screen_ref: Node = null
-var jugador_ref: Node2D = null # BUG 1: Guardamos la referencia para congelar/descongelar
+var jugador_ref: Node2D = null 
 
 var expected_code_solution: String = ""
 var codigo_guardado: String = ""
+
+# 🌟 UBICACIÓN GLOBAL CORRECTA PARA EVITAR ERRORES DE PARSEO
+var lineas_bloques_guardadas: Array = [] 
+
+# 🛡️ FLAG DE CONTROL: Evita que el tutorial explicativo se repita en bucle si reabren el panel
+var tutorial_visto: bool = false
 
 func _ready() -> void:
 	if Engine.is_editor_hint(): return
@@ -73,9 +79,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not is_panel_open:
 				open_device_interface()
 
-# Add this variable at the top of programmable_device.gd along with the others
-var lineas_bloques_guardadas: Array[Array] = [] # Almacenará los recursos CodeWordData por fila
-
 func open_device_interface() -> void:
 	is_panel_open = true
 	
@@ -106,25 +109,55 @@ func open_device_interface() -> void:
 			editor_ui.boton_salida.shortcut = acceso_directo
 			editor_ui.boton_salida.shortcut_in_tooltip = false
 			
-		# 🌟 EXCLUSIVO: Si ya había código guardado en este dispositivo, ordenamos cargarlo en la UI
 		if lineas_bloques_guardadas.size() > 0:
 			editor_ui.cargar_codigo_desde_memoria(lineas_bloques_guardadas)
 	
-	# 🌟 MODIFICACIÓN PARA EL DIÁLOGO DINÁMICO (Punto 3 de tu duda)
-	if dialogo_interaccion and dialogo_interaccion.dialog_items.size() > 0:
+	# 🛠️ MODIFICACIÓN DINÁMICA DE MARGENES DEL DIÁLOGO (Ajuste a 0)
+	if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
+		var system = get_tree().root.get_node("DialogGuideSystem")
+		var margin_container = system.get_node_or_null("DialogUI/MarginContainer")
+		if margin_container and margin_container is MarginContainer:
+			margin_container.add_theme_constant_override("margin_right", 0)
+	
+	# 🌟 MODIFICACIÓN DE SEGURIDAD Y CONTROL SÍNCRONO DEL DIÁLOGO
+	var tutorial_iniciado: bool = false
+	if not is_resolved and not tutorial_visto:
+		tutorial_visto = true
+		tutorial_iniciado = true
+		var nombre_dispositivo_legible = device_name if device_name != "" else "Dispositivo"
+		DeviceTutorialManager.iniciar_tutorial_dispositivo(get_tree(), nombre_dispositivo_legible, self)
+		
+		# Conectamos de forma segura al cierre del diálogo usando señales del Autoload
 		if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
 			var system = get_tree().root.get_node("DialogGuideSystem")
+			if system.has_signal("dialog_finished"):
+				if system.dialog_finished.is_connected(_on_tutorial_dialog_terminado):
+					system.dialog_finished.disconnect(_on_tutorial_dialog_terminado)
+				system.dialog_finished.connect(_on_tutorial_dialog_terminado)
+			elif system.has_signal("finished"):
+				if system.finished.is_connected(_on_tutorial_dialog_terminado):
+					system.finished.disconnect(_on_tutorial_dialog_terminado)
+				system.finished.connect(_on_tutorial_dialog_terminado)
+	
+	get_tree().paused = false
+	
+	# Si NO se inició un tutorial en este frame, se ejecuta el análisis en tiempo real inmediatamente
+	if editor_ui and not tutorial_iniciado and not MisionManager.tutorial_bloqueo_activo:
+		editor_ui._ejecutar_analisis_tiempo_real()
+
+# 🔄 SOLUCIÓN AL BUG: Forzamos la espera de un frame completo para que se limpie el diálogo previo
+func _on_tutorial_dialog_terminado() -> void:
+	await get_tree().process_frame # 🛡️ Permite al sistema de diálogos procesar el cierre y poner 'is_active = false'
+	
+	# Aseguramos que los márgenes se mantengan en 0 para la guía en tiempo real
+	if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
+		var system = get_tree().root.get_node("DialogGuideSystem")
+		var margin_container = system.get_node_or_null("DialogUI/MarginContainer")
+		if margin_container and margin_container is MarginContainer:
+			margin_container.add_theme_constant_override("margin_right", 0)
 			
-			# Ajustamos el margen derecho a 0 mediante código antes de mostrarlo
-			var margin_container = system.get_node_or_null("DialogUI/MarginContainer")
-			if margin_container and margin_container is MarginContainer:
-				margin_container.add_theme_constant_override("margin_right", 0)
-			
-			system.show_dialog(dialogo_interaccion.dialog_items)
-			system.is_active = false
-		get_tree().paused = false
-		
-	if editor_ui:
+	var editor_ui = active_panel.get_node_or_null("CodeEditorUI") if is_instance_valid(active_panel) else null
+	if editor_ui and not MisionManager.tutorial_bloqueo_activo:
 		editor_ui._ejecutar_analisis_tiempo_real()
 
 func _on_codigo_recibido_para_validar(codigo_jugador: String) -> void:
@@ -152,31 +185,21 @@ func _on_codigo_recibido_para_validar(codigo_jugador: String) -> void:
 			editor_ui.mostrar_mensaje_estado("Código incorrecto. No se puede ejecutar. Verifica las instrucciones del asistente.", true)
 
 func ejecutar_simulacion_exitosa() -> void:
+	if not is_resolved:
+		if LevelManager:
+			LevelManager.ganar_xp()
+			print("🎉 [PROGRAMMABLE DEVICE]: ¡Código correcto! Se otorgó 1 punto de XP global.")
+
 	is_resolved = true
-	
-	# 🌟 SUBIR NIVEL DINÁMICAMENTE: Buscamos el nodo de UI en la escena actual
-	var main_scene = get_tree().current_scene
-	# Ajusta esta ruta según la jerarquía exacta de tu GameScreen en el árbol remoto
-	var label_nivel = main_scene.get_node_or_null("GameScreen/UI/MarginContainer/DayAndNightP/Label") 
-	
-	if label_nivel and label_nivel is Label:
-		# Extraemos el número actual usando expresiones regulares o splitting simple
-		var texto_actual = label_nivel.text # Ejemplo: "NVL 1"
-		var partes = texto_actual.split(" ")
-		if partes.size() >= 2:
-			var nivel_num = partes[1].to_int()
-			nivel_num += 1
-			label_nivel.text = "NVL " + str(nivel_num)
-			print("¡Nivel subido con éxito a: NVL ", nivel_num, "!")
-	
+
 	if animation_player:
 		animation_player.play("activado")
-	
+
 	if is_inside_tree() and get_tree().root.has_node("DialogSystem"):
 		get_tree().root.get_node("DialogSystem").hide_dialog()
 	if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
 		get_tree().root.get_node("DialogGuideSystem").hide_dialog()
-	
+
 	if is_instance_valid(active_panel):
 		var editor_ui = active_panel.get_node_or_null("CodeEditorUI")
 		var run_ui = active_panel.get_node_or_null("CodeRunUI")
@@ -184,23 +207,22 @@ func ejecutar_simulacion_exitosa() -> void:
 		if run_ui:
 			run_ui.visible = true
 			run_ui.solicitud_cierre.connect(close_device_interface)
-				
-			if "boton_salida" in run_ui and is_instance_valid(run_ui.boton_salida):
-				var acceso_directo = Shortcut.new()
-				var evento_accion = InputEventAction.new()
-				evento_accion.action = "show_dialogue"
-				acceso_directo.events.append(evento_accion)
-				run_ui.boton_salida.shortcut = acceso_directo
-				run_ui.boton_salida.shortcut_in_tooltip = false
-				
-			if run_ui.has_method("inicialucion_simulacion") or run_ui.has_method("inicializar_simulacion"):
-				var metodo = "inicializar_simulacion" if run_ui.has_method("inicializar_simulacion") else "inicialucion_simulacion"
-				run_ui.call(metodo, self, null)
 
+		if "boton_salida" in run_ui and is_instance_valid(run_ui.boton_salida):
+			var acceso_directo = Shortcut.new()
+			var evento_accion = InputEventAction.new()
+			evento_accion.action = "show_dialogue"
+			acceso_directo.events.append(evento_accion)
+			run_ui.boton_salida.shortcut = acceso_directo
+			run_ui.boton_salida.shortcut_in_tooltip = false
+
+		if run_ui.has_method("inicialucion_simulacion") or run_ui.has_method("inicializar_simulacion"):
+			var metodo = "inicializar_simulacion" if run_ui.has_method("inicializar_simulacion") else "inicialucion_simulacion"
+			run_ui.call(metodo, self, null)
+	
 func close_device_interface() -> void:
 	is_panel_open = false
 	
-	# 🌟 ANTES DE CERRAR: Guardamos el estado actual de los bloques en el dispositivo
 	var editor_ui = active_panel.get_node_or_null("CodeEditorUI") if is_instance_valid(active_panel) else null
 	if editor_ui and editor_ui.has_method("salvar_bloques_para_memoria"):
 		lineas_bloques_guardadas = editor_ui.salvar_bloques_para_memoria()
@@ -214,7 +236,6 @@ func close_device_interface() -> void:
 		
 	if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
 		var system = get_tree().root.get_node("DialogGuideSystem")
-		# 🌟 RESTAURAMOS EL MARGEN ORIGINAL (ejemplo: 20 píxeles como se ve en tu imagen 3)
 		var margin_container = system.get_node_or_null("DialogUI/MarginContainer")
 		if margin_container and margin_container is MarginContainer:
 			margin_container.add_theme_constant_override("margin_right", 20)

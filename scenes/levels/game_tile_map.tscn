@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://cj6scbsd4qqxc" path="res://GUI/validador_huerto_seleccion.gd" id="12_1s6l8"]
 [ext_resource type="PackedScene" uid="uid://byetulkptq50r" path="res://GUI/dialog_system/dialog_guide_interactaction.tscn" id="13_ngs6k"]
 [ext_resource type="Script" uid="uid://tjs8ioojx0kv" path="res://GUI/dialog_system/scripts_guide/dialog_guide_text.gd" id="14_6f3iv"]
-[ext_resource type="Resource" uid="uid://b2bcmwuk0veat" path="res://npc/00_npc/npc_01.tres" id="15_gyvsb"]
+[ext_resource type="Resource" uid="uid://dq6dw4x8rbqby" path="res://npc/00_npc/npc_03.tres" id="15_ngs6k"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8cjxf"]
 shader = ExtResource("1_ldktp")
@@ -99,10 +99,10 @@ nodo_texto_error = NodePath("DialogInteraction/ErrorMold")
 
 [node name="GuiaMold" type="Node" parent="NpcsActivity/Npc/ValidadorHuertoSeleccion/DialogInteraction"]
 script = ExtResource("14_6f3iv")
-npc_info = ExtResource("15_gyvsb")
+npc_info = ExtResource("15_ngs6k")
 metadata/_custom_type_script = "uid://tjs8ioojx0kv"
 
 [node name="ErrorMold" type="Node" parent="NpcsActivity/Npc/ValidadorHuertoSeleccion/DialogInteraction"]
 script = ExtResource("14_6f3iv")
-npc_info = ExtResource("15_gyvsb")
+npc_info = ExtResource("15_ngs6k")
 metadata/_custom_type_script = "uid://tjs8ioojx0kv"

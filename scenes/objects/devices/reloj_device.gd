@@ -39,8 +39,7 @@ var secuencia_reloj: Array[Dictionary] = [
 	{"token": "print", "guia": "Usa print para mostrar la actualización de la hora.", "error": "Debes usar 'print' dentro del bucle."},
 	{"token": "(", "guia": "Abre paréntesis para este nuevo print.", "error": "Falta abrir el paréntesis '(' del print dinámico."},
 	
-	## DESGLOSE DE TOKENS DE LA CADENA FORMATEADA (F-STRING)
-	{"token": "f\"Hora Base ", "guia": "Inicia la cadena formateada escribiendo la letra f y abriendo comillas con el texto 'Hora Base '.", "error": "Debes iniciar la estructura del string con f\"Hora Base "},
+	{"token": "f\"Hora Base ", "guia": "Inicia la cadena formateada escribiendo la letra f y abriendo comillas con el texto 'Hora Base '.", "error": "Debes iniciar la estructura con f\"Hora Base "},
 	{"token": "{", "guia": "Abre llaves '{' para incrustar la variable de las horas.", "error": "Falta abrir la llave '{' para las horas."},
 	{"token": "horas", "guia": "Escribe la variable 'horas' dentro de las llaves.", "error": "La primera variable formateada debe ser 'horas'."},
 	{"token": ":", "guia": "Coloca dos puntos (:) internos para deﬁnir el formato de visualización.", "error": "Faltan los dos puntos ':' de conﬁguración dentro de las llaves."},
@@ -153,10 +152,14 @@ func _inicializar_dispositivo() -> void:
 func evaluar_codigo_en_tiempo_real(codigo_pantalla: String) -> void:
 	if nodo_texto_guia == null or nodo_texto_error == null: return
 	
+	# 🛡️ CONTROL SEGURO: Usamos el estado del Manager directamente para evitar que bloquee el cambio de interfaz
+	if DeviceTutorialManager.activo:
+		return
+
 	# NORMALIZACIÓN ABSOLUTA DE CARACTERES
 	var jugador_limpio = codigo_pantalla.replace("\r\n", "\n").replace("\r", "\n")
-	jugador_limpio = jugador_limpio.replace(" ", " ") # Remueve no-break spaces accidentales
-	jugador_limpio = jugador_limpio.replace("\t", "  ") # Convierte tabs reales a 2 espacios limpios
+	jugador_limpio = jugador_limpio.replace(" ", " ") 
+	jugador_limpio = jugador_limpio.replace("\t", "  ") 
 	
 	var indice_actual = 0
 	var acumulado_esperado = ""
@@ -214,9 +217,23 @@ func evaluar_codigo_en_tiempo_real(codigo_pantalla: String) -> void:
 
 func _actualizar_dialogo_remoto(nodo_text_target: DialogGuideText, texto: String, tipo: String, indice: int) -> void:
 	if ultimo_indice_mostrado == indice and ultimo_tipo_mostrado == tipo:
+		# Si se intenta refrescar el mismo estado pero el diálogo se desactivó internamente, lo despertamos
+		if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
+			var system = get_tree().root.get_node("DialogGuideSystem")
+			if system.get("is_active") == false:
+				nodo_text_target.text = texto
+				system.show_dialog([nodo_text_target])
 		return 
 		
 	ultimo_indice_mostrado = indice
 	ultimo_tipo_mostrado = tipo
 	nodo_text_target.text = texto
-	DialogGuideSystem.set_dialog_text(nodo_text_target)
+	
+	if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
+		var system = get_tree().root.get_node("DialogGuideSystem")
+		# 🌟 EVITA EL BUG "NAME": Si el diálogo se cerró o se reinició por defecto, usamos 'show_dialog'
+		# para inicializarlo correctamente con su configuración, avatares y estilos limpios.
+		if system.get("is_active") == false:
+			system.show_dialog([nodo_text_target])
+		else:
+			system.set_dialog_text(nodo_text_target)
