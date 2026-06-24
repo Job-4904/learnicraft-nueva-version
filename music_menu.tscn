@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://clbhhv3teob15"]
+
+[ext_resource type="Script" uid="uid://0dflibipjias" path="res://music_menu.gd" id="1_w5bwv"]
+[ext_resource type="AudioStream" uid="uid://c0o2lot7xojte" path="res://scenes/music/musica-inicio.mp3.mp3" id="2_yovmt"]
+
+[node name="MusicMenu" type="Node" unique_id=956165887]
+script = ExtResource("1_w5bwv")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1658224551]
+stream = ExtResource("2_yovmt")
+autoplay = true

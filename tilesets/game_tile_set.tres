@@ -1,11 +1,11 @@
-[gd_resource type="TileSet" load_steps=13 format=3 uid="uid://ca2bgqa4qu8lv"]
+[gd_resource type="TileSet" format=3 uid="uid://ca2bgqa4qu8lv"]
 
-[ext_resource type="Texture2D" uid="uid://crvgl8w1jyv37" path="res://assets/game/tilesets/Tilled_Dirt_Wide_v2.png" id="1_8u0cr"]
-[ext_resource type="Texture2D" uid="uid://12ichx0a130j" path="res://assets/game/tilesets/Water.png" id="1_tjtrf"]
-[ext_resource type="Texture2D" uid="uid://c568pc7td2lte" path="res://assets/game/tilesets/Grass.png" id="2_tkbyn"]
-[ext_resource type="Texture2D" uid="uid://xt0qhmrgueip" path="res://assets/game/tilesets/Fences.png" id="3_2yqys"]
-[ext_resource type="Texture2D" uid="uid://cov51gv038a18" path="res://assets/game/tilesets/Tilled_Dirt_Wide.png" id="3_v1amf"]
-[ext_resource type="Texture2D" uid="uid://bvf13vql7ou3w" path="res://assets/game/objects/Basic Grass Biom things 1.png" id="4_7cqdy"]
+[ext_resource type="Texture2D" uid="uid://c2rd41o6h8twp" path="res://assets/game/tilesets/Tilled_Dirt_Wide_v2.png" id="1_8u0cr"]
+[ext_resource type="Texture2D" uid="uid://cqyb07e7kq171" path="res://assets/game/tilesets/Water.png" id="1_tjtrf"]
+[ext_resource type="Texture2D" uid="uid://bhnp6oxxma4h0" path="res://assets/game/tilesets/Grass.png" id="2_tkbyn"]
+[ext_resource type="Texture2D" uid="uid://miv1a23i6xec" path="res://assets/game/tilesets/Fences.png" id="3_2yqys"]
+[ext_resource type="Texture2D" uid="uid://bqnwwe3wlst0g" path="res://assets/game/tilesets/Tilled_Dirt_Wide.png" id="3_v1amf"]
+[ext_resource type="Texture2D" uid="uid://51o78x0g07fo" path="res://assets/game/objects/Basic Grass Biom things 1.png" id="4_7cqdy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2yqys"]
 texture = ExtResource("1_8u0cr")
