@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ch2kav3vbeubq" path="res://scenes/ui_definitive/register_screen.gd" id="2_2pxth"]
 [ext_resource type="Texture2D" uid="uid://dphkywjcphq33" path="res://tilesets/Gemini_Generated_Image_o5h4cao5h4cao5h4.png" id="3_75nfc"]
 [ext_resource type="Texture2D" uid="uid://dx4ytx1y8mqrb" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_SpritesheetInfo01a.png" id="3_q75e0"]
-[ext_resource type="AnimationLibrary" uid="uid://bowcvlk63mpwa" path="res://scenes/ui_definitive/login_animations_2.tres" id="4_q6sxu"]
+[ext_resource type="AnimationLibrary" uid="uid://31e63oqxjtht" path="res://scenes/ui_definitive/login_animations.tres" id="4_q6sxu"]
 [ext_resource type="Texture2D" uid="uid://bnuj75iktxi23" path="res://icon.png" id="5_q75e0"]
 
 [node name="RegisterScreen" type="Control"]
@@ -24,9 +24,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -12.40625
+offset_left = -107.057785
 offset_top = -36.667
-offset_right = 3916.0168
+offset_right = 3821.366
 offset_bottom = 1013.9997
 grow_horizontal = 2
 grow_vertical = 2
@@ -40,7 +40,6 @@ libraries = {
 autoplay = "login_animations/fondo animado"
 
 [node name="NinePatchRect" type="NinePatchRect" parent="."]
-modulate = Color(1, 1, 1, 0)
 self_modulate = Color(0.38431373, 0.5764706, 1, 1)
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -49,10 +48,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -151.47867
-offset_top = 331.66635
-offset_right = 152.83725
-offset_bottom = 709.98425
+offset_left = -152.47867
+offset_top = -189.16666
+offset_right = 151.8375
+offset_bottom = 189.15
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_q75e0")
@@ -140,9 +139,9 @@ bbcode_enabled = true
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 6.667
-offset_top = 538.718
+offset_top = 319.5744
 offset_right = 508.667
-offset_bottom = 1035.7211
+offset_bottom = 816.5773
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_q75e0")
 

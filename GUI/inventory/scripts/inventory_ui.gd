@@ -9,10 +9,10 @@ var player : Player
 @onready var data : InventoryData = PlayerManager.INVENTORY_DATA
 
 
-func _ready() -> void:
-	SaveMenu.shown.connect( update_inventory )
-	SaveMenu.hidden.connect( clear_inventory )
-	pass
+#func _ready() -> void:
+	#SaveMenu.shown.connect( update_inventory )
+	#SaveMenu.hidden.connect( clear_inventory )
+	#pass
 
 
 func clear_inventory() -> void:

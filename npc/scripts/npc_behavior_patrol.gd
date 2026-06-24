@@ -2,38 +2,48 @@
 extends NPCBehavior
 
 const COLORS = [ Color(1,0,0), Color(1,1,0), Color(0,1,0), Color(0,1,1), Color(0,0,1), Color(1,0,1) ]
-
 @export var walk_speed : float = 15.0
 
 var patrol_locations : Array[ PatrolLocation ]
 var current_location_index : int = 0
 var target : PatrolLocation
-
 var has_started : bool = false
-var last_phase : String = ""
 var direction : Vector2
 
 @onready var timer : Timer = $Timer
 
 func _ready() -> void:
+	await get_tree().process_frame
 	gather_patrol_locations()
+	
 	if Engine.is_editor_hint():
 		child_entered_tree.connect( gather_patrol_locations )
 		child_order_changed.connect( gather_patrol_locations )
 		return
+		
 	super()
 	
 	if patrol_locations.size() == 0:
 		process_mode = Node.PROCESS_MODE_DISABLED
 		return
 	
-	target = patrol_locations[ 0 ]
+	target = patrol_locations[0]
+	
+	if npc:
+		npc.global_position = target.target_position
+	
+	npc.do_behavior_enabled.connect(func(): 
+		has_started = false
+		start()
+	)
+	
+	call_deferred("start")
 
 func _process(_delta: float) -> void:
-	if Engine.is_editor_hint():
-		return
+	if Engine.is_editor_hint(): return
+	if not npc.do_behavior: return
 	
-	if npc.global_position.distance_to( target.target_position ) < 1:
+	if npc.global_position.distance_to( target.target_position ) < 2.0:
 		idle_phase()
 
 func start() -> void:
@@ -41,16 +51,14 @@ func start() -> void:
 		return
 	
 	if has_started == true:
-		if timer.time_left <= 0: # Verificación de seguridad para el timer
+		if timer.time_left <= 0:
 			walk_phase()
 		return
 	
 	has_started = true
 	idle_phase()
-	pass
-
+	
 func idle_phase() -> void:
-	npc.global_position = target.target_position
 	npc.state = "idle"
 	npc.velocity = Vector2.ZERO
 	npc.update_animation()
@@ -67,20 +75,21 @@ func idle_phase() -> void:
 		timer.start( wait_time )
 		await timer.timeout
 	
+	# Checkpoint de seguridad post-temporizador
 	if npc.do_behavior == false:
 		return
 		
 	walk_phase()
-	pass
 
 func walk_phase() -> void:
+	if not npc.do_behavior: return
+	
 	npc.state = "walk"
-	direction = global_position.direction_to( target.target_position ) 
+	direction = npc.global_position.direction_to( target.target_position ) 
 	npc.direction = direction
 	npc.velocity = walk_speed * direction
 	npc.update_direction( target.target_position )
 	npc.update_animation()
-	pass
 
 func gather_patrol_locations( _n : Node = null ) -> void:
 	patrol_locations = []
@@ -92,10 +101,8 @@ func gather_patrol_locations( _n : Node = null ) -> void:
 		if patrol_locations.size() > 0:
 			for i in patrol_locations.size():
 				var _p = patrol_locations[ i ] as PatrolLocation
-				
 				if not _p.transform_changed.is_connected( gather_patrol_locations ):
 					_p.transform_changed.connect( gather_patrol_locations )
-				
 				_p.update_label( str(i) )
 				_p.modulate = _get_color_by_index( i )
 				
@@ -104,9 +111,7 @@ func gather_patrol_locations( _n : Node = null ) -> void:
 					_next = patrol_locations[ i + 1 ]
 				else:
 					_next = patrol_locations[ 0 ]
-				
 				_p.update_line( _next.position )
-	pass
 
 func _get_color_by_index( i : int ) -> Color:
 	return COLORS[ i % COLORS.size() ]

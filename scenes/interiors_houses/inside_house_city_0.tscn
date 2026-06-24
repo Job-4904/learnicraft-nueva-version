@@ -1,116 +1,67 @@
-[gd_scene format=4 uid="uid://bn722mk0mjadx"]
+[gd_scene load_steps=7 format=4 uid="uid://bn722mk0mjadx"]
 
 [ext_resource type="TileSet" uid="uid://ctc612yolyyd0" path="res://tilesets/walls.tres" id="1_8e5el"]
 [ext_resource type="TileSet" uid="uid://cp7njpyxdj4w0" path="res://scenes/interiors_houses/objects.tres" id="2_2bx7f"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_hahao"]
-[ext_resource type="PackedScene" uid="uid://debx453inuvaf" path="res://scenes/objects/devices/reloj_device.tscn" id="4_8e5el"]
-[ext_resource type="PackedScene" uid="uid://bl32xgjrf8mt4" path="res://npc/npcs_robots/npc_asistent.tscn" id="5_hahao"]
-[ext_resource type="Resource" uid="uid://cpgx1wrgqlxun" path="res://npc/00_npc/npc_04.tres" id="6_v2hr7"]
-[ext_resource type="Texture2D" uid="uid://ck6lnj4vblis5" path="res://npc/sprites/robot-completo-2.png" id="7_phr25"]
-[ext_resource type="PackedScene" uid="uid://dpxkkxebwl0m3" path="res://GUI/dialog_system/dialog_interactaction.tscn" id="7_v2hr7"]
-[ext_resource type="Script" uid="uid://br7lud4nljo25" path="res://GUI/dialog_system/scripts/dialog_text.gd" id="8_cnrm1"]
-[ext_resource type="Resource" uid="uid://b2bcmwuk0veat" path="res://npc/00_npc/npc_01.tres" id="9_s1khm"]
-[ext_resource type="PackedScene" uid="uid://dnu2e7srrpr5n" path="res://npc/npc_behavior_patrol.tscn" id="10_s1khm"]
-[ext_resource type="PackedScene" uid="uid://d31ayrd2auxyg" path="res://npc/patrol_location.tscn" id="11_sk670"]
-[ext_resource type="PackedScene" uid="uid://btmxd5ylj68jk" path="res://scenes/objects/devices/microondas_device.tscn" id="13_jp68y"]
+[ext_resource type="PackedScene" uid="uid://debx453inuvaf" path="res://scenes/objects/devices/reloj_device.tscn" id="4_2bx7f"]
+[ext_resource type="PackedScene" uid="uid://btmxd5ylj68jk" path="res://scenes/objects/devices/microondas_device.tscn" id="5_hahao"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8e8ew"]
 size = Vector2(23.4375, 8.25)
 
-[node name="InsideHouse" type="Node2D" unique_id=631417679]
+[node name="InsideHouse" type="Node2D"]
 y_sort_enabled = true
 
-[node name="Walls" type="TileMapLayer" parent="." unique_id=576310397]
+[node name="Walls" type="TileMapLayer" parent="."]
 z_index = -1
 y_sort_enabled = true
 scale = Vector2(0.75, 0.75)
-tile_map_data = PackedByteArray("AAAAAP3/BgAPABoAAAAAAP7/BgAPABsAAAAAAP//BgAPABwAAAABAP3/BgAQABoAAAABAP7/BgAQABsAAAABAP//BgAQABwAAAACAP3/BgARABoAAAACAP7/BgARABsAAAACAP//BgARABwAAAADAP3/BgASABoAAAADAP7/BgASABsAAAADAP//BgASABwAAAAEAP3/BgAPABoAAAAEAP7/BgAPABsAAAAEAP//BgAPABwAAAAFAP3/BgAQABoAAAAFAP7/BgAQABsAAAAFAP//BgAQABwAAAAGAP3/BgARABoAAAAGAP7/BgARABsAAAAGAP//BgARABwAAAAHAP3/BgASABoAAAAHAP7/BgASABsAAAAHAP//BgASABwAAAAIAP3/BgAPABoAAAAIAP7/BgAPABsAAAAIAP//BgAPABwAAAAJAP3/BgAQABoAAAAJAP7/BgAQABsAAAAJAP//BgAQABwAAAAKAP3/BgARABoAAAAKAP7/BgARABsAAAAKAP//BgARABwAAAALAP3/BgASABoAAAALAP7/BgASABsAAAALAP//BgASABwAAAAMAP3/BgAPABoAAAAMAP7/BgAPABsAAAAMAP//BgAPABwAAAA=")
+tile_map_data = PackedByteArray("AAAAAP3/BgAPABoAAAAAAP7/BgAPABsAAAAAAP//BgAPABwAAAABAP3/BgAQABoAAAABAP7/BgAQABsAAAABAP//BgAQABwAAAACAP3/BgARABoAAAACAP7/BgARABsAAAACAP//BgARABwAAAADAP3/BgASABoAAAADAP7/BgASABsAAAADAP//BgASABwAAAAEAP3/BgAPABoAAAAEAP7/BgAPABsAAAAEAP//BgAPABwAAAAFAP3/BgAQABoAAAAFAP7/BgAQABsAAAAFAP//BgAQABwAAAAGAP3/BgARABoAAAAGAP7/BgARABsAAAAGAP//BgARABwAAAAHAP3/BgASABoAAAAHAP7/BgASABsAAAAHAP//BgASABwAAAAIAP3/BgAPABoAAAAIAP7/BgAPABsAAAAIAP//BgAPABwAAAAJAP3/BgAQABoAAAAJAP7/BgAQABsAAAAJAP//BgAQABwAAAAKAP3/BgARABoAAAAKAP7/BgARABsAAAAKAP//BgARABwAAAALAP3/BgASABoAAAALAP7/BgASABsAAAALAP//BgASABwAAAAMAP3/BgAPABoAAAAMAP7/BgAPABsAAAAMAP//BgAPABwAAAANAAAABgAWAAoAAAANAAEABgAWAAsAAAANAAIABgAWAAwAAAANAAMABgAWAA0AAAAOAAAABgAXAAoAAAAOAAEABgAXAAsAAAAOAAIABgAXAAwAAAAOAAMABgAXAA0AAAANAAQABgAWAAoAAAANAAUABgAWAAoAAAANAAYABgAWAAoAAAANAAcABgAWAAsAAAAOAAQABgAXAAoAAAAOAAUABgAXAAoAAAAOAAYABgAXAAoAAAAOAAcABgAXAAsAAAANAAgABgAWAAwAAAAOAAgABgAXAAwAAAD+/wAABgAWAAoAAAD+/wEABgAWAAsAAAD+/wIABgAWAAwAAAD+/wMABgAWAA0AAAD//wAABgAXAAoAAAD//wEABgAXAAsAAAD//wIABgAXAAwAAAD//wMABgAXAA0AAAD+/wQABgAWAAoAAAD+/wUABgAWAAoAAAD+/wYABgAWAAoAAAD+/wcABgAWAAsAAAD//wQABgAXAAoAAAD//wUABgAXAAoAAAD//wYABgAXAAoAAAD//wcABgAXAAsAAAD+/wgABgAWAAwAAAD//wgABgAXAAwAAAANAAkABgAWAA0AAAAOAAkABgAXAA0AAAD+/wkABgAWAA0AAAD//wkABgAXAA0AAAD///3/BgAOABoAAAD///7/BgAOABsAAAD/////BgAOABwAAAANAP3/BgATABoAAAANAP7/BgATABsAAAANAP//BgATABwAAAA=")
 tile_set = ExtResource("1_8e5el")
 
-[node name="Background" type="TileMapLayer" parent="." unique_id=1106975123]
+[node name="Background" type="TileMapLayer" parent="."]
 z_index = -1
 y_sort_enabled = true
 scale = Vector2(0.75, 0.75)
 tile_map_data = PackedByteArray("AAAAAAAABgAWAAoAAAAAAAEABgAWAAsAAAAAAAIABgAWAAwAAAABAAAABgAXAAoAAAABAAEABgAXAAsAAAABAAIABgAXAAwAAAACAAAABgAYAAoAAAACAAEABgAYAAsAAAACAAIABgAYAAwAAAADAAAABgAZAAoAAAADAAEABgAZAAsAAAADAAIABgAZAAwAAAAEAAAABgAaAAoAAAAEAAEABgAaAAsAAAAEAAIABgAaAAwAAAAFAAAABgAbAAoAAAAFAAEABgAbAAsAAAAFAAIABgAbAAwAAAAAAAMABgAWAAoAAAAAAAQABgAWAAsAAAAAAAUABgAWAAwAAAABAAMABgAXAAoAAAABAAQABgAXAAsAAAABAAUABgAXAAwAAAACAAMABgAYAAoAAAACAAQABgAYAAsAAAACAAUABgAYAAwAAAADAAMABgAZAAoAAAADAAQABgAZAAsAAAADAAUABgAZAAwAAAAEAAMABgAaAAoAAAAEAAQABgAaAAsAAAAEAAUABgAaAAwAAAAFAAMABgAbAAoAAAAFAAQABgAbAAsAAAAFAAUABgAbAAwAAAAAAAYABgAWAAoAAAAAAAcABgAWAAsAAAAAAAgABgAWAAwAAAABAAYABgAXAAoAAAABAAcABgAXAAsAAAABAAgABgAXAAwAAAACAAYABgAYAAoAAAACAAcABgAYAAsAAAACAAgABgAYAAwAAAADAAYABgAZAAoAAAADAAcABgAZAAsAAAADAAgABgAZAAwAAAAEAAYABgAaAAoAAAAEAAcABgAaAAsAAAAEAAgABgAaAAwAAAAFAAYABgAbAAoAAAAFAAcABgAbAAsAAAAFAAgABgAbAAwAAAAGAAAABgAWAAoAAAAGAAEABgAWAAsAAAAGAAIABgAWAAwAAAAHAAAABgAXAAoAAAAHAAEABgAXAAsAAAAHAAIABgAXAAwAAAAIAAAABgAYAAoAAAAIAAEABgAYAAsAAAAIAAIABgAYAAwAAAAJAAAABgAZAAoAAAAJAAEABgAZAAsAAAAJAAIABgAZAAwAAAAKAAAABgAaAAoAAAAKAAEABgAaAAsAAAAKAAIABgAaAAwAAAALAAAABgAbAAoAAAALAAEABgAbAAsAAAALAAIABgAbAAwAAAAGAAMABgAWAAoAAAAGAAQABgAWAAsAAAAGAAUABgAWAAwAAAAHAAMABgAXAAoAAAAHAAQABgAXAAsAAAAHAAUABgAXAAwAAAAIAAMABgAYAAoAAAAIAAQABgAYAAsAAAAIAAUABgAYAAwAAAAJAAMABgAZAAoAAAAJAAQABgAZAAsAAAAJAAUABgAZAAwAAAAKAAMABgAaAAoAAAAKAAQABgAaAAsAAAAKAAUABgAaAAwAAAALAAMABgAbAAoAAAALAAQABgAbAAsAAAALAAUABgAbAAwAAAAGAAYABgAWAAoAAAAGAAcABgAWAAsAAAAGAAgABgAWAAwAAAAHAAYABgAXAAoAAAAHAAcABgAXAAsAAAAHAAgABgAXAAwAAAAIAAYABgAYAAoAAAAIAAcABgAYAAsAAAAIAAgABgAYAAwAAAAJAAYABgAZAAoAAAAJAAcABgAZAAsAAAAJAAgABgAZAAwAAAAKAAYABgAaAAoAAAAKAAcABgAaAAsAAAAKAAgABgAaAAwAAAALAAYABgAbAAoAAAALAAcABgAbAAsAAAALAAgABgAbAAwAAAAMAAAABgAWAAoAAAAMAAEABgAWAAsAAAAMAAIABgAWAAwAAAAMAAMABgAWAAoAAAAMAAQABgAWAAsAAAAMAAUABgAWAAwAAAAMAAYABgAWAAoAAAAMAAcABgAWAAsAAAAMAAgABgAWAAwAAAAMAP3/BgASAAIAAAALAP3/BgARAAIAAAAKAP3/BgAYAAYAAAAJAP3/BgANAAQAAAAIAP3/BgANAAIAAAAHAP3/BgASAAIAAAAGAP3/BgAKAAIAAAAFAP3/BgAKAAIAAAAEAP3/BgAYAAYAAAADAP3/BgAVAAIAAAACAP3/BgAYAAYAAAABAP3/BgAYAAYAAAAAAP3/BgAKAAQAAAANAP3/BgALAAQAAAANAAkABgALAAIAAAANAAgABgALAAUAAAANAAcABgATAAMAAAANAAYABgAXAAUAAAANAAUABgAPAAEAAAANAAQABgATAAMAAAANAAMABgAXAAUAAAANAAIABgAXAAQAAAANAAEABgAXAAMAAAANAAAABgAXAAMAAAANAP//BgALAAAAAAANAP7/BgAPAAEAAAAEAAkABgAQAAIAAAAFAAkABgAZAAYAAAAGAAkABgASAAIAAAAHAAkABgANAAIAAAAIAAkABgARAAIAAAAJAAkABgAVAAIAAAAKAAkABgAKAAIAAAALAAkABgAVAAIAAAAMAAkABgASAAIAAAD//wkABgAMAAIAAAAAAAkABgAOAAIAAAABAAkABgAPAAIAAAD//wgABgAQAAEAAAD///3/BgAMAAQAAAD///7/BgAUAAMAAAD/////BgAUAAMAAAD//wAABgAUAAMAAAD//wEABgAaAAMAAAD//wIABgAUAAMAAAD//wMABgAaAAMAAAD//wQABgAaAAUAAAD//wUABgAQAAEAAAD//wYABgAaAAUAAAD//wcABgAaAAUAAAACAAkABgAWAAoAAAADAAkABgAXAAoAAAA=")
 tile_set = ExtResource("1_8e5el")
 
-[node name="Objects" type="TileMapLayer" parent="." unique_id=2043599495]
+[node name="Objects" type="TileMapLayer" parent="."]
 z_index = -1
 y_sort_enabled = true
 scale = Vector2(0.75, 0.75)
-tile_map_data = PackedByteArray("AAALAP//BAAAAAMAAAALAAAABAAAAAQAAAALAAEABAAAAAUAAAAMAP//BAABAAMAAAAMAAAABAABAAQAAAAMAAEABAABAAUAAAAFAAUAAwAEACoAAAAGAAUAAwAFACoAAAAEAAUAAwAEACoAAAADAAUAAwAEACoAAAACAAUAAwAEACoAAAABAAUAAwADACoAAAAGAAYAAwAFACsAAAAFAAYAAwAEACsAAAAEAAYAAwAEACsAAAADAAYAAwAEACsAAAACAAYAAwAEACsAAAABAAYAAwADACsAAAAJAP7/AwAHADAAAAAJAP//AwAHADEAAAAJAAAAAwAHADIAAAAKAP7/AwAIADAAAAAKAP//AwAIADEAAAAKAAAAAwAIADIAAAAGAP7/AwAEADAAAAAGAP//AwAEADEAAAAGAAAAAwAEADIAAAAHAP7/AwAFADAAAAAHAP//AwAFADEAAAAHAAAAAwAFADIAAAAIAP7/AwANADUAAAAIAP//AwANADYAAAAIAAAAAwANADcAAAAAAP7/AwAOAEcAAAAAAP//AwAOAEgAAAAAAAAAAwAOAEkAAAABAP7/AwAPAEcAAAABAP//AwAPAEgAAAABAAAAAwAPAEkAAAADAP7/AwAEAEQAAAADAP//AwAEAEUAAAADAAAAAwAEAEYAAAAEAP7/AwAFAEQAAAAEAP//AwAFAEUAAAAEAAAAAwAFAEYAAAA=")
+tile_map_data = PackedByteArray("AAALAP//BAAAAAMAAAALAAAABAAAAAQAAAALAAEABAAAAAUAAAAMAP//BAABAAMAAAAMAAAABAABAAQAAAAMAAEABAABAAUAAAAFAAUAAwAEACoAAAAGAAUAAwAFACoAAAAEAAUAAwAEACoAAAADAAUAAwAEACoAAAACAAUAAwAEACoAAAABAAUAAwADACoAAAAGAAYAAwAFACsAAAAFAAYAAwAEACsAAAAEAAYAAwAEACsAAAADAAYAAwAEACsAAAACAAYAAwAEACsAAAABAAYAAwADACsAAAAJAP7/AwAHADAAAAAJAP//AwAHADEAAAAJAAAAAwAHADIAAAAKAP7/AwAIADAAAAAKAP//AwAIADEAAAAKAAAAAwAIADIAAAAGAP7/AwAEADAAAAAGAP//AwAEADEAAAAGAAAAAwAEADIAAAAHAP7/AwAFADAAAAAHAP//AwAFADEAAAAHAAAAAwAFADIAAAAIAP7/AwANADUAAAAIAP//AwANADYAAAAIAAAAAwANADcAAAAAAP7/AwAOAEcAAAAAAP//AwAOAEgAAAAAAAAAAwAOAEkAAAABAP7/AwAPAEcAAAABAP//AwAPAEgAAAABAAAAAwAPAEkAAAADAP7/AwAEAEQAAAADAP//AwAEAEUAAAADAAAAAwAEAEYAAAAEAP7/AwAFAEQAAAAEAP//AwAFAEUAAAAEAAAAAwAFAEYAAAD//wEAAwANABoAAAD//wIAAwANABsAAAAAAAEAAwAHAA0AAAAAAAIAAwAHAA4AAAABAAEAAwAIAA0AAAABAAIAAwAIAA4AAAACAAEAAwAJAA0AAAACAAIAAwAJAA4AAAA=")
 tile_set = ExtResource("2_2bx7f")
 
-[node name="Objects2" type="TileMapLayer" parent="." unique_id=891743808]
+[node name="Objects2" type="TileMapLayer" parent="."]
 z_index = -1
 y_sort_enabled = true
 scale = Vector2(0.75, 0.75)
 tile_set = ExtResource("2_2bx7f")
 
-[node name="EntranceMarkers" type="Node2D" parent="." unique_id=688485682]
+[node name="EntranceMarkers" type="Node2D" parent="."]
 
-[node name="World" type="Marker2D" parent="EntranceMarkers" unique_id=1584325598]
+[node name="World" type="Marker2D" parent="EntranceMarkers"]
 z_index = 1
 position = Vector2(37, 90)
 
-[node name="SceneTrigger" type="Area2D" parent="." unique_id=1040239502]
+[node name="SceneTrigger" type="Area2D" parent="."]
 script = ExtResource("3_hahao")
 entrance_name = "InsideHouse"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger" unique_id=967210600]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SceneTrigger"]
 position = Vector2(36.28125, 112)
 shape = SubResource("RectangleShape2D_8e8ew")
 
-[node name="Devices" type="Node2D" parent="." unique_id=1650467470]
+[node name="Devices" type="Node2D" parent="."]
+z_index = 1
+y_sort_enabled = true
 
-[node name="RelojDevice" parent="Devices" unique_id=1288075183 instance=ExtResource("4_8e5el")]
-position = Vector2(67, 1)
+[node name="RelojDevice" parent="Devices" instance=ExtResource("4_2bx7f")]
+position = Vector2(67, -1)
 
-[node name="microondasDevice" parent="Devices" unique_id=266288104 instance=ExtResource("13_jp68y")]
-position = Vector2(8, 28)
-scale = Vector2(0.47, 0.47)
-
-[node name="Npcs" type="Node2D" parent="." unique_id=1715652095]
-
-[node name="Npc" parent="Npcs" unique_id=1453810659 instance=ExtResource("5_hahao")]
-position = Vector2(142, 46)
-npc_resource = ExtResource("6_v2hr7")
-
-[node name="Sprite2D" parent="Npcs/Npc" index="0"]
-scale = Vector2(0.12, 0.121)
-texture = ExtResource("7_phr25")
-
-[node name="DialogInteraction" parent="Npcs/Npc" unique_id=341183498 instance=ExtResource("7_v2hr7")]
-position = Vector2(-7.6293945e-06, -6.3829765)
-
-[node name="DialogText" type="Node" parent="Npcs/Npc/DialogInteraction" unique_id=10016549]
-script = ExtResource("8_cnrm1")
-text = "Hola soy tu asistente, que dispositivo desea construir?"
-npc_info = ExtResource("9_s1khm")
-metadata/_custom_type_script = "uid://br7lud4nljo25"
-
-[node name="NpcBehaviorPatrol" parent="Npcs/Npc" unique_id=1758413404 instance=ExtResource("10_s1khm")]
-visible = true
-
-[node name="PatrolLocation" parent="Npcs/Npc/NpcBehaviorPatrol" unique_id=504732057 instance=ExtResource("11_sk670")]
-modulate = Color(1, 0, 0, 1)
-wait_time = 5.0
-
-[node name="PatrolLocation2" parent="Npcs/Npc/NpcBehaviorPatrol" unique_id=2049010046 instance=ExtResource("11_sk670")]
-modulate = Color(1, 1, 0, 1)
-position = Vector2(-276.59573, 0)
-wait_time = 5.0
-
-[node name="PatrolLocation3" parent="Npcs/Npc/NpcBehaviorPatrol" unique_id=414464395 instance=ExtResource("11_sk670")]
-modulate = Color(0, 1, 0, 1)
-position = Vector2(-276.59573, 82.97872)
-wait_time = 5.0
-
-[node name="PatrolLocation4" parent="Npcs/Npc/NpcBehaviorPatrol" unique_id=1948749165 instance=ExtResource("11_sk670")]
-modulate = Color(0, 1, 1, 1)
-position = Vector2(2.127655, 82.97872)
-wait_time = 5.0
+[node name="microondasDevice" parent="Devices" instance=ExtResource("5_hahao")]
+position = Vector2(18, 23)
+scale = Vector2(0.7, 0.7)
 
 [connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]
-
-[editable path="Npcs/Npc"]

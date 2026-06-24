@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://c765oov2tahy2"]
 
-[ext_resource type="Texture2D" path="res://assets/game/characters/Basic Charakter Spritesheet.png" id="1_fuflw"]
+[ext_resource type="Texture2D" uid="uid://bks02nk8un3rt" path="res://assets/game/characters/Basic Charakter Spritesheet.png" id="1_fuflw"]
 [ext_resource type="Script" uid="uid://bm28a0epciux3" path="res://scenes/characters/guide/guide.gd" id="1_pdv8u"]
 [ext_resource type="Shader" uid="uid://c02jl24jkpoff" path="res://scenes/characters/guide/replace_color.gdshader" id="1_rl4q2"]
 [ext_resource type="PackedScene" uid="uid://dn5ishkohq8d5" path="res://scenes/components/interactable_component.tscn" id="3_g6y3g"]

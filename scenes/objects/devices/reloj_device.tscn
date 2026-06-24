@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c71dquwlk265g" path="res://resources/simulations/sprites/Reloj-world.png" id="4_vwb3t"]
 [ext_resource type="PackedScene" uid="uid://byetulkptq50r" path="res://GUI/dialog_system/dialog_guide_interactaction.tscn" id="5_w41oh"]
 [ext_resource type="Script" uid="uid://tjs8ioojx0kv" path="res://GUI/dialog_system/scripts_guide/dialog_guide_text.gd" id="6_ouwuk"]
-[ext_resource type="Resource" uid="uid://b2bcmwuk0veat" path="res://npc/00_npc/npc_01.tres" id="7_ouwuk"]
+[ext_resource type="Resource" uid="uid://dq6dw4x8rbqby" path="res://npc/00_npc/npc_03.tres" id="8_b2cas"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5hctv"]
 atlas = ExtResource("2_5hctv")
@@ -17,7 +17,7 @@ region = Rect2(81, 48, 13, 15)
 radius = 7.017834
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jqtwv"]
-radius = 24.04163
+radius = 22.022715
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vwb3t"]
 
@@ -60,7 +60,10 @@ _data = {
 }
 
 [node name="RelojDevice" type="Area2D" node_paths=PackedStringArray("boton_interaccion", "dialogo_interaccion", "nodo_texto_guia", "nodo_texto_error")]
+z_index = -1
 y_sort_enabled = true
+collision_layer = 7
+collision_mask = 7
 script = ExtResource("1_skfvf")
 script_simulacion = ExtResource("2_w41oh")
 device_name = "Reloj Antiguo"
@@ -70,15 +73,17 @@ dialogo_interaccion = NodePath("DialogInteraction")
 nodo_texto_guia = NodePath("DialogInteraction/GuiaMold")
 nodo_texto_error = NodePath("DialogInteraction/ErrorMold")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1.5)
-shape = SubResource("CircleShape2D_w41oh")
-debug_color = Color(0.96335787, 0, 0.50202346, 0.41960785)
-
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, 1)
 texture = ExtResource("4_vwb3t")
 hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+y_sort_enabled = true
+position = Vector2(0, 1.5)
+shape = SubResource("CircleShape2D_w41oh")
+disabled = true
+debug_color = Color(0.96335787, 0, 0.50202346, 0.41960785)
 
 [node name="InteractableComponent" parent="." instance=ExtResource("2_fqtrt")]
 collision_layer = 2
@@ -100,15 +105,23 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_vwb3t")
 
 [node name="GuiaMold" type="Node" parent="DialogInteraction"]
 script = ExtResource("6_ouwuk")
-npc_info = ExtResource("7_ouwuk")
+npc_info = ExtResource("8_b2cas")
 metadata/_custom_type_script = "uid://tjs8ioojx0kv"
 
 [node name="ErrorMold" type="Node" parent="DialogInteraction"]
 script = ExtResource("6_ouwuk")
-npc_info = ExtResource("7_ouwuk")
+npc_info = ExtResource("8_b2cas")
 metadata/_custom_type_script = "uid://tjs8ioojx0kv"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_b2cas")
 }
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+y_sort_enabled = true
+position = Vector2(0, 1.5)
+shape = SubResource("CircleShape2D_w41oh")
+debug_color = Color(0.96335787, 0, 0.50202346, 0.41960785)

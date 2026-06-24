@@ -1,12 +1,15 @@
-[gd_scene load_steps=8 format=3 uid="uid://6o18i2gtv5mk"]
+[gd_scene load_steps=11 format=3 uid="uid://6o18i2gtv5mk"]
 
 [ext_resource type="Script" uid="uid://dn4n5e4ixvy8y" path="res://scenes/ui_definitive/canvas_layer.gd" id="1_wghuw"]
 [ext_resource type="PackedScene" uid="uid://cygxq15be4kww" path="res://scenes/ui_definitive/inventory_gui.tscn" id="2_fo1yb"]
 [ext_resource type="Theme" uid="uid://b73qoyppdn6om" path="res://scenes/ui_definitive/ui_theme_deftive.tres" id="2_rdrlk"]
 [ext_resource type="PackedScene" uid="uid://bitjtufclyduf" path="res://scenes/ui_definitive/hot_bar.tscn" id="3_o3u30"]
-[ext_resource type="PackedScene" uid="uid://tv1dtsk44bep" path="res://scenes/ui_definitive/barra_x_panimada.tscn" id="4_am35w"]
 [ext_resource type="PackedScene" uid="uid://bhx2our1mi6tf" path="res://scenes/ui_definitive/emotes_panel.tscn" id="4_kmp7w"]
+[ext_resource type="Texture2D" uid="uid://bonuoemgt1n7q" path="res://scenes/ui_definitive/sprite_ui/barra (1).png" id="5_it47w"]
+[ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="5_lqxga"]
 [ext_resource type="PackedScene" uid="uid://cqd5nx0lbbxfd" path="res://scenes/ui_definitive/day_and_night_panel.tscn" id="6_vmlpr"]
+[ext_resource type="Script" uid="uid://beu2ah8u5ibm6" path="res://npc/scripts/player_level_ui.gd" id="7_3bfox"]
+[ext_resource type="PackedScene" uid="uid://eexmhk8hhuhs" path="res://GUI/MenuSettings/in_game_ui.tscn" id="8_it47w"]
 
 [node name="GameScreen" type="CanvasLayer"]
 script = ExtResource("1_wghuw")
@@ -45,8 +48,22 @@ size_flags_horizontal = 8
 [node name="EmotesPanel" parent="UI/MarginContainer" instance=ExtResource("4_kmp7w")]
 layout_mode = 2
 
-[node name="BarraXPanimada" parent="UI/MarginContainer" instance=ExtResource("4_am35w")]
-position = Vector2(48, 70)
+[node name="Label" type="Label" parent="UI/MarginContainer/EmotesPanel"]
+layout_mode = 0
+offset_left = 50.0
+offset_right = 86.0
+offset_bottom = 20.0
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("5_lqxga")
+text = "NVL 1"
+
+[node name="PlayerLevelUI" type="Sprite2D" parent="UI/MarginContainer/EmotesPanel" node_paths=PackedStringArray("label_nivel_asociado")]
+position = Vector2(35, 60)
+scale = Vector2(1.9583334, 2.0199993)
+texture = ExtResource("5_it47w")
+hframes = 5
+script = ExtResource("7_3bfox")
+label_nivel_asociado = NodePath("../Label")
 
 [node name="InventoryGui" parent="." instance=ExtResource("2_fo1yb")]
 mouse_filter = 2
@@ -65,3 +82,5 @@ grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
 size_flags_vertical = 8
+
+[node name="inGameUI" parent="." instance=ExtResource("8_it47w")]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dunfuqnc238sy" path="res://GUI/code_panel/keypad.gd" id="1_4ph55"]
 [ext_resource type="Theme" uid="uid://b3u8c8mom7afw" path="res://GUI/panel_principal.tres" id="1_8s7tf"]
-[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_n680c"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://GUI/MenuSettings/sprite_ui/Spritesheet_UI_Flat.png" id="1_n680c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8s7tf"]
 atlas = ExtResource("1_n680c")
@@ -359,8 +359,7 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7i44")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_jruou")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
-text = "(
-"
+text = "("
 
 [node name=")" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila2simbolos"]
 custom_minimum_size = Vector2(16, 10)
@@ -580,8 +579,7 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7i44")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_jruou")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
-text = "=
-"
+text = "="
 
 [node name="Fila3simbolos" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -610,8 +608,7 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/pressed = SubResource("StyleBoxTexture_l7i44")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_jruou")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
-text = "|
-"
+text = "|"
 
 [node name="{" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila3simbolos"]
 custom_minimum_size = Vector2(15, 10)
@@ -787,8 +784,7 @@ theme_override_font_sizes/font_size = 12
 theme_override_styles/pressed = SubResource("StyleBoxTexture_y6yid")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_ln5df")
 theme_override_styles/hover = SubResource("StyleBoxTexture_8s7tf")
-text = "\\
-"
+text = "\\"
 
 [node name="<" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/Fila3simbolos"]
 custom_minimum_size = Vector2(15, 10)

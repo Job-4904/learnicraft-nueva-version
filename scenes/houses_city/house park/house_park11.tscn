@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_j2na4"]
 [ext_resource type="Texture2D" uid="uid://b7ie4oa3iq10u" path="res://assets/game/other_tiles/TilesetHouse.png" id="2_y2ump"]
-[ext_resource type="PackedScene" uid="uid://b8vnl2l6r0g3f" path="res://scenes/doors/door_house.tscn" id="3_o2d3e"]
+[ext_resource type="Texture2D" uid="uid://cinhjbihf1bfx" path="res://assets/game/tilesets/New Piskel.png" id="4_j2na4"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="4_w8yfg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qtlar"]
@@ -20,10 +20,6 @@ script = ExtResource("1_j2na4")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(-8, -23)
 texture = SubResource("AtlasTexture_qtlar")
-
-[node name="Door" parent="." instance=ExtResource("3_o2d3e")]
-z_index = 0
-position = Vector2(-11, -8)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 z_index = 1
@@ -44,5 +40,10 @@ shape = SubResource("RectangleShape2D_ayhnw")
 [node name="World" type="Marker2D" parent="EntranceMarkers"]
 z_index = 1
 position = Vector2(-8, 12)
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(-8, -14)
+scale = Vector2(0.5, 0.625)
+texture = ExtResource("4_j2na4")
 
 [connection signal="body_entered" from="SceneTrigger" to="SceneTrigger" method="_on_body_entered"]

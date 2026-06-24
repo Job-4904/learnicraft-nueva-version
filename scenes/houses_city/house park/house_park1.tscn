@@ -1,9 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://cqjh3g0ishca3"]
+[gd_scene load_steps=6 format=3 uid="uid://cqjh3g0ishca3"]
 
 [ext_resource type="Texture2D" uid="uid://b7ie4oa3iq10u" path="res://assets/game/other_tiles/TilesetHouse.png" id="1_d7po0"]
 [ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_kxmif"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_kxmif"]
-[ext_resource type="PackedScene" uid="uid://b8vnl2l6r0g3f" path="res://scenes/doors/door_house.tscn" id="5_mehnj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qtlar"]
 atlas = ExtResource("1_d7po0")
@@ -20,10 +19,6 @@ script = ExtResource("1_kxmif")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -24)
 texture = SubResource("AtlasTexture_qtlar")
-
-[node name="Door" parent="." instance=ExtResource("5_mehnj")]
-z_index = 0
-position = Vector2(-11, -8)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 z_index = 1

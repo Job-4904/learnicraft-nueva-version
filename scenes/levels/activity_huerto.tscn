@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://6414rsqaak0k"]
+
+[ext_resource type="Script" uid="uid://c27785swj7h6u" path="res://scenes/levels/activity_huerto.gd" id="1_4vtqm"]
+[ext_resource type="PackedScene" uid="uid://ccdw4r17prjui" path="res://GUI/dialog_system/dialog_interactaction_npc.tscn" id="2_5nad2"]
+[ext_resource type="Script" uid="uid://br7lud4nljo25" path="res://GUI/dialog_system/scripts/dialog_text.gd" id="3_na3vm"]
+[ext_resource type="Resource" uid="uid://dq6dw4x8rbqby" path="res://npc/00_npc/npc_03.tres" id="4_0sq7b"]
+[ext_resource type="Script" uid="uid://dh2cspv7hjcar" path="res://GUI/dialog_system/scripts/dialog_choice.gd" id="5_t1vn4"]
+[ext_resource type="Script" uid="uid://d38v07w5g77ax" path="res://GUI/dialog_system/scripts/dialog_branch.gd" id="6_3ow80"]
+
+[node name="ActivityHuerto" type="Node2D"]
+script = ExtResource("1_4vtqm")
+
+[node name="DialogInteractionNPC" parent="." instance=ExtResource("2_5nad2")]
+
+[node name="DialogText" type="Node" parent="DialogInteractionNPC"]
+script = ExtResource("3_na3vm")
+text = "¡Hola, viajero! Mi dron de siembra automática se ha desconfigurado por completo."
+npc_info = ExtResource("4_0sq7b")
+metadata/_custom_type_script = "uid://br7lud4nljo25"
+
+[node name="DialogText2" type="Node" parent="DialogInteractionNPC"]
+script = ExtResource("3_na3vm")
+text = "¿Podrías ayudarme a programar sus coordenadas para organizar mis parcelas?"
+npc_info = ExtResource("4_0sq7b")
+metadata/_custom_type_script = "uid://br7lud4nljo25"
+
+[node name="DialogChoice" type="Node" parent="DialogInteractionNPC"]
+script = ExtResource("5_t1vn4")
+npc_info = ExtResource("4_0sq7b")
+metadata/_custom_type_script = "uid://dh2cspv7hjcar"
+
+[node name="DialogBranch" type="Node" parent="DialogInteractionNPC/DialogChoice"]
+script = ExtResource("6_3ow80")
+text = "¡Claro! Cuenta conmigo."
+es_disparador_de_actividad = true
+metadata/_custom_type_script = "uid://d38v07w5g77ax"
+
+[node name="DialogText3" type="Node" parent="DialogInteractionNPC/DialogChoice/DialogBranch"]
+script = ExtResource("3_na3vm")
+text = "Bien, veamos el huerto."
+npc_info = ExtResource("4_0sq7b")
+metadata/_custom_type_script = "uid://br7lud4nljo25"
+
+[node name="DialogBranch2" type="Node" parent="DialogInteractionNPC/DialogChoice"]
+script = ExtResource("6_3ow80")
+text = "Lo siento, vuelvo luego."
+metadata/_custom_type_script = "uid://d38v07w5g77ax"
+
+[node name="DialogText3" type="Node" parent="DialogInteractionNPC/DialogChoice/DialogBranch2"]
+script = ExtResource("3_na3vm")
+text = "Bueno..."
+npc_info = ExtResource("4_0sq7b")
+metadata/_custom_type_script = "uid://br7lud4nljo25"

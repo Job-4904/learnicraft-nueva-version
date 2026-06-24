@@ -1,8 +1,8 @@
-[gd_resource type="Theme" format=3 uid="uid://b73qoyppdn6om"]
+[gd_resource type="Theme" load_steps=54 format=3 uid="uid://b73qoyppdn6om"]
 
-[ext_resource type="Texture2D" uid="uid://bq1goce50jx21" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_x7nif"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_x7nif"]
 [ext_resource type="FontVariation" uid="uid://rk47sq8ukvor" path="res://assets/ui/fonts/orbitron.tres" id="3_qbpwt"]
-[ext_resource type="FontFile" uid="uid://deowqqeiunn1h" path="res://assets/ui/fonts/Saira/static/Saira_SemiExpanded-Medium.ttf" id="3_vm6ha"]
+[ext_resource type="FontFile" uid="uid://dw8lvtot7rb" path="res://assets/ui/fonts/Saira/static/Saira_SemiExpanded-Medium.ttf" id="3_vm6ha"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_68i34"]
 atlas = ExtResource("1_x7nif")
@@ -260,6 +260,7 @@ InventoryLabel/font_sizes/font_size = 12
 InventoryLabel/fonts/font = ExtResource("3_qbpwt")
 InvntoryItemPanel/base_type = &"PanelContainer"
 InvntoryItemPanel/styles/panel = SubResource("StyleBoxTexture_68i34")
+Label/colors/font_color = Color(1, 1, 1, 1)
 Label/font_sizes/font_size = 12
 Label/fonts/font = ExtResource("3_vm6ha")
 MarginContainer/constants/margin_bottom = 5

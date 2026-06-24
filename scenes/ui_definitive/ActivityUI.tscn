@@ -1,0 +1,288 @@
+[gd_scene load_steps=12 format=3 uid="uid://d0clffjl4n4o3"]
+
+[ext_resource type="Theme" uid="uid://b3u8c8mom7afw" path="res://GUI/panel_principal.tres" id="1_iaq6r"]
+[ext_resource type="Script" uid="uid://7ccnfd06ag8d" path="res://scenes/ui_definitive/activity_ui.gd" id="2_ncnqw"]
+[ext_resource type="FontFile" uid="uid://bf5sod46q4fkn" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="3_cn0wt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iaq6r"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cn0wt"]
+load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3iyi5"]
+atlas = SubResource("CompressedTexture2D_cn0wt")
+region = Rect2(647, 168, 17, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lw3jd"]
+texture = SubResource("AtlasTexture_3iyi5")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3auch"]
+load_path = "res://.godot/imported/Spritesheet_UI_Flat.png-636df9673e9fa3052d30d8eb1a9528ac.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nps5e"]
+atlas = SubResource("CompressedTexture2D_3auch")
+region = Rect2(647, 168, 17, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0rmsc"]
+texture = SubResource("AtlasTexture_nps5e")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+modulate_color = Color(2.454227, 2.454227, 2.454227, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qpkne"]
+texture = SubResource("AtlasTexture_3iyi5")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+modulate_color = Color(2.454227, 2.454227, 2.454227, 1)
+
+[node name="CanvasLayer" type="CanvasLayer"]
+layer = 80
+
+[node name="ActivityUI" type="Control" parent="." node_paths=PackedStringArray("btn_salir")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_iaq6r")
+script = ExtResource("2_ncnqw")
+btn_salir = NodePath("MarginContainer/BtnSalir")
+
+[node name="MarginContainer" type="MarginContainer" parent="ActivityUI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_iaq6r")
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="PanelIzquierdo" type="PanelContainer" parent="ActivityUI/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_iaq6r")
+
+[node name="HBoxSeccionSuperior" type="HBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 0
+
+[node name="LabelTitulo" type="Label" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Instrucción"
+
+[node name="LabelFila" type="Label" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Selección:"
+horizontal_alignment = 1
+
+[node name="OptionFila" type="OptionButton" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 0.5019608)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 0.4)
+selected = 0
+item_count = 1
+popup/item_0/text = "hola"
+popup/item_0/id = 0
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="LabelAccion" type="Label" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/VBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Acción:"
+horizontal_alignment = 1
+
+[node name="OptionAccion" type="OptionButton" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/VBoxContainer3"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="HBoxSeccionInferior" type="HBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior"]
+layout_mode = 2
+
+[node name="VBoxBloqueCondicion" type="VBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="LabelCondicion" type="Label" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Condición:"
+
+[node name="HBoxCondiciones" type="HBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 0
+
+[node name="VBoxInicio" type="VBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LabelInicio" type="Label" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones/VBoxInicio"]
+layout_mode = 2
+text = "Desde:"
+horizontal_alignment = 1
+
+[node name="OptionInicioIdx" type="OptionButton" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones/VBoxInicio"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 4
+alignment = 1
+allow_reselect = true
+
+[node name="VBoxOperador" type="VBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LabelOperador" type="Label" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones/VBoxOperador"]
+layout_mode = 2
+text = "Operar:"
+horizontal_alignment = 1
+
+[node name="OptionOperador" type="OptionButton" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones/VBoxOperador"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="VBoxValor" type="VBoxContainer" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LabelValor" type="Label" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones/VBoxValor"]
+layout_mode = 2
+text = "Hasta:"
+horizontal_alignment = 1
+
+[node name="OptionValor" type="OptionButton" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior/VBoxBloqueCondicion/HBoxCondiciones/VBoxValor"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="BtnAgregarTarea" type="Button" parent="ActivityUI/MarginContainer/PanelIzquierdo/HBoxSeccionSuperior/HBoxSeccionInferior"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+text = "Agregar Tarea"
+
+[node name="HBoxDerecho" type="VBoxContainer" parent="ActivityUI/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/separation = 1
+
+[node name="PanelColaTareas" type="PanelContainer" parent="ActivityUI/MarginContainer/HBoxDerecho"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ActivityUI/MarginContainer/HBoxDerecho/PanelColaTareas"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LabelCola" type="Label" parent="ActivityUI/MarginContainer/HBoxDerecho/PanelColaTareas/VBoxContainer"]
+layout_mode = 2
+text = "TAREAS EN COLA"
+horizontal_alignment = 1
+
+[node name="ListaTareasVisual" type="VBoxContainer" parent="ActivityUI/MarginContainer/HBoxDerecho/PanelColaTareas/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="BtnLimpiarCola" type="Button" parent="ActivityUI/MarginContainer/HBoxDerecho/PanelColaTareas/VBoxContainer"]
+layout_mode = 2
+text = "Vaciar Cola"
+
+[node name="PanelConsolaCodigo" type="PanelContainer" parent="ActivityUI/MarginContainer/HBoxDerecho"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ActivityUI/MarginContainer/HBoxDerecho/PanelConsolaCodigo"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LabelCodigo" type="Label" parent="ActivityUI/MarginContainer/HBoxDerecho/PanelConsolaCodigo/VBoxContainer"]
+layout_mode = 2
+text = "  TERMINAL COMPILADA  "
+horizontal_alignment = 1
+
+[node name="VisorCodigo" type="RichTextLabel" parent="ActivityUI/MarginContainer/HBoxDerecho/PanelConsolaCodigo/VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("3_cn0wt")
+theme_override_font_sizes/normal_font_size = 3
+theme_override_font_sizes/bold_font_size = 3
+theme_override_font_sizes/bold_italics_font_size = 3
+theme_override_font_sizes/italics_font_size = 3
+theme_override_font_sizes/mono_font_size = 3
+bbcode_enabled = true
+
+[node name="BtnEjecutarTodo" type="Button" parent="ActivityUI/MarginContainer/HBoxDerecho/PanelConsolaCodigo/VBoxContainer"]
+layout_mode = 2
+text = "Ejecutar"
+
+[node name="BtnSalir" type="Button" parent="ActivityUI/MarginContainer"]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_lw3jd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lw3jd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0rmsc")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_qpkne")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_qpkne")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_qpkne")
+theme_override_styles/focus = SubResource("StyleBoxTexture_qpkne")
+
+[node name="ErrorLabel" type="RichTextLabel" parent="ActivityUI"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -116.0
+offset_top = 6.0
+offset_right = -54.0
+offset_bottom = 28.0
+grow_horizontal = 0
+theme_override_font_sizes/normal_font_size = 4
+theme_override_font_sizes/bold_font_size = 4
+theme_override_font_sizes/bold_italics_font_size = 4
+theme_override_font_sizes/italics_font_size = 4
+theme_override_font_sizes/mono_font_size = 4
+bbcode_enabled = true
+scroll_following = true
+scroll_following_visible_characters = true

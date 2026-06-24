@@ -204,6 +204,7 @@ theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3iyi5")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_nps5e")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xoo60")

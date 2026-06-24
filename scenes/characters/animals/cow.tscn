@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://dr58q1wdnuotp"]
 
 [ext_resource type="Script" uid="uid://dufj8vxr3cq6e" path="res://scenes/characters/animals/chicken.gd" id="1_ep2em"]
-[ext_resource type="Texture2D" uid="uid://c3h2b35al6d5c" path="res://assets/game/characters/Free Cow Sprites.png" id="2_ep2em"]
+[ext_resource type="Texture2D" uid="uid://3yk66coqbeij" path="res://assets/game/characters/Free Cow Sprites.png" id="2_ep2em"]
 [ext_resource type="Script" uid="uid://dinirl5ofa6bo" path="res://scripts/state_machine/node_state_machine.gd" id="3_o8b4k"]
 [ext_resource type="Script" uid="uid://48lkw25texc2" path="res://scenes/characters/npc_states/idle_state.gd" id="4_m5fuk"]
 [ext_resource type="Script" uid="uid://dnmsjc5ywquhf" path="res://scenes/characters/npc_states/walk_state.gd" id="5_1eifv"]

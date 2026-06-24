@@ -5,19 +5,21 @@ extends CharacterBody2D
 signal direction_changed(new_direction: Vector2)
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var hit_component: HitComponent = get_node_or_null("HitComponent") 
 @onready var sprite: Sprite2D = $Sprite2D 
 
 # MODIFICADO: Tipado estricto al nuevo recurso contenedor
 @export var skins_disponibles: Array[SkinResource]
 
 @export var inventory: Inventory 
-@export var current_tool: DataTypes.Tools = DataTypes.Tools.None
 
 @export var speed: int = 40
 var cardinal_direction: Vector2 = Vector2.DOWN 
 var current_facing: String = "south" 
 var is_moving: bool = false
+
+# NUEVO: Control exclusivo para la actividad del huerto.
+# Al ser independiente de SceneManager, entrar a casas u otros triggers ordinarios NO lo afectará.
+var movimiento_bloqueado: bool = false
 
 func _enter_tree() -> void:
 	var tiene_red_partida: bool = multiplayer.multiplayer_peer and \
@@ -40,7 +42,7 @@ func _enter_tree() -> void:
 	print("--- [PLAYER LOG] --- Autoridad asignada de forma segura al ID: ", peer_id)
 
 func _ready() -> void:
-	# Calculamos el ID asignado a este avatar
+	PlayerManager.player = self 
 	var peer_id: int = str(name).to_int()
 	if peer_id == 0: peer_id = multiplayer.get_unique_id()
 
@@ -91,6 +93,13 @@ func _physics_process(_delta: float) -> void:
 	update_state_visuals()
 
 func handle_input() -> void:
+	# NUEVO: Interceptamos el movimiento físico del mando/teclado si está en la actividad.
+	# Esto congela los vectores de velocidad, pero mantiene libre los eventos de entrada de texto de la UI.
+	if movimiento_bloqueado:
+		velocity = Vector2.ZERO
+		is_moving = false
+		return
+
 	var move_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	
 	if move_direction != Vector2.ZERO:
@@ -139,3 +148,18 @@ func _aplicar_textura_skin(skin_id: int) -> void:
 		if data_skin and data_skin.sprite_sheet and sprite:
 			# Extraemos la textura real que el AnimationPlayer va a trocear
 			sprite.texture = data_skin.sprite_sheet
+
+## NUEVO: Fuerza la dirección del personaje ("north", "south", etc.) y actualiza 
+## la hoja de animación de forma inmediata para el peer local y la red.
+func forzar_direccion_mirada(direccion: String) -> void:
+	current_facing = direccion
+	is_moving = false
+	velocity = Vector2.ZERO
+	update_state_visuals()
+	
+	if is_multiplayer_authority() and animation_player:
+		var tiene_red_activa: bool = multiplayer.multiplayer_peer and \
+									  multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED and \
+									  not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer)
+		if tiene_red_activa:
+			_sync_visuals.rpc(animation_player.current_animation)

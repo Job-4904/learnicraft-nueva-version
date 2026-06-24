@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cp0gbv484nkds" path="res://GUI/dialog_system/sprites/UI_TravelBook_Spritesheet01a.png" id="2_vyuf5"]
 [ext_resource type="FontFile" uid="uid://dt6l560w4u7l2" path="res://GUI/dialog_system/fonts/Abaddon Light.ttf" id="3_qocm2"]
 [ext_resource type="FontFile" uid="uid://csceotqbq4jaf" path="res://GUI/dialog_system/fonts/Abaddon Bold.ttf" id="4_qocm2"]
-[ext_resource type="Texture2D" uid="uid://588fabscm555" path="res://npc/sprites/portraits/npc_portrait_01.png" id="5_dwuo2"]
+[ext_resource type="Texture2D" uid="uid://ckfg1qgj746qt" path="res://npc/sprites/portraits/portrait_robot.png" id="4_vyuf5"]
 [ext_resource type="Script" uid="uid://boqjfwytrggs4" path="res://npc/scripts/dialog_portrait.gd" id="6_8tyrm"]
 [ext_resource type="AudioStream" uid="uid://bhi5mcnn7ovlo" path="res://GUI/dialog_system/audio/voice_blip.wav" id="6_umqd7"]
 [ext_resource type="Theme" uid="uid://c06dao8mn5v54" path="res://GUI/dialog_system/dialog_choice_theme.tres" id="8_vyuf5"]
@@ -93,6 +93,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme = ExtResource("8_vyuf5")
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="DialogUI"]
@@ -134,9 +135,9 @@ scroll_active = false
 [node name="NameLabel" type="Label" parent="DialogUI"]
 layout_mode = 0
 offset_left = 172.0
-offset_top = 168.0
+offset_top = 164.0
 offset_right = 207.0
-offset_bottom = 186.0
+offset_bottom = 182.0
 theme_override_colors/font_color = Color(0.89411765, 0.8627451, 0.79607844, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
@@ -144,9 +145,9 @@ theme_override_fonts/font = ExtResource("4_qocm2")
 text = "NAME"
 
 [node name="PortraitSprite" type="Sprite2D" parent="DialogUI"]
-position = Vector2(88, 202)
-scale = Vector2(1, 0.99999994)
-texture = ExtResource("5_dwuo2")
+position = Vector2(88, 200)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_vyuf5")
 hframes = 4
 script = ExtResource("6_8tyrm")
 
@@ -193,9 +194,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -294.0
-offset_top = -121.0
+offset_top = -41.0
 offset_right = -98.0
-offset_bottom = 29.0
+offset_bottom = 12.0
 grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("8_vyuf5")
@@ -206,6 +207,7 @@ size_flags_vertical = 6
 text = "Choice 1..."
 alignment = 0
 icon_alignment = 1
+expand_icon = true
 
 [node name="Button2" type="Button" parent="DialogUI/VBoxContainer"]
 layout_mode = 2
@@ -213,24 +215,4 @@ size_flags_vertical = 6
 text = "Choice 1..."
 alignment = 0
 icon_alignment = 1
-
-[node name="Button3" type="Button" parent="DialogUI/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Choice 1..."
-alignment = 0
-icon_alignment = 1
-
-[node name="Button4" type="Button" parent="DialogUI/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Choice 1..."
-alignment = 0
-icon_alignment = 1
-
-[node name="Button5" type="Button" parent="DialogUI/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 6
-text = "Choice 1..."
-alignment = 0
-icon_alignment = 1
+expand_icon = true

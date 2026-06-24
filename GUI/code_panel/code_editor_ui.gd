@@ -6,7 +6,6 @@ signal solicitud_cierre()
 const CODE_BLOCK_MINI_UI = preload("res://GUI/code_panel/code_block_ui.tscn")
 const CODE_LABEL_MINI_UI = preload("res://GUI/code_panel/code_label_ui.tscn")
 
-# Buscamos el ScrollContainer para controlar el autoscroll
 @onready var scroll_container: ScrollContainer = $MarginContainer/VBoxContainer/PanelSuperior
 @onready var contenedor_lineas: VBoxContainer = $MarginContainer/VBoxContainer/PanelSuperior/MarginContainer/ContenedorLineas
 @onready var teclado_virtual: Control = %Keypad
@@ -27,7 +26,6 @@ var es_mayuscula: bool = false
 
 # Variables para el Cursor Virtual Parpadeante
 var cursor_virtual: ColorRect
-var timer_cursor: SceneTreeTimer
 
 func _ready() -> void:
 	if label_molde: label_molde.visible = false
@@ -43,10 +41,14 @@ func _ready() -> void:
 	if boton_salida:
 		boton_salida.pressed.connect(_on_boton_salida_pressed)
 	
-	# Inicializamos el cursor como un rectángulo delgado vertical
 	_inicializar_cursor_virtual()
 	
-	crear_nueva_linea_de_codigo()
+	# 🌟 MODIFICACIÓN: Solo creamos línea limpia si el dispositivo no inyectó datos guardados previamente
+	# Usamos call_deferred para dar tiempo a que el manager asigne las variables en el frame de instanciación
+	await Engine.get_main_loop().process_frame
+	if contenedor_lineas.get_child_count() == 0:
+		crear_nueva_linea_de_codigo()
+		
 	_crear_palabras_de_ejemplo()
 	filtrar_palabras_en_panel_amarillo("")
 	_ejecutar_analisis_tiempo_real.call_deferred()
@@ -54,7 +56,6 @@ func _ready() -> void:
 func _on_boton_salida_pressed() -> void:
 	solicitud_cierre.emit()
 
-# Ahora maneja tanto errores (rojo) como aciertos (verde)
 func mostrar_mensaje_estado(mensaje: String, es_error: bool = true) -> void:
 	if error_rich_text:
 		error_rich_text.bbcode_enabled = true
@@ -64,7 +65,7 @@ func mostrar_mensaje_estado(mensaje: String, es_error: bool = true) -> void:
 		if es_error:
 			error_rich_text.text = "[color=red][wave amp=5 freq=7]❌ " + mensaje + "[/wave][/color]"
 		else:
-			error_rich_text.text = "[color=green][wave amp=5 freq=7 ]⚡ " + mensaje + "[/wave][/color]"
+			error_rich_text.text = "[color=green][wave amp=5 freq=7]⚡ " + mensaje + "[/wave][/color]"
 			
 		error_rich_text.show()
 
@@ -75,9 +76,19 @@ func _limpiar_mensaje_estado() -> void:
 
 func _on_teclado_virtual_pulsado(caracter: String) -> void:
 	_limpiar_mensaje_estado()
+	var accion = caracter.to_upper().strip_edges()
+	
+	# Inyección de TAB limpia de 2 espacios puros (Unicode 32)
+	if accion == "TAB" or caracter == "\t":
+		var recurso_tab = CodeWordData.new()
+		recurso_tab.word_text = "  " 
+		añadir_bloque_al_panel_azul(recurso_tab)
+		_finalizar_paso_entrada()
+		return
+
 	var entrada_limpia = caracter.strip_edges()
 	
-	match entrada_limpia.to_upper():
+	match accion:
 		"BORRAR", "BACKSPACE":
 			if line_edit_busqueda.text.length() > 0:
 				line_edit_busqueda.text = line_edit_busqueda.text.left(line_edit_busqueda.text.length() - 1)
@@ -98,25 +109,27 @@ func _on_teclado_virtual_pulsado(caracter: String) -> void:
 							var fila_anterior = lineas_totales[-2]
 							contenedor_bloques_actual = fila_anterior.get_child(1)
 							numero_linea_actual -= 1
-		"TAB":
-			var recurso_tab = CodeWordData.new()
-			recurso_tab.word_text = "    " # Cuatro espacios visibles para notar la tabulación
-			añadir_bloque_al_panel_azul(recurso_tab)
 		"SHIFT":
 			es_mayuscula = !es_mayuscula
 			teclado_virtual.actualizar_mayusculas_teclado(es_mayuscula)
 		"ENTER":
 			crear_nueva_linea_de_codigo()
 		"1", "2", "3", "4", "5", "6", "7", "8", "9", "0", \
-		".", "_", "@", "#", "$", "^", "&", ";", ":", "\"", "(", ")", "[", "]", "¿", "?", "¡", "!", ",", "%", "|", "{", "}", "`", "'", "+", "-", "*", "/", "\\", "<", ">", "=":
+		".", "_", "@", "#", "$", "^", "&", ";", ":", "\"", "(", ")", "[", "]", "¿", "?", "¡", "!", ",", "%", "|", "{", "}", "`", "'", "+", "-", "*", "/", "\\", "<", ">", "=", " ":
 			var recurso_simbolo = CodeWordData.new()
-			recurso_simbolo.word_text = entrada_limpia
+			recurso_simbolo.word_text = caracter
 			añadir_bloque_al_panel_azul(recurso_simbolo)
 		_:
+			if entrada_limpia == "" and caracter != " ": 
+				return
+				
 			if es_mayuscula: line_edit_busqueda.text += entrada_limpia.to_upper()
 			else: line_edit_busqueda.text += entrada_limpia.to_lower()
 			line_edit_busqueda.text_changed.emit(line_edit_busqueda.text)
 			
+	_finalizar_paso_entrada()
+
+func _finalizar_paso_entrada() -> void:
 	_ejecutar_analisis_tiempo_real()
 	_actualizar_posicion_cursor()
 	_forzar_autoscroll()
@@ -167,23 +180,20 @@ func añadir_bloque_al_panel_azul(palabra: CodeWordData) -> void:
 	_actualizar_posicion_cursor()
 	_forzar_autoscroll()
 
-# Instancia el nodo del cursor de forma interna
 func _inicializar_cursor_virtual() -> void:
 	cursor_virtual = ColorRect.new()
-	cursor_virtual.custom_minimum_size = Vector2(2, 16) # Grosor y alto de la barra
+	cursor_virtual.custom_minimum_size = Vector2(2, 16)
 	cursor_virtual.color = Color.WHITE
 	cursor_virtual.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_bucle_parpadeo_cursor()
 
-# Mueve el cursor al final de la línea donde el usuario está escribiendo actualmente
 func _actualizar_posicion_cursor() -> void:
 	if contenedor_bloques_actual and is_instance_valid(cursor_virtual):
 		if cursor_virtual.get_parent():
 			cursor_virtual.get_parent().remove_child(cursor_virtual)
 		contenedor_bloques_actual.add_child(cursor_virtual)
-		cursor_virtual.visible = true # Reinicia visible al escribir
+		cursor_virtual.visible = true
 
-# Maneja el efecto de parpadeo infinito sin pausar el hilo de Godot
 func _bucle_parpadeo_cursor() -> void:
 	while true:
 		await get_tree().create_timer(0.5).timeout
@@ -192,7 +202,6 @@ func _bucle_parpadeo_cursor() -> void:
 		else:
 			break
 
-# Mueve el scroll al fondo automáticamente tras añadir elementos
 func _forzar_autoscroll() -> void:
 	if scroll_container:
 		await Engine.get_main_loop().process_frame
@@ -243,17 +252,12 @@ func filtrar_palabras_en_panel_amarillo(filtro: String) -> void:
 				if nuevo_bloque is Button:
 					nuevo_bloque.pressed.connect(func(): _on_palabra_seleccionada_desde_filtro(palabra))
 
-# ... (Mantén todo tu código superior intacto hasta el final del match de caracteres)
-
-# FUNCIÓN AGREGADA PARA ENTRADA POR TECLADO REAL (Punto 5 Plus)
 func _unhandled_input(event: InputEvent) -> void:
-	# Si la interfaz completa no está visible, ignoramos cualquier tecla del teclado real
 	if not visible: return
-	
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_BACKSPACE:
 			_on_teclado_virtual_pulsado("BORRAR")
-			get_viewport().set_input_as_handled() # Evita que el evento se propague a otros nodos
+			get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_ENTER:
 			_on_teclado_virtual_pulsado("ENTER")
 			get_viewport().set_input_as_handled()
@@ -261,8 +265,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_on_teclado_virtual_pulsado("TAB")
 			get_viewport().set_input_as_handled()
 		elif event.unicode != 0:
-			# Godot traduce automáticamente combinaciones de teclado (Shift + clave, etc.) 
-			# a su respectivo carácter unicode real listo para procesar (ej: '(', 'A', '=', etc.)
 			var caracter_tecleado = char(event.unicode)
 			_on_teclado_virtual_pulsado(caracter_tecleado)
 			get_viewport().set_input_as_handled()
@@ -278,38 +280,32 @@ func _crear_palabras_de_ejemplo() -> void:
 		"while", "True", "sleep", "if", "\"Reloj Activo\\n\"",
 		"f\"Hora Base {horas:02d}:{minutos:02d}:{segundos:02d}\""
 	]
-	
 	todas_las_palabras_desbloqueadas.clear()
 	for p in palabras:
 		var nueva_w = CodeWordData.new()
 		nueva_w.word_text = p
 		todas_las_palabras_desbloqueadas.append(nueva_w)
 
+func enviar_codigo_a_dispositivo() -> void:
+	var total_compilado = obtener_codigo_compuesto()
+	codigo_enviado.emit(total_compilado)
+
+func _ejecutar_analisis_tiempo_real() -> void:
+	if dispositivo_activo_ref and dispositivo_activo_ref.has_method("evaluar_codigo_en_tiempo_real"):
+		var codigo_actual = obtener_codigo_compuesto()
+		dispositivo_activo_ref.evaluar_codigo_en_tiempo_real(codigo_actual)
+
+# RECONSTRUCCIÓN Y CIERRE COMPLETO DEL MÉTODO TRUNCADO
 func obtener_codigo_compuesto() -> String:
 	var lineas_codigo: Array[String] = []
 	for fila in contenedor_lineas.get_children():
-		if fila is HBoxContainer:
+		if fila is HBoxContainer and fila.get_child_count() > 1:
 			var contenedor_bloques = fila.get_child(1)
-			if contenedor_bloques and contenedor_bloques is HBoxContainer:
-				var texto_linea_actual: String = ""
-				
-				for label_bloque in contenedor_bloques.get_children():
-					if label_bloque != cursor_virtual and not label_bloque.is_queued_for_deletion():
-						if "word_data" in label_bloque and label_bloque.word_data != null: 
-							texto_linea_actual += label_bloque.word_data.word_text
-						elif "text" in label_bloque: 
-							texto_linea_actual += label_bloque.text
-						elif label_bloque.has_node("Label"): 
-							texto_linea_actual += label_bloque.get_node("Label").text
-				lineas_codigo.append(texto_linea_actual)
-				
+			if contenedor_bloques is HBoxContainer:
+				var texto_linea = ""
+				for hijo in contenedor_bloques.get_children():
+					# Recolectamos el texto de los bloques ignorando nodos del sistema o borrados
+					if hijo is Label and hijo != cursor_virtual and not hijo.is_queued_for_deletion():
+						texto_linea += hijo.text
+				lineas_codigo.append(texto_linea)
 	return "\n".join(lineas_codigo)
-
-func enviar_codigo_a_dispositivo() -> void:
-	var codigo_jugador = obtener_codigo_compuesto()
-	codigo_enviado.emit(codigo_jugador)
-
-func _ejecutar_analisis_tiempo_real() -> void:
-	if dispositivo_activo_ref == null: return
-	var codigo_pantalla = obtener_codigo_compuesto()
-	dispositivo_activo_ref.evaluar_codigo_en_tiempo_real(codigo_pantalla)

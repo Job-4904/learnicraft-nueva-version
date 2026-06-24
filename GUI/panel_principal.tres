@@ -1,9 +1,9 @@
-[gd_resource type="Theme" format=3 uid="uid://b3u8c8mom7afw"]
+[gd_resource type="Theme" load_steps=33 format=3 uid="uid://b3u8c8mom7afw"]
 
-[ext_resource type="FontFile" uid="uid://dlenjl50h6cwh" path="res://assets/ui/SpaceMono-Regular.ttf" id="1_30dvs"]
-[ext_resource type="Texture2D" uid="uid://bq1goce50jx21" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_j1d20"]
-[ext_resource type="Texture2D" uid="uid://bwefwlr0nhl3g" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_ldpr5"]
-[ext_resource type="FontFile" uid="uid://c2uvkcvch35a4" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="3_30dvs"]
+[ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="1_30dvs"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="1_j1d20"]
+[ext_resource type="Texture2D" uid="uid://djksn2wwakdke" path="res://scenes/ui_definitive/sprite_ui/UI_TravelBook_Spritesheet01a.png" id="1_ldpr5"]
+[ext_resource type="FontFile" uid="uid://bf5sod46q4fkn" path="res://assets/ui/fonts/Audiowide/Audiowide-Regular.ttf" id="3_30dvs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_30dvs"]
 atlas = ExtResource("1_j1d20")
@@ -16,6 +16,18 @@ texture_margin_top = 1.0
 texture_margin_right = 1.0
 texture_margin_bottom = 1.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpsxi"]
+atlas = ExtResource("1_ldpr5")
+region = Rect2(65, 433, 62, 14)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8o6h5"]
+texture = SubResource("AtlasTexture_xpsxi")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+region_rect = Rect2(0, 0, 62, 14)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1d20"]
 atlas = ExtResource("1_ldpr5")
 region = Rect2(65, 417, 62, 14)
@@ -27,6 +39,102 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 region_rect = Rect2(0, 0, 62, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8o6h5"]
+atlas = ExtResource("1_j1d20")
+region = Rect2(429, 206, 5, 4)
+
+[sub_resource type="DPITexture" id="DPITexture_xpsxi"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".75\" rx=\"2.333\"/><path fill=\"#1a1a1a\" d=\"m11.5 3.75-5.6 5.6-1.7-1.7-1.5 1.5 3.2 3.2 7.1-7.1z\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_8o6h5"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#fff\" fill-opacity=\".37\" rx=\"2.333\"/><path fill=\"#1a1a1a\" fill-opacity=\".5\" d=\"m11.5 3.75-5.6 5.6-1.7-1.7-1.5 1.5 3.2 3.2 7.1-7.1z\"/></svg>
+"
+
+[sub_resource type="Gradient" id="Gradient_30dvs"]
+offsets = PackedFloat32Array(0.22222222, 0.6388889, 0.7962963, 1)
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_w3yaj"]
+gradient = SubResource("Gradient_30dvs")
+width = 10
+height = 10
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.47293448, 0)
+
+[sub_resource type="DPITexture" id="DPITexture_2w2x6"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fff\" fill-opacity=\".37\"/><circle cx=\"8\" cy=\"8\" r=\"4\" fill=\"#1a1a1a\" fill-opacity=\".5\"/></svg>
+"
+
+[sub_resource type="Gradient" id="Gradient_3r0jh"]
+offsets = PackedFloat32Array(0.22222222, 0.6388889, 0.7962963, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xpsxi"]
+gradient = SubResource("Gradient_3r0jh")
+width = 10
+height = 10
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.47293448, 0)
+
+[sub_resource type="DPITexture" id="DPITexture_j5txw"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#1a1a1a\" fill-opacity=\".25\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_v5u1h"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"16\"><path fill=\"none\" stroke=\"#b2b2b2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".45\" stroke-width=\"2\" d=\"m2.5 11 3-3-3-3\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_6kh8b"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"16\"><path fill=\"none\" stroke=\"#b2b2b2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-opacity=\".45\" stroke-width=\"2\" d=\"m5.5 11-3-3 3-3\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_60hov"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".5\" rx=\"2.333\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_5t2ki"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".25\" rx=\"2.333\"/></svg>
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8fh6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4, 0.4, 0.4, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_ef6dx"]
+content_margin_left = 4.0
+content_margin_top = 0.0
+content_margin_right = 4.0
+content_margin_bottom = 0.0
+color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_met2q"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.25, 0.25, 0.25, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.175, 0.175, 0.175, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w3yaj"]
 atlas = ExtResource("1_ldpr5")
@@ -68,15 +176,64 @@ Button/colors/font_color = Color(0, 0, 0, 1)
 Button/colors/font_focus_color = Color(0, 0, 0, 1)
 Button/colors/font_hover_color = Color(0, 0, 0, 1)
 Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/constants/h_separation = 4
+Button/font_sizes/font_size = 4
 Button/fonts/font = ExtResource("1_30dvs")
 Button/styles/disabled = SubResource("StyleBoxTexture_3r0jh")
 Button/styles/focus = SubResource("StyleBoxTexture_3r0jh")
 Button/styles/hover = SubResource("StyleBoxTexture_3r0jh")
 Button/styles/normal = SubResource("StyleBoxTexture_3r0jh")
 Button/styles/pressed = SubResource("StyleBoxTexture_3r0jh")
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 3
+Label/fonts/font = ExtResource("3_30dvs")
+Label/styles/normal = SubResource("StyleBoxTexture_8o6h5")
 LineEdit/colors/font_color = Color(0, 0, 0, 1)
 LineEdit/fonts/font = null
 LineEdit/styles/normal = SubResource("StyleBoxTexture_30dvs")
+OptionButton/colors/font_outline_color = Color(0, 0, 0, 1)
+OptionButton/colors/icon_disabled_color = Color(0, 0, 0, 1)
+OptionButton/colors/icon_focus_color = Color(0, 0, 0, 1)
+OptionButton/colors/icon_hover_color = Color(0, 0, 0, 1)
+OptionButton/colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+OptionButton/colors/icon_normal_color = Color(0, 0, 0, 1)
+OptionButton/colors/icon_pressed_color = Color(0, 0, 0, 1)
+OptionButton/constants/h_separation = 4
+OptionButton/icons/arrow = SubResource("AtlasTexture_8o6h5")
+PopupMenu/colors/font_accelerator_color = Color(0.7, 0.7, 0.7, 0.8)
+PopupMenu/colors/font_color = Color(0, 0, 0, 1)
+PopupMenu/colors/font_disabled_color = Color(0.4, 0.4, 0.4, 0.8)
+PopupMenu/colors/font_hover_color = Color(0.875, 0.875, 0.875, 1)
+PopupMenu/colors/font_outline_color = Color(0, 0, 0, 1)
+PopupMenu/colors/font_separator_color = Color(0.875, 0.875, 0.875, 1)
+PopupMenu/colors/font_separator_outline_color = Color(0, 0, 0, 1)
+PopupMenu/constants/h_separation = 0
+PopupMenu/constants/icon_max_width = 0
+PopupMenu/constants/indent = 0
+PopupMenu/constants/item_end_padding = 0
+PopupMenu/constants/item_start_padding = 0
+PopupMenu/constants/outline_size = 0
+PopupMenu/constants/v_separation = 0
+PopupMenu/font_sizes/font_separator_size = 2
+PopupMenu/font_sizes/font_size = 6
+PopupMenu/font_sizes/title_font_size = 16
+PopupMenu/fonts/font = ExtResource("3_30dvs")
+PopupMenu/icons/checked = SubResource("DPITexture_xpsxi")
+PopupMenu/icons/checked_disabled = SubResource("DPITexture_8o6h5")
+PopupMenu/icons/radio_checked = SubResource("GradientTexture2D_w3yaj")
+PopupMenu/icons/radio_checked_disabled = SubResource("DPITexture_2w2x6")
+PopupMenu/icons/radio_unchecked = SubResource("GradientTexture2D_xpsxi")
+PopupMenu/icons/radio_unchecked_disabled = SubResource("DPITexture_j5txw")
+PopupMenu/icons/submenu = SubResource("DPITexture_v5u1h")
+PopupMenu/icons/submenu_mirrored = SubResource("DPITexture_6kh8b")
+PopupMenu/icons/unchecked = SubResource("DPITexture_60hov")
+PopupMenu/icons/unchecked_disabled = SubResource("DPITexture_5t2ki")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_a8fh6")
+PopupMenu/styles/labeled_separator_left = SubResource("StyleBoxLine_ef6dx")
+PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_ef6dx")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_met2q")
+PopupMenu/styles/separator = SubResource("StyleBoxLine_ef6dx")
 RichTextLabel/styles/normal = SubResource("StyleBoxTexture_xpsxi")
 ScrollContainer/styles/panel = SubResource("StyleBoxTexture_j1d20")
 TextEdit/fonts/font = ExtResource("3_30dvs")

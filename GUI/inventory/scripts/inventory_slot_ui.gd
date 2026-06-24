@@ -30,9 +30,9 @@ func set_slot_data(value : SlotData) -> void:
 		texture_rect.texture = null
 		label.text = ""
 
-func item_focused() -> void:
-	if slot_data != null and slot_data.item_data != null:
-		SaveMenu.update_item_description(slot_data.item_data.description)
+#func item_focused() -> void:
+	#if slot_data != null and slot_data.item_data != null:
+		#SaveMenu.update_item_description(slot_data.item_data.description)
 
-func item_unfocused() -> void:
-	SaveMenu.update_item_description("")
+#func item_unfocused() -> void:
+	#SaveMenu.update_item_description("")

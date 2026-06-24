@@ -1,16 +1,33 @@
-[gd_resource type="Theme" format=3 uid="uid://c06dao8mn5v54"]
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://c06dao8mn5v54"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_erkp4"]
-content_margin_left = 5.0
-content_margin_top = 3.0
-content_margin_right = 5.0
-bg_color = Color(0, 0, 0, 0.45000002)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-anti_aliasing = false
+[ext_resource type="FontFile" uid="uid://csceotqbq4jaf" path="res://GUI/dialog_system/fonts/Abaddon Bold.ttf" id="1_0ji6w"]
+[ext_resource type="Texture2D" uid="uid://w3cile5fbwqy" path="res://scenes/ui_definitive/sprite_ui/Spritesheet_UI_Flat.png" id="2_iytdr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k77iu"]
+atlas = ExtResource("2_iytdr")
+region = Rect2(32, 96, 64, 32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aus6n"]
+texture = SubResource("AtlasTexture_k77iu")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 2.0
+modulate_color = Color(0.8392157, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0ji6w"]
+texture = SubResource("AtlasTexture_k77iu")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 2.0
+modulate_color = Color(1.1386348, 1.353256, 1.353256, 1)
 
 [resource]
-Button/styles/normal = SubResource("StyleBoxFlat_erkp4")
+Button/colors/font_color = Color(0.20392157, 0.5254902, 0.5254902, 1)
+Button/fonts/font = ExtResource("1_0ji6w")
+Button/styles/disabled = SubResource("StyleBoxTexture_aus6n")
+Button/styles/focus = SubResource("StyleBoxTexture_aus6n")
+Button/styles/hover = SubResource("StyleBoxTexture_0ji6w")
+Button/styles/normal = SubResource("StyleBoxTexture_aus6n")
 VBoxContainer/constants/separation = 5

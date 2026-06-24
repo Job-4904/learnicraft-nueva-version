@@ -1,5 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://1emjelt35v7p"]
+[gd_scene load_steps=5 format=3 uid="uid://1emjelt35v7p"]
 
+[ext_resource type="Theme" uid="uid://b3u8c8mom7afw" path="res://GUI/panel_principal.tres" id="1_ghtm7"]
 [ext_resource type="Script" uid="uid://c1lsjikot17cf" path="res://GUI/code_panel/code_label_ui.gd" id="1_jqwsa"]
 [ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="1_pe2gb"]
 
@@ -8,6 +9,8 @@
 [node name="CodeLabelUi" type="Label"]
 offset_right = 1.0
 offset_bottom = 23.0
+theme = ExtResource("1_ghtm7")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0

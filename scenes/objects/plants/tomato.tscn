@@ -1,14 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://tweq3idih8bn"]
+[gd_scene load_steps=6 format=3 uid="uid://tweq3idih8bn"]
 
 [ext_resource type="Script" uid="uid://posojch5c02l" path="res://scenes/objects/plants/tomato.gd" id="1_i4hd5"]
 [ext_resource type="Texture2D" uid="uid://dhag6qa5jcyu7" path="res://assets/game/objects/Basic Plants.png" id="1_vn5rf"]
 [ext_resource type="PackedScene" uid="uid://bgn1qfma8s60s" path="res://scenes/objects/plants/watering_particles.tscn" id="2_i4hd5"]
 [ext_resource type="PackedScene" uid="uid://cv55ounx652rj" path="res://scenes/objects/plants/flowering_particles.tscn" id="3_huvgt"]
 [ext_resource type="PackedScene" uid="uid://bycnat0wbf3x6" path="res://scenes/objects/plants/growth_cycle_component.tscn" id="4_83wcf"]
-[ext_resource type="PackedScene" uid="uid://bs7kfdg28cymv" path="res://scenes/components/hurt_component.tscn" id="5_wpajg"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_aborc"]
-size = Vector2(13, 7)
 
 [node name="Tomato" type="Node2D"]
 y_sort_enabled = true
@@ -26,10 +22,3 @@ frame = 7
 [node name="FloweringParticles" parent="." instance=ExtResource("3_huvgt")]
 
 [node name="GrowthCycleComponent" parent="." instance=ExtResource("4_83wcf")]
-
-[node name="HurtComponent" parent="." instance=ExtResource("5_wpajg")]
-tool = 3
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtComponent"]
-position = Vector2(0.5, -1.5)
-shape = SubResource("RectangleShape2D_aborc")

@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" format=3 uid="uid://bowcvlk63mpwa"]
+[gd_resource type="AnimationLibrary" load_steps=2 format=3 uid="uid://bowcvlk63mpwa"]
 
 [sub_resource type="Animation" id="Animation_y3o0h"]
 resource_name = "fondo animado"

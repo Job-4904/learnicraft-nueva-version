@@ -1,12 +1,12 @@
 [gd_scene load_steps=6 format=3 uid="uid://05mcigwr0mtx"]
 
 [ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_0xb3b"]
-[ext_resource type="Texture2D" uid="uid://dqkuupp7sdo2f" path="res://assets/game/tilesets/city/CP_V1.0.4.png" id="2_otb5e"]
+[ext_resource type="Texture2D" uid="uid://b7lotw87jrvsj" path="res://assets/game/tilesets/city/BD001.png" id="2_otb5e"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="3_7vxib"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qtlar"]
 atlas = ExtResource("2_otb5e")
-region = Rect2(208, 272, 32, 48)
+region = Rect2(256, 512, 32, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ayhnw"]
 size = Vector2(26, 32.5)

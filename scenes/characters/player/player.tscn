@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cby8nbg4ji0cu"]
+[gd_scene load_steps=405 format=3 uid="uid://cby8nbg4ji0cu"]
 
 [ext_resource type="Script" uid="uid://cs1ra42bj101b" path="res://scenes/characters/player/player.gd" id="1_13qne"]
 [ext_resource type="Texture2D" uid="uid://cm6emc245elih" path="res://scenes/characters/lpc/01/standard/climb.png" id="2_13qne"]
@@ -25,7 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://cwunnxws7tqr1" path="res://scenes/characters/lpc/01/standard/thrust.png" id="12_e3qrh"]
 [ext_resource type="Script" uid="uid://c2sn3n3k8yi81" path="res://scenes/other_components/interaction_component.gd" id="12_h7wbh"]
 [ext_resource type="Texture2D" uid="uid://ke5eekfq2xff" path="res://scenes/characters/lpc/01/standard/walk.png" id="13_5n7vk"]
-[ext_resource type="Texture2D" uid="uid://csfqxijv3ap8o" path="res://scenes/characters/player/Shadow.png" id="16_6nfx3"]
+[ext_resource type="Texture2D" uid="uid://wqrm6ubdtd5c" path="res://scenes/characters/player/Shadow.png" id="16_6nfx3"]
 [ext_resource type="Script" uid="uid://mtno4bfv2233" path="res://scenes/characters/player/idle_state.gd" id="17_13qne"]
 [ext_resource type="Script" uid="uid://dyct0evh3ikae" path="res://scenes/characters/player/walk_state.gd" id="18_gvn7f"]
 [ext_resource type="PackedScene" uid="uid://b4p8yxxnqnkls" path="res://scenes/Interactables/interactions.tscn" id="23_3hnlq"]
@@ -3221,15 +3221,15 @@ properties/1/path = NodePath(".:speed")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Player" type="CharacterBody2D" unique_id=1597578367 groups=["player"]]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 z_index = 1
 y_sort_enabled = true
-collision_layer = 3
-collision_mask = 19
+collision_layer = 255
+collision_mask = 255
 script = ExtResource("1_13qne")
 skins_disponibles = Array[ExtResource("2_b4gk5")]([ExtResource("3_r0hd7"), ExtResource("4_gpigg"), ExtResource("5_nt8su"), ExtResource("6_10pim")])
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=363877978]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
 texture_filter = 1
 position = Vector2(0, -10.999999)
@@ -3237,82 +3237,84 @@ scale = Vector2(0.4, 0.4)
 texture = ExtResource("7_r0hd7")
 hframes = 9
 vframes = 5
-frame = 20
+frame = 10
 region_enabled = true
 region_rect = Rect2(0, 0, 576, 320)
 
-[node name="ShadowSprite" type="Sprite2D" parent="Sprite2D" unique_id=231811597]
+[node name="ShadowSprite" type="Sprite2D" parent="Sprite2D"]
 modulate = Color(0.18039216, 0.12156863, 0.12156863, 1)
 light_mask = 0
 z_index = -1
 y_sort_enabled = true
-position = Vector2(1.1920927e-06, 24.999992)
-scale = Vector2(1.2499996, 1.4062498)
+position = Vector2(1.1920927e-06, 24.999996)
+scale = Vector2(1.2499996, 1.5625)
 texture = ExtResource("16_6nfx3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=334231747]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"player": ExtResource("9_r0hd7")
+}
+autoplay = "idle_south"
+
+[node name="FollowCam" type="Camera2D" parent="."]
+position_smoothing_speed = 2.0
+rotation_smoothing_speed = 2.0
+script = ExtResource("23_d73qs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(0, -1)
 rotation = -1.5734239
 shape = SubResource("CapsuleShape2D_fphnt")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=652855001]
-libraries/player = ExtResource("9_r0hd7")
-autoplay = &"idle_south"
-
-[node name="LPCAnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=633317072]
+[node name="LPCAnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 visible = false
 position = Vector2(0, -12.000001)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_oouo0")
 animation = &"spellcast_south"
 autoplay = "idle_south"
-frame_progress = 0.7638352
+frame_progress = 0.23460254
 script = ExtResource("2_nrrs3")
 spritesheets_path = "res://scenes/characters/lpc/01"
 animation_data = SubResource("Resource_8catd")
 metadata/_custom_type_script = "uid://dn724gbsh1jky"
 
-[node name="StateMachine" type="Node" parent="." unique_id=430803195 node_paths=PackedStringArray("initial_node_state")]
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_node_state")]
 script = ExtResource("4_83dag")
 initial_node_state = NodePath("idle")
 
-[node name="idle" type="Node" parent="StateMachine" unique_id=456446336 node_paths=PackedStringArray("player")]
+[node name="idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
 script = ExtResource("17_13qne")
 player = NodePath("../..")
 
-[node name="walk" type="Node" parent="StateMachine" unique_id=908789346]
+[node name="walk" type="Node" parent="StateMachine"]
 script = ExtResource("18_gvn7f")
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=1881454664]
+[node name="HurtBox" type="Area2D" parent="."]
 visible = false
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=215506146]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
 position = Vector2(0, -9)
 shape = SubResource("CircleShape2D_blysn")
 debug_color = Color(0.76105607, 0.45177954, 0, 0.41960785)
 
-[node name="InteractionComponent" parent="." unique_id=967406937 instance=ExtResource("11_gvn7f")]
+[node name="InteractionComponent" parent="." instance=ExtResource("11_gvn7f")]
 visible = false
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("12_h7wbh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionComponent" unique_id=1534604536]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionComponent"]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_bsn6e")
 
-[node name="Interactions" parent="." unique_id=133192815 instance=ExtResource("23_3hnlq")]
+[node name="Interactions" parent="." instance=ExtResource("23_3hnlq")]
 visible = false
-position = Vector2(0, -2)
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2125372399]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("SceneReplicationConfig_trfrc")
-
-[node name="FollowCam" type="Camera2D" parent="." unique_id=994856333]
-position_smoothing_speed = 2.0
-rotation_smoothing_speed = 2.0
-script = ExtResource("23_d73qs")
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
 [connection signal="body_entered" from="InteractionComponent" to="InteractionComponent" method="_on_body_entered"]

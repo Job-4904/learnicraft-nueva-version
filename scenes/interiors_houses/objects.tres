@@ -1,9 +1,9 @@
-[gd_resource type="TileSet" format=3 uid="uid://cp7njpyxdj4w0"]
+[gd_resource type="TileSet" load_steps=9 format=3 uid="uid://cp7njpyxdj4w0"]
 
 [ext_resource type="Texture2D" uid="uid://bj50lihl67tvt" path="res://assets/game/objects/tileset_bed.png" id="1_ijpc7"]
-[ext_resource type="Texture2D" uid="uid://ct04qmfqhdpub" path="res://assets/game/tilesets/city/16x16/Interiors_free_16x16.png" id="2_nld8u"]
-[ext_resource type="Texture2D" uid="uid://cstspryn1w2m5" path="res://assets/game/other_tiles/TilesetElement.png" id="3_5gakw"]
-[ext_resource type="Texture2D" uid="uid://dtovy2sagr6g0" path="res://assets/game/objects/Basic_Furniture.png" id="4_2upk4"]
+[ext_resource type="Texture2D" uid="uid://cwxeahjeqabcp" path="res://assets/game/tilesets/city/16x16/Interiors_free_16x16.png" id="2_nld8u"]
+[ext_resource type="Texture2D" uid="uid://cg7hiegjuivj0" path="res://assets/game/other_tiles/TilesetElement.png" id="3_5gakw"]
+[ext_resource type="Texture2D" uid="uid://b1xy6kflje78u" path="res://assets/game/objects/Basic_Furniture.png" id="4_2upk4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ijpc7"]
 texture = ExtResource("2_nld8u")
@@ -251,8 +251,11 @@ texture = ExtResource("2_nld8u")
 5:13/0 = 0
 6:13/0 = 0
 7:13/0 = 0
+7:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -0.5, -3, -0.5, -3, 8, 8, 8)
 8:13/0 = 0
+8:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -0.5, 8, -0.5, 8, 8, -8, 8)
 9:13/0 = 0
+9:13/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -0.5, 3, -0.5, 3, 8, -8, 8)
 10:13/0 = 0
 11:13/0 = 0
 12:13/0 = 0
@@ -268,8 +271,11 @@ texture = ExtResource("2_nld8u")
 5:14/0 = 0
 6:14/0 = 0
 7:14/0 = 0
+7:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -3, -8, -3, 5, 8, 5.5)
 8:14/0 = 0
+8:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, -8, -8, -8, 5.5, 8, 5.5)
 9:14/0 = 0
+9:14/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 3, -8, 3, 5, -8, 5.5)
 10:14/0 = 0
 11:14/0 = 0
 12:14/0 = 0

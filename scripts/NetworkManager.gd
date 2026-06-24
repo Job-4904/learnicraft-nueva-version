@@ -3,7 +3,7 @@ extends Node
 # --- CONFIGURACIÓN DE RED UNIFICADA ---
 var client_peer: WebSocketMultiplayerPeer = WebSocketMultiplayerPeer.new()
 
-@export var server_ip: String =  "192.168.100.28"           #"127.0.0.1"
+@export var server_ip: String =  "127.0.0.1"
 @export var login_port: int = 8915
 @export var game_port: int = 8910
 

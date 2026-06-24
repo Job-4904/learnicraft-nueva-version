@@ -127,7 +127,6 @@ _data = {
 [node name="DialogInteraction" type="Area2D"]
 collision_layer = 0
 collision_mask = 4
-monitorable = false
 script = ExtResource("1_qx4cf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

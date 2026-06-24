@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bl32xgjrf8mt4"]
+[gd_scene load_steps=14 format=3 uid="uid://bl32xgjrf8mt4"]
 
 [ext_resource type="Script" uid="uid://txbxyt1176f4" path="res://npc/scripts/npc.gd" id="1_2xg4m"]
 [ext_resource type="Texture2D" uid="uid://25iebdnb6ayh" path="res://npc/sprites/primer_asistente_completo.png" id="2_2xg4m"]
@@ -134,11 +134,16 @@ _data = {
 radius = 5.999979
 height = 22.005178
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2xg4m"]
+radius = 6.2291317
+height = 21.114729
+
 [node name="Npc" type="CharacterBody2D"]
 z_index = 1
 y_sort_enabled = true
+position = Vector2(0.014063164, 5.3521547)
 scale = Vector2(0.47, 0.47)
-collision_layer = 255
+collision_layer = 247
 collision_mask = 16
 script = ExtResource("1_2xg4m")
 
@@ -158,6 +163,7 @@ speed_scale = 1.3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 rotation = -1.5734239
 shape = SubResource("CapsuleShape2D_o6cys")
+disabled = true
 
 [node name="ShadowSprite" type="Sprite2D" parent="CollisionShape2D"]
 modulate = Color(0, 0, 0, 0.49803922)
@@ -167,3 +173,12 @@ position = Vector2(0.5000057, 0.0013139051)
 rotation = 1.5734239
 scale = Vector2(0.9500001, 0.95312506)
 texture = ExtResource("3_p16ec")
+
+[node name="Collision" type="CharacterBody2D" parent="."]
+collision_layer = 255
+collision_mask = 255
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1.9073486e-06, -1)
+rotation = -1.5734239
+shape = SubResource("CapsuleShape2D_2xg4m")

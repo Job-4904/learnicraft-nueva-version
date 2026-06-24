@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://civr5rinovr7g"]
+[gd_scene load_steps=5 format=3 uid="uid://civr5rinovr7g"]
 
 [ext_resource type="Script" uid="uid://c2bc1wk34j4vo" path="res://scenes/objects/devices/programmable_device.gd" id="1_d0hws"]
 [ext_resource type="PackedScene" uid="uid://dn5ishkohq8d5" path="res://scenes/components/interactable_component.tscn" id="1_x34d1"]
@@ -9,20 +9,23 @@ size = Vector2(16, 11)
 [sub_resource type="CircleShape2D" id="CircleShape2D_jqtwv"]
 radius = 24.04163
 
-[node name="ProgrammableDevice" type="Area2D" unique_id=37879850]
+[node name="ProgrammableDevice" type="Area2D"]
 y_sort_enabled = true
 script = ExtResource("1_d0hws")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1086107708]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_d0hws")
 debug_color = Color(0.96335787, 0, 0.50202346, 0.41960785)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2070642689]
+[node name="Sprite2D" type="Sprite2D" parent="."]
 
-[node name="InteractableComponent" parent="." unique_id=593337624 instance=ExtResource("1_x34d1")]
+[node name="InteractableComponent" parent="." instance=ExtResource("1_x34d1")]
+z_index = 1
+y_sort_enabled = true
+collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent" unique_id=292893956]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent"]
 shape = SubResource("CircleShape2D_jqtwv")

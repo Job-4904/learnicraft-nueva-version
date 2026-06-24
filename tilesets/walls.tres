@@ -1,7 +1,7 @@
-[gd_resource type="TileSet" format=3 uid="uid://ctc612yolyyd0"]
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://ctc612yolyyd0"]
 
-[ext_resource type="Texture2D" uid="uid://gulbycfem5xr" path="res://assets/game/tilesets/city/32x32/Room_Builder_free_32x32.png" id="1_6n8ha"]
-[ext_resource type="Texture2D" uid="uid://protdcmjai55" path="res://assets/game/tilesets/city/16x16/Room_Builder_free_16x16.png" id="2_kggc8"]
+[ext_resource type="Texture2D" uid="uid://b6k7rh6abuhgt" path="res://assets/game/tilesets/city/32x32/Room_Builder_free_32x32.png" id="1_6n8ha"]
+[ext_resource type="Texture2D" uid="uid://dcst0g3b6javv" path="res://assets/game/tilesets/city/16x16/Room_Builder_free_16x16.png" id="2_kggc8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6n8ha"]
 texture = ExtResource("1_6n8ha")
@@ -383,6 +383,7 @@ texture = ExtResource("1_6n8ha")
 18:30/0 = 0
 17:26/0 = 0
 16:25/0 = 0
+16:25/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.5, -1.5, 0, -1.5, 1.5, -1.5, 2.5, -1, 3.5, 0, 4, 1, 4, 2, 3, 3, 1.5, 3.5, 0, 3.5, -1.5, 3.5, -3, 3, -4, 2, -4, 1, -3.5, 0, -2.5, -1)
 15:24/0 = 0
 15:25/0 = 0
 14:26/0 = 0
@@ -612,6 +613,8 @@ texture = ExtResource("1_6n8ha")
 6:39/0 = 0
 7:41/0 = 0
 7:38/0 = 0
+23:0/0 = 0
+23:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.5, -1.5, 0, -1.5, 1.5, -1.5, 2.5, -1, 3.5, 0, 4, 1, 4, 2, 3, 3, 1.5, 3.5, 0, 3.5, -1.5, 3.5, -3, 3, -4, 2, -4, 1, -3.5, 0, -2.5, -1)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ep8rn"]
 texture = ExtResource("2_kggc8")

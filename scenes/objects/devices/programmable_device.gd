@@ -17,7 +17,6 @@ const CODE_PANEL_SCENE = preload("res://GUI/code_panel/code_panel.tscn")
 
 @onready var interactable_component: InteractableComponent = $InteractableComponent
 @onready var sprite_2d: Sprite2D = $Sprite2D
-# Detecta automáticamente el AnimationPlayer del dispositivo (Punto 3)
 @onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
 
 var in_range: bool = false
@@ -26,9 +25,9 @@ var is_resolved: bool = false
 
 var active_panel: Node = null
 var game_screen_ref: Node = null
+var jugador_ref: Node2D = null # BUG 1: Guardamos la referencia para congelar/descongelar
 
 var expected_code_solution: String = ""
-# Almacena el string en memoria de forma persistente (Punto 2)
 var codigo_guardado: String = ""
 
 func _ready() -> void:
@@ -46,9 +45,8 @@ func _ready() -> void:
 		
 	_inicializar_dispositivo()
 	
-	# Si ya estaba resuelto al cargar el cuarto, mantiene viva la animación (Punto 3)
 	if is_resolved and animation_player:
-		animation_player.play("activado") # Cambia "activado" por el nombre exacto de tu animación
+		animation_player.play("activado")
 
 func _inicializar_dispositivo() -> void:
 	pass
@@ -65,20 +63,27 @@ func _on_interactable_deactivated() -> void:
 		close_device_interface()
 
 func _on_boton_interaccion_pressed() -> void:
-	# Eliminamos 'not is_resolved' para que te permita volver a entrar cuando quieras (Punto 1)
 	if in_range and not is_panel_open:
 		open_device_interface()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint(): return
-	# Eliminamos 'not is_resolved' también del teclado
 	if in_range:
 		if event.is_action_pressed("show_dialogue"): 
 			if not is_panel_open:
 				open_device_interface()
 
+# Add this variable at the top of programmable_device.gd along with the others
+var lineas_bloques_guardadas: Array[Array] = [] # Almacenará los recursos CodeWordData por fila
+
 func open_device_interface() -> void:
 	is_panel_open = true
+	
+	var jugadores = get_tree().get_nodes_in_group("player")
+	if jugadores.size() > 0:
+		jugador_ref = jugadores[0] as Node2D
+		if jugador_ref and "movimiento_bloqueado" in jugador_ref:
+			jugador_ref.movimiento_bloqueado = true
 	
 	game_screen_ref = get_tree().current_scene.get_node_or_null("GameScreen")
 	if game_screen_ref and "visible" in game_screen_ref:
@@ -99,10 +104,22 @@ func open_device_interface() -> void:
 			evento_accion.action = "show_dialogue"
 			acceso_directo.events.append(evento_accion)
 			editor_ui.boton_salida.shortcut = acceso_directo
+			editor_ui.boton_salida.shortcut_in_tooltip = false
+			
+		# 🌟 EXCLUSIVO: Si ya había código guardado en este dispositivo, ordenamos cargarlo en la UI
+		if lineas_bloques_guardadas.size() > 0:
+			editor_ui.cargar_codigo_desde_memoria(lineas_bloques_guardadas)
 	
+	# 🌟 MODIFICACIÓN PARA EL DIÁLOGO DINÁMICO (Punto 3 de tu duda)
 	if dialogo_interaccion and dialogo_interaccion.dialog_items.size() > 0:
 		if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
 			var system = get_tree().root.get_node("DialogGuideSystem")
+			
+			# Ajustamos el margen derecho a 0 mediante código antes de mostrarlo
+			var margin_container = system.get_node_or_null("DialogUI/MarginContainer")
+			if margin_container and margin_container is MarginContainer:
+				margin_container.add_theme_constant_override("margin_right", 0)
+			
 			system.show_dialog(dialogo_interaccion.dialog_items)
 			system.is_active = false
 		get_tree().paused = false
@@ -111,11 +128,10 @@ func open_device_interface() -> void:
 		editor_ui._ejecutar_analisis_tiempo_real()
 
 func _on_codigo_recibido_para_validar(codigo_jugador: String) -> void:
-	# Guardamos el código redactado de inmediato en la sesión (Punto 2)
 	codigo_guardado = codigo_jugador
 	
-	var solucion_esperada = expected_code_solution.replace("\r", "").strip_edges()
-	var codigo_limpio = codigo_jugador.replace("\r", "").strip_edges()
+	var solucion_esperada = expected_code_solution.replace("\r", "").replace("\t", "  ").strip_edges()
+	var codigo_limpio = codigo_jugador.replace("\r", "").replace("\t", "  ").strip_edges()
 	
 	solucion_esperada = _limpiar_espacios_finales_por_linea(solucion_esperada)
 	codigo_limpio = _limpiar_espacios_finales_por_linea(codigo_limpio)
@@ -138,9 +154,23 @@ func _on_codigo_recibido_para_validar(codigo_jugador: String) -> void:
 func ejecutar_simulacion_exitosa() -> void:
 	is_resolved = true
 	
-	# Encendemos la animación física del dispositivo en el mapa (Punto 3)
+	# 🌟 SUBIR NIVEL DINÁMICAMENTE: Buscamos el nodo de UI en la escena actual
+	var main_scene = get_tree().current_scene
+	# Ajusta esta ruta según la jerarquía exacta de tu GameScreen en el árbol remoto
+	var label_nivel = main_scene.get_node_or_null("GameScreen/UI/MarginContainer/DayAndNightP/Label") 
+	
+	if label_nivel and label_nivel is Label:
+		# Extraemos el número actual usando expresiones regulares o splitting simple
+		var texto_actual = label_nivel.text # Ejemplo: "NVL 1"
+		var partes = texto_actual.split(" ")
+		if partes.size() >= 2:
+			var nivel_num = partes[1].to_int()
+			nivel_num += 1
+			label_nivel.text = "NVL " + str(nivel_num)
+			print("¡Nivel subido con éxito a: NVL ", nivel_num, "!")
+	
 	if animation_player:
-		animation_player.play("activado") # Cambia "activado" por el nombre de tu animación
+		animation_player.play("activado")
 	
 	if is_inside_tree() and get_tree().root.has_node("DialogSystem"):
 		get_tree().root.get_node("DialogSystem").hide_dialog()
@@ -161,6 +191,7 @@ func ejecutar_simulacion_exitosa() -> void:
 				evento_accion.action = "show_dialogue"
 				acceso_directo.events.append(evento_accion)
 				run_ui.boton_salida.shortcut = acceso_directo
+				run_ui.boton_salida.shortcut_in_tooltip = false
 				
 			if run_ui.has_method("inicialucion_simulacion") or run_ui.has_method("inicializar_simulacion"):
 				var metodo = "inicializar_simulacion" if run_ui.has_method("inicializar_simulacion") else "inicialucion_simulacion"
@@ -169,10 +200,25 @@ func ejecutar_simulacion_exitosa() -> void:
 func close_device_interface() -> void:
 	is_panel_open = false
 	
+	# 🌟 ANTES DE CERRAR: Guardamos el estado actual de los bloques en el dispositivo
+	var editor_ui = active_panel.get_node_or_null("CodeEditorUI") if is_instance_valid(active_panel) else null
+	if editor_ui and editor_ui.has_method("salvar_bloques_para_memoria"):
+		lineas_bloques_guardadas = editor_ui.salvar_bloques_para_memoria()
+	
+	if jugador_ref and is_instance_valid(jugador_ref) and "movimiento_bloqueado" in jugador_ref:
+		jugador_ref.movimiento_bloqueado = false
+	jugador_ref = null
+	
 	if is_inside_tree() and get_tree().root.has_node("DialogSystem"):
 		get_tree().root.get_node("DialogSystem").hide_dialog()
+		
 	if is_inside_tree() and get_tree().root.has_node("DialogGuideSystem"):
-		get_tree().root.get_node("DialogGuideSystem").hide_dialog()
+		var system = get_tree().root.get_node("DialogGuideSystem")
+		# 🌟 RESTAURAMOS EL MARGEN ORIGINAL (ejemplo: 20 píxeles como se ve en tu imagen 3)
+		var margin_container = system.get_node_or_null("DialogUI/MarginContainer")
+		if margin_container and margin_container is MarginContainer:
+			margin_container.add_theme_constant_override("margin_right", 20)
+		system.hide_dialog()
 	
 	if is_instance_valid(active_panel):
 		var run_ui = active_panel.get_node_or_null("CodeRunUI")

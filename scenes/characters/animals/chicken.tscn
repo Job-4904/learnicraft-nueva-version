@@ -1,6 +1,6 @@
 [gd_scene load_steps=14 format=3 uid="uid://7bjl75a1pcaa"]
 
-[ext_resource type="Texture2D" uid="uid://dfh0i5aefh5wi" path="res://assets/game/characters/Free Chicken Sprites.png" id="1_awcwn"]
+[ext_resource type="Texture2D" uid="uid://l75ikt632y6d" path="res://assets/game/characters/Free Chicken Sprites.png" id="1_awcwn"]
 [ext_resource type="Script" uid="uid://dufj8vxr3cq6e" path="res://scenes/characters/animals/chicken.gd" id="1_r6a33"]
 [ext_resource type="Script" uid="uid://dinirl5ofa6bo" path="res://scripts/state_machine/node_state_machine.gd" id="2_31inw"]
 [ext_resource type="Script" uid="uid://48lkw25texc2" path="res://scenes/characters/npc_states/idle_state.gd" id="3_r6a33"]

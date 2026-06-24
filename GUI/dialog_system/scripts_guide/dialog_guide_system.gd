@@ -16,10 +16,10 @@ var current_text_node : DialogGuideText = null
 
 # --- ÚNICAMENTE LOS NODOS QUE TIENE TU ESCENA ---
 @onready var dialog_ui : Control = $DialogUI
-@onready var content: RichTextLabel = $DialogUI/PanelContainer/RichTextLabel
+@onready var content: RichTextLabel = $DialogUI/MarginContainer/PanelContainer/RichTextLabel
 @onready var name_label: Label = $DialogUI/NameLabel
-@onready var portrait_sprite: DialogPortrait = $DialogUI/PortraitSprite
-@onready var audio_stream_player: AudioStreamPlayer = $DialogUI/AudioStreamPlayer
+@onready var portrait_sprite: DialogPortrait = $DialogUI/MarginContainer/PortraitSprite
+@onready var audio_stream_player: AudioStreamPlayer = $DialogUI/MarginContainer/AudioStreamPlayer
 @onready var timer: Timer = $DialogUI/Timer
 
 func _ready() -> void:

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="NPCResource" load_steps=3 format=3 uid="uid://bu0f1ral1wdq3"]
 
 [ext_resource type="Script" uid="uid://c5burft102c4y" path="res://npc/scripts/npc_resource.gd" id="1_i8k1m"]
-[ext_resource type="Texture2D" uid="uid://b22yys50ed5u" path="res://npc/sprites/portraits/hero_portrait.png" id="1_n5nj5"]
+[ext_resource type="Texture2D" uid="uid://cywy3pbd3d6y5" path="res://npc/sprites/portraits/hero_portrait.png" id="1_n5nj5"]
 
 [resource]
 script = ExtResource("1_i8k1m")

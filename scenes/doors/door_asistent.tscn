@@ -1,0 +1,136 @@
+[gd_scene load_steps=17 format=3 uid="uid://b8vnl2l6r0g3f"]
+
+[ext_resource type="Script" uid="uid://cgcgwso2lagcp" path="res://scenes/doors/door.gd" id="1_4sf26"]
+[ext_resource type="PackedScene" uid="uid://dn5ishkohq8d5" path="res://scenes/components/interactable_component.tscn" id="3_0kiry"]
+[ext_resource type="Texture2D" uid="uid://c4hyc0d477hpv" path="res://assets/game/tilesets/Doors2.png" id="3_qrk27"]
+[ext_resource type="Texture2D" uid="uid://bcp5esktg184e" path="res://GUI/dialog_system/sprites/Marco.png" id="3_s57wm"]
+[ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="4_qrk27"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s57wm"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrk27"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npjec"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k73cj"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbh67"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6n1c7"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27u1i"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tv3po"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxbg4"]
+atlas = ExtResource("3_qrk27")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nb53x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s57wm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrk27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npjec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k73cj")
+}],
+"loop": false,
+"name": &"close_door",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dbh67")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6n1c7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27u1i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tv3po")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxbg4")
+}],
+"loop": false,
+"name": &"open_door",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bxi54"]
+size = Vector2(19.75, 16)
+
+[node name="Door" type="StaticBody2D"]
+z_index = 5
+y_sort_enabled = true
+script = ExtResource("1_4sf26")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3.0000005, -6)
+scale = Vector2(1.25, 1.75)
+sprite_frames = SubResource("SpriteFrames_nb53x")
+animation = &"open_door"
+autoplay = "default"
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatedSprite2D"]
+position = Vector2(0.16249895, -11.428573)
+scale = Vector2(0.4165094, 0.32142863)
+texture = ExtResource("3_s57wm")
+
+[node name="Label" type="Label" parent="AnimatedSprite2D/Sprite2D"]
+offset_left = -24.313961
+offset_top = -12.547625
+offset_right = 24.257465
+offset_bottom = 11.452375
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("4_qrk27")
+theme_override_font_sizes/font_size = 7
+text = "BASE DE
+ASISTENCIA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.875, 0)
+shape = SubResource("RectangleShape2D_bxi54")
+disabled = true
+
+[node name="InteractableComponent" parent="." instance=ExtResource("3_0kiry")]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="InteractableComponent"]
+position = Vector2(15, 10)
+polygon = PackedVector2Array(-22, -10, -22, 1, -30, 1, -30, 12, -22, 12, -2, 12, 7, 12, 7, 1, -2, 1, -2, -10)

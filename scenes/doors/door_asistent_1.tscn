@@ -1,0 +1,137 @@
+[gd_scene load_steps=17 format=3 uid="uid://cv61f0bd2gi4u"]
+
+[ext_resource type="Script" uid="uid://cgcgwso2lagcp" path="res://scenes/doors/door.gd" id="1_n81da"]
+[ext_resource type="Texture2D" uid="uid://b2724wvxkmps7" path="res://assets/game/objects/BD001 (1).png" id="3_n81da"]
+[ext_resource type="PackedScene" uid="uid://dn5ishkohq8d5" path="res://scenes/components/interactable_component.tscn" id="4_f3jle"]
+[ext_resource type="Texture2D" uid="uid://bwherys266dve" path="res://GUI/dialog_system/sprites/Marco-6.png.png" id="4_n81da"]
+[ext_resource type="FontFile" uid="uid://bxi2mmcohl3gx" path="res://assets/ui/SpaceMono-Regular.ttf" id="5_tkk32"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n81da"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 96, 20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tkk32"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 64, 20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl2ui"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 32, 20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3jle"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdvdd"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y62qe"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 0, 20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsfof"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 32, 20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwyhf"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 64, 20, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djpcd"]
+atlas = ExtResource("3_n81da")
+region = Rect2(0, 96, 20, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nb53x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n81da")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tkk32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nl2ui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3jle")
+}],
+"loop": false,
+"name": &"close_door",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdvdd")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y62qe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsfof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwyhf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djpcd")
+}],
+"loop": false,
+"name": &"open_door",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bxi54"]
+size = Vector2(24, 30)
+
+[node name="Door" type="StaticBody2D"]
+z_index = 1
+y_sort_enabled = true
+script = ExtResource("1_n81da")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3.0000007, -12.999998)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_nb53x")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, -4)
+shape = SubResource("RectangleShape2D_bxi54")
+disabled = true
+
+[node name="InteractableComponent" parent="." instance=ExtResource("4_f3jle")]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="InteractableComponent"]
+position = Vector2(15, 10)
+polygon = PackedVector2Array(-24, -10, -24, 1, -30, 1, -30, 12, -22, 12, -2, 12, 7, 12, 7, 1, 0, 1, 0, -10)
+
+[node name="Sprite2D" type="Sprite2D" parent="InteractableComponent/CollisionShape2D"]
+position = Vector2(-10.499999, -38.5)
+scale = Vector2(0.84313715, 0.67741936)
+texture = ExtResource("4_n81da")
+region_enabled = true
+region_rect = Rect2(1, 1, 51, 31)
+
+[node name="Label" type="Label" parent="InteractableComponent/CollisionShape2D/Sprite2D"]
+offset_left = -24.313957
+offset_top = -12.5476265
+offset_right = 24.25747
+offset_bottom = 11.4523735
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("5_tkk32")
+theme_override_font_sizes/font_size = 7
+text = "BASE DE
+ASISTENCIA"
+horizontal_alignment = 1
+vertical_alignment = 1

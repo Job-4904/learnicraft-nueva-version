@@ -145,6 +145,13 @@ func set_dialog_choice( _d : DialogChoice ) -> void:
 
 func _dialog_choice_selected( _d : DialogBranch ) -> void:
 	choice_options.visible = false
+	
+	# NUEVA LÓGICA DE DETECCIÓN:
+	# Le avisa al DialogBranch seleccionado que fue presionado para que, en caso de estar configurado
+	# como un disparador, inicie los preparativos y la transición manual hacia la actividad del huerto.
+	if _d and _d.has_method("al_seleccionar_opcion"):
+		_d.al_seleccionar_opcion()
+		
 	show_dialog( _d.dialog_items )
 	pass
 

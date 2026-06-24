@@ -24,9 +24,13 @@ func _ready() -> void:
 	pass
 
 func player_interact() -> void:
+	# 1. Emitimos la señal para detener al NPC y que calcule hacia dónde mirar de inmediato
 	player_interacted.emit()
+	
+	# 2. Requerimos únicamente UN cuadro para que Godot procese el cambio de orientación del Sprite
 	await get_tree().process_frame
-	await get_tree().process_frame
+	
+	# 3. Lanzamos el diálogo de forma segura una vez rotado el personaje
 	DialogSystem.show_dialog( dialog_items )
 	DialogSystem.finished.connect( _on_dialog_finished )
 	pass

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dk20sr0mnta1l" path="res://scenes/houses_city/house park/house.gd" id="1_jh81t"]
 [ext_resource type="Texture2D" uid="uid://b7ie4oa3iq10u" path="res://assets/game/other_tiles/TilesetHouse.png" id="2_gorai"]
-[ext_resource type="PackedScene" uid="uid://b8vnl2l6r0g3f" path="res://scenes/doors/door_house.tscn" id="3_dibi7"]
+[ext_resource type="Texture2D" uid="uid://cinhjbihf1bfx" path="res://assets/game/tilesets/New Piskel.png" id="3_jh81t"]
 [ext_resource type="Script" uid="uid://byeo7netc4cm0" path="res://scripts/globals/scene_trigger.gd" id="4_u4pnm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qtlar"]
@@ -21,15 +21,16 @@ script = ExtResource("1_jh81t")
 position = Vector2(-8, -23)
 texture = SubResource("AtlasTexture_qtlar")
 
-[node name="Door" parent="." instance=ExtResource("3_dibi7")]
-z_index = 0
-position = Vector2(-11, -8)
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(0, 10)
+scale = Vector2(0.5, 0.625)
+texture = ExtResource("3_jh81t")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 z_index = 1
 y_sort_enabled = true
 position = Vector2(0, -10)
-polygon = PackedVector2Array(-31, -21, 15, -21, 15, 4, 15, 10, -1, 10, -1, -2, -3, -4, -13, -4, -15, -2, -15, 10, -31, 10, -31, 4)
+polygon = PackedVector2Array(-31, -21, 15, -21, 15, 4, 15, 10, -8, -11, -31, 10, -31, 4)
 
 [node name="SceneTrigger" type="Area2D" parent="." groups=["triggers_escena"]]
 script = ExtResource("4_u4pnm")
